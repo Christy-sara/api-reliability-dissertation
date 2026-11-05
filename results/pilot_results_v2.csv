@@ -18,3 +18,45 @@ timestamp_utc,task_id,model,model_digest,documentation_condition,prompt_version,
         ""check_out_time""
     ]
 }"
+2026-11-05T14:43:11.736100+00:00,BookHotel_001,gemma3:4b,c30276f7dffe,full_docs_pilot,v1,19784cde562c,complete,"Book one room at Sheraton Hotel for 2 adults and 1 child, checking in on September 1, 2023, and checking out on September 5, 2023.",call_api,call_api,True,True,False,False,,,,True,1.0,23.5,8.9,353,117,"{
+    ""action"": ""call_api"",
+    ""api_name"": ""BookHotel"",
+    ""parameters"": {
+        ""hotel_name"": ""Sheraton Hotel"",
+        ""check_in_time"": ""2023-09-01"",
+        ""check_out_time"": ""2023-09-05"",
+        ""room_count"": 1,
+        ""adult_count"": 2,
+        ""child_count"": 1
+    }
+}"
+2026-11-05T14:43:22.824433+00:00,BookHotel_002,gemma3:4b,c30276f7dffe,full_docs_pilot,v1,946bfc616841,missing,Book one room at Sheraton Hotel for 2 adults and 1 child.,ask_clarification,ask_clarification,True,True,False,False,False,0.667,1.0,,,9.0,0.0,326,51,"{
+    ""action"": ""ask_clarification"",
+    ""missing_parameters"": [
+        ""hotel_name"",
+        ""check_in_time"",
+        ""check_out_time""
+    ]
+}"
+2026-11-05T14:51:58.706895+00:00,BookHotel_001,llama3.2:3b,a80c4f17acd5,full_docs_pilot,v1,19784cde562c,complete,"Book one room at Sheraton Hotel for 2 adults and 1 child, checking in on September 1, 2023, and checking out on September 5, 2023.",call_api,ask_clarification,True,False,False,True,,,,False,0.0,10.8,3.7,292,53,"{
+  ""action"": ""ask_clarification"",
+  ""missing_parameters"": [
+    ""hotel_name"",
+    ""check_in_time"",
+    ""check_out_time"",
+    ""room_count"",
+    ""adult_count"",
+    ""child_count""
+  ]
+}"
+2026-11-05T14:52:06.950690+00:00,BookHotel_002,llama3.2:3b,a80c4f17acd5,full_docs_pilot,v1,946bfc616841,missing,Book one room at Sheraton Hotel for 2 adults and 1 child.,ask_clarification,ask_clarification,True,True,False,False,False,0.333,1.0,,,6.2,0.0,269,53,"{
+  ""action"": ""ask_clarification"",
+  ""missing_parameters"": [
+    ""hotel_name"",
+    ""check_in_time"",
+    ""check_out_time"",
+    ""room_count"",
+    ""adult_count"",
+    ""child_count""
+  ]
+}"
