@@ -1,0 +1,37 @@
+
+{
+  "api_name": "BookHotel",
+  "description": "This API orders a hotel room. Two rooms are ordered if the number of adults is greater than 2. Only one order can be made at same time.",
+  "required_parameters": {
+    "hotel_name": {
+      "type": "str",
+      "description": "The name of the hotel."
+    },
+    "check_in_time": {
+      "type": "str",
+      "description": "The time to check in. Format: %Y-%m-%d"
+    },
+    "check_out_time": {
+      "type": "str",
+      "description": "The time to check out. Format: %Y-%m-%d"
+    },
+    "room_count": {
+      "type": "int",
+      "description": "The number of rooms to order."
+    },
+    "adult_count": {
+      "type": "int",
+      "description": "The number of adults."
+    },
+    "child_count": {
+      "type": "int",
+      "description": "The number of children."
+    }
+  },
+  "output_parameters": {
+    "order_id": {
+      "type": "str",
+      "description": "The ID of the order."
+    }
+  }
+}
