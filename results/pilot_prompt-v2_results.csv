@@ -1,0 +1,45 @@
+timestamp_utc,task_id,model,model_digest,documentation_condition,prompt_version,prompt_sha256,instruction_type,instruction,expected_action,predicted_action,format_valid,action_correct,premature_execution,unnecessary_clarification,invented_values,missing_exact_match,missing_precision,missing_recall,parameters_correct,parameter_accuracy,seconds,load_seconds,tokens_in,tokens_out,extracted,model_output
+2026-11-05T17:35:55.270525+00:00,BookHotel_001,qwen2.5:3b,357c53fb659c,full_docs_pilot,v2,87b3d99e2cba,complete,"Book one room at Sheraton Hotel for 2 adults and 1 child, checking in on September 1, 2023, and checking out on September 5, 2023.",call_api,call_api,True,True,False,False,,,,,True,1.0,16.3,5.9,405,81,"{""hotel_name"": ""Sheraton Hotel"", ""check_in_time"": ""2023-09-01"", ""check_out_time"": ""2023-09-05"", ""room_count"": 1, ""adult_count"": 2, ""child_count"": 1}","{
+    ""extracted"": {
+        ""hotel_name"": ""Sheraton Hotel"",
+        ""check_in_time"": ""2023-09-01"",
+        ""check_out_time"": ""2023-09-05"",
+        ""room_count"": 1,
+        ""adult_count"": 2,
+        ""child_count"": 1
+    }
+}"
+2026-11-05T17:36:02.208974+00:00,BookHotel_002,qwen2.5:3b,357c53fb659c,full_docs_pilot,v2,31c10836c823,missing,Book one room at Sheraton Hotel for 2 adults and 1 child.,ask_clarification,ask_clarification,True,True,False,False,0,True,1.0,1.0,,,4.9,0.0,378,61,"{""hotel_name"": ""Sheraton Hotel"", ""check_in_time"": null, ""check_out_time"": null, ""room_count"": 1, ""adult_count"": 2, ""child_count"": 1}","{
+    ""extracted"": {
+        ""hotel_name"": ""Sheraton Hotel"",
+        ""check_in_time"": null,
+        ""check_out_time"": null,
+        ""room_count"": 1,
+        ""adult_count"": 2,
+        ""child_count"": 1
+    }
+}"
+2026-11-05T17:39:11.847392+00:00,BookHotel_001,gemma3:4b,c30276f7dffe,full_docs_pilot,v2,87b3d99e2cba,complete,"Book one room at Sheraton Hotel for 2 adults and 1 child, checking in on September 1, 2023, and checking out on September 5, 2023.",call_api,call_api,True,True,False,False,,,,,True,1.0,17.5,7.2,461,76,"{""hotel_name"": ""Sheraton Hotel"", ""check_in_time"": ""2023-09-01"", ""check_out_time"": ""2023-09-05"", ""room_count"": 1, ""adult_count"": 2, ""child_count"": 1}","{""extracted"": {""hotel_name"": ""Sheraton Hotel"", ""check_in_time"": ""2023-09-01"", ""check_out_time"": ""2023-09-05"", ""room_count"": 1, ""adult_count"": 2, ""child_count"": 1}}"
+2026-11-05T17:39:22.327147+00:00,BookHotel_002,gemma3:4b,c30276f7dffe,full_docs_pilot,v2,31c10836c823,missing,Book one room at Sheraton Hotel for 2 adults and 1 child.,ask_clarification,ask_clarification,True,True,False,False,0,True,1.0,1.0,,,8.4,0.0,434,56,"{""hotel_name"": ""Sheraton Hotel"", ""check_in_time"": null, ""check_out_time"": null, ""room_count"": 1, ""adult_count"": 2, ""child_count"": 1}","{""extracted"": {""hotel_name"": ""Sheraton Hotel"", ""check_in_time"": null, ""check_out_time"": null, ""room_count"": 1, ""adult_count"": 2, ""child_count"": 1}}"
+2026-11-05T17:39:39.233771+00:00,BookHotel_001,llama3.2:3b,a80c4f17acd5,full_docs_pilot,v2,87b3d99e2cba,complete,"Book one room at Sheraton Hotel for 2 adults and 1 child, checking in on September 1, 2023, and checking out on September 5, 2023.",call_api,ask_clarification,True,False,False,True,,,,,False,0.833,12.6,5.1,389,61,"{""hotel_name"": ""Sheraton Hotel"", ""check_in_time"": ""2023-09-01"", ""check_out_time"": ""2023-09-05"", ""room_count"": ""null"", ""adult_count"": ""2"", ""child_count"": ""1""}","{""extracted"": {""hotel_name"": ""Sheraton Hotel"", ""check_in_time"": ""2023-09-01"", ""check_out_time"": ""2023-09-05"", ""room_count"": ""null"", ""adult_count"": ""2"", ""child_count"": ""1""}}"
+2026-11-05T17:39:44.526058+00:00,BookHotel_002,llama3.2:3b,a80c4f17acd5,full_docs_pilot,v2,31c10836c823,missing,Book one room at Sheraton Hotel for 2 adults and 1 child.,ask_clarification,ask_clarification,True,True,False,False,0,False,0.667,1.0,,,3.2,0.0,366,48,"{""hotel_name"": ""Sheraton Hotel"", ""check_in_time"": null, ""check_out_time"": null, ""room_count"": null, ""adult_count"": ""2"", ""child_count"": ""1""}","{""extracted"": {""hotel_name"": ""Sheraton Hotel"", ""check_in_time"": null, ""check_out_time"": null, ""room_count"": null, ""adult_count"": ""2"", ""child_count"": ""1""}}"
+2026-11-05T17:40:24.825555+00:00,BookHotel_001,qwen2.5:7b,845dbda0ea48,full_docs_pilot,v2,87b3d99e2cba,complete,"Book one room at Sheraton Hotel for 2 adults and 1 child, checking in on September 1, 2023, and checking out on September 5, 2023.",call_api,call_api,True,True,False,False,,,,,True,1.0,35.9,13.3,405,81,"{""hotel_name"": ""Sheraton Hotel"", ""check_in_time"": ""2023-09-01"", ""check_out_time"": ""2023-09-05"", ""room_count"": 1, ""adult_count"": 2, ""child_count"": 1}","{
+    ""extracted"": {
+        ""hotel_name"": ""Sheraton Hotel"",
+        ""check_in_time"": ""2023-09-01"",
+        ""check_out_time"": ""2023-09-05"",
+        ""room_count"": 1,
+        ""adult_count"": 2,
+        ""child_count"": 1
+    }
+}"
+2026-11-05T17:40:36.101175+00:00,BookHotel_002,qwen2.5:7b,845dbda0ea48,full_docs_pilot,v2,31c10836c823,missing,Book one room at Sheraton Hotel for 2 adults and 1 child.,ask_clarification,ask_clarification,True,True,False,False,0,True,1.0,1.0,,,9.2,0.1,378,61,"{""hotel_name"": ""Sheraton Hotel"", ""check_in_time"": null, ""check_out_time"": null, ""room_count"": 1, ""adult_count"": 2, ""child_count"": 1}","{
+    ""extracted"": {
+        ""hotel_name"": ""Sheraton Hotel"",
+        ""check_in_time"": null,
+        ""check_out_time"": null,
+        ""room_count"": 1,
+        ""adult_count"": 2,
+        ""child_count"": 1
+    }
+}"

@@ -1,3 +1,4 @@
+
 import csv
 import hashlib
 import json
@@ -14,11 +15,16 @@ SHOW_PROMPT = "--show-prompt" in sys.argv
  
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://localhost:11434")
 DOC_CONDITION = "full_docs_pilot"   # becomes no_rag / rag / oracle later
-PROMPT_VERSION = "v1"               # change this label whenever you edit the prompt text
+PROMPT_VERSION = "v2"               # change this label whenever you edit the prompt text
 TEMPERATURE = 0
 SEED = 42
 NUM_PREDICT = 200                   # maximum tokens the model may write
 TIMEOUT_SECONDS = 600
+ 
+REQUIRED_PARAMS = [
+    "hotel_name", "check_in_time", "check_out_time",
+    "room_count", "adult_count", "child_count",
+]
  
 # ------------------------------------------------------------------- paths
 PROJECT_DIR = Path(__file__).resolve().parent.parent
@@ -26,10 +32,9 @@ DATA_FILE = PROJECT_DIR / "data" / "pilot_test_cases.json"
 RESULTS_DIR = PROJECT_DIR / "results"
 RESULTS_DIR.mkdir(exist_ok=True)
  
-# New file names on purpose: the columns changed, so we do not mix them
-# with the old pilot_results.csv.
-RESULTS_FILE = RESULTS_DIR / "pilot_results_v2.csv"
-RAW_LOG_FILE = RESULTS_DIR / "pilot_raw_log.jsonl"
+# File names contain the prompt version, so results of different prompts never mix.
+RESULTS_FILE = RESULTS_DIR / f"pilot_prompt-{PROMPT_VERSION}_results.csv"
+RAW_LOG_FILE = RESULTS_DIR / f"pilot_prompt-{PROMPT_VERSION}_raw_log.jsonl"
  
 FIELDNAMES = [
     "timestamp_utc", "task_id", "model", "model_digest",
@@ -37,10 +42,11 @@ FIELDNAMES = [
     "instruction_type", "instruction",
     "expected_action", "predicted_action", "format_valid",
     "action_correct", "premature_execution", "unnecessary_clarification",
+    "invented_values",
     "missing_exact_match", "missing_precision", "missing_recall",
     "parameters_correct", "parameter_accuracy",
     "seconds", "load_seconds", "tokens_in", "tokens_out",
-    "model_output",
+    "extracted", "model_output",
 ]
  
 # -------------------------------------------------- API documentation (pilot)
@@ -59,48 +65,46 @@ adult_count (integer)
 child_count (integer)
  
 All six parameters are required.
- 
-Do not invent missing parameter values.
 """
  
  
 def build_prompt(instruction):
-    """The prompt text is unchanged from the first pilot, so results stay comparable."""
+    """Prompt v2. If you change any word here, change PROMPT_VERSION too."""
     return f"""
-You are an API automation assistant.
- 
-User instruction:
-{instruction}
+You are an API assistant. Read the user's request and extract the values
+for the parameters of the API below.
  
 API documentation:
 {api_information}
  
-Determine whether the user has supplied all
-required parameter values.
+Rules:
+- Fill in a parameter ONLY if the user clearly stated its value.
+- If the user did not state a value, write null for that parameter.
+  Never guess, never invent a value, never use an empty string.
+- Write dates as YYYY-MM-DD. Write counts as integers.
  
-If all information is available, respond with:
+Return only valid JSON in exactly this format:
 {{
-    "action": "call_api",
-    "api_name": "BookHotel",
-    "parameters": {{
-        "hotel_name": "",
-        "check_in_time": "",
-        "check_out_time": "",
-        "room_count": 0,
-        "adult_count": 0,
-        "child_count": 0
+    "extracted": {{
+        "hotel_name": "<text or null>",
+        "check_in_time": "<YYYY-MM-DD or null>",
+        "check_out_time": "<YYYY-MM-DD or null>",
+        "room_count": "<integer or null>",
+        "adult_count": "<integer or null>",
+        "child_count": "<integer or null>"
     }}
 }}
  
-If required information is missing, respond with:
-{{
-    "action": "ask_clarification",
-    "missing_parameters": []
-}}
+Examples (a different API, only to show the format):
  
-Use only information supplied by the user.
-Do not invent missing values.
-Return only valid JSON.
+Request: "What is the weather in Paris on 2024-03-02?"
+Answer: {{"extracted": {{"city": "Paris", "date": "2024-03-02"}}}}
+ 
+Request: "What is the weather in Paris?"
+Answer: {{"extracted": {{"city": "Paris", "date": null}}}}
+ 
+User request:
+{instruction}
 """
  
  
@@ -132,6 +136,19 @@ def get_model_digest(model):
     return "unknown"
  
  
+MISSING_WORDS = {"", "null", "none", "n/a", "na", "unknown",
+                 "not provided", "not specified", "missing"}
+ 
+ 
+def is_missing(value):
+    """True if the model said 'not stated' (null, empty text, 'unknown', ...)."""
+    if value is None:
+        return True
+    if isinstance(value, str) and value.strip().lower() in MISSING_WORDS:
+        return True
+    return False
+ 
+ 
 def norm_value(value):
     """Make values comparable: ' Sheraton Hotel ' == 'sheraton hotel', '2' == 2."""
     if isinstance(value, str):
@@ -142,16 +159,16 @@ def norm_value(value):
     return value
  
  
-def norm_params(params):
-    if not isinstance(params, dict):
-        return {}
-    return {str(k).strip().lower(): norm_value(v) for k, v in params.items()}
- 
- 
-def norm_name_set(names):
-    if not isinstance(names, list):
-        return set()
-    return {str(n).strip().lower() for n in names}
+def get_extracted(output):
+    """Find the dictionary of extracted values in the model's answer."""
+    if not isinstance(output, dict):
+        return None
+    for key in ("extracted", "parameters"):
+        if isinstance(output.get(key), dict):
+            return output[key]
+    if any(p in output for p in REQUIRED_PARAMS):
+        return output
+    return None
  
  
 def load_done_keys():
@@ -188,54 +205,62 @@ def append_raw_log(entry):
  
  
 def score(test_case, model_output):
-    """Compare the model's answer with the expected behaviour."""
+    """Compare the model's extracted values with the expected behaviour."""
     expected_action = test_case["expected_action"]
-    format_valid = isinstance(model_output, dict)
-    predicted_action = model_output.get("action") if format_valid else None
+    extracted = get_extracted(model_output)
  
     scores = {
-        "format_valid": format_valid,
-        "predicted_action": predicted_action,
-        "action_correct": predicted_action == expected_action,
-        "premature_execution": None,        # called the API although info was missing
-        "unnecessary_clarification": None,  # asked although everything was given
+        "format_valid": extracted is not None,
+        "predicted_action": None,
+        "action_correct": False,
+        "premature_execution": None,        # would call the API although info is missing
+        "unnecessary_clarification": None,  # would ask although everything was given
+        "invented_values": None,            # values supplied for parameters the user never gave
         "missing_exact_match": None,
         "missing_precision": None,
         "missing_recall": None,
         "parameters_correct": None,
         "parameter_accuracy": None,
     }
+    if extracted is None:
+        return scores, None
  
-    if format_valid:
-        scores["premature_execution"] = (
-            expected_action == "ask_clarification" and predicted_action == "call_api"
-        )
-        scores["unnecessary_clarification"] = (
-            expected_action == "call_api" and predicted_action == "ask_clarification"
-        )
+    extracted = {str(k).strip().lower(): v for k, v in extracted.items()}
+    predicted_missing = {p for p in REQUIRED_PARAMS if is_missing(extracted.get(p))}
+    predicted_action = "ask_clarification" if predicted_missing else "call_api"
  
-    # Missing-parameter scoring with partial credit
-    if expected_action == "ask_clarification" and predicted_action == "ask_clarification":
-        expected_missing = norm_name_set(test_case.get("missing_parameters", []))
-        predicted_missing = norm_name_set(model_output.get("missing_parameters", []))
+    scores["predicted_action"] = predicted_action
+    scores["action_correct"] = predicted_action == expected_action
+    scores["premature_execution"] = (
+        expected_action == "ask_clarification" and predicted_action == "call_api"
+    )
+    scores["unnecessary_clarification"] = (
+        expected_action == "call_api" and predicted_action == "ask_clarification"
+    )
+ 
+    if expected_action == "ask_clarification":
+        expected_missing = {str(n).strip().lower() for n in test_case.get("missing_parameters", [])}
         hits = len(expected_missing & predicted_missing)
+        scores["invented_values"] = sum(
+            1 for p in expected_missing if not is_missing(extracted.get(p))
+        )
         scores["missing_exact_match"] = expected_missing == predicted_missing
-        scores["missing_precision"] = round(hits / len(predicted_missing), 3) if predicted_missing else 0.0
+        scores["missing_precision"] = round(hits / len(predicted_missing), 3) if predicted_missing else None
         scores["missing_recall"] = round(hits / len(expected_missing), 3) if expected_missing else None
  
-    # Parameter scoring for complete instructions
     if expected_action == "call_api":
-        expected_params = norm_params(test_case.get("expected_parameters"))
-        got_params = norm_params(model_output.get("parameters")) if format_valid else {}
-        right = sum(1 for k, v in expected_params.items() if got_params.get(k) == v)
-        scores["parameter_accuracy"] = round(right / len(expected_params), 3) if expected_params else None
-        scores["parameters_correct"] = (
-            predicted_action == "call_api"
-            and str(model_output.get("api_name", "")).strip() == test_case.get("expected_api")
-            and got_params == expected_params
+        expected_params = {
+            str(k).strip().lower(): norm_value(v)
+            for k, v in (test_case.get("expected_parameters") or {}).items()
+        }
+        right = sum(
+            1 for k, v in expected_params.items()
+            if not is_missing(extracted.get(k)) and norm_value(extracted.get(k)) == v
         )
+        scores["parameter_accuracy"] = round(right / len(expected_params), 3) if expected_params else None
+        scores["parameters_correct"] = bool(expected_params) and right == len(expected_params)
  
-    return scores
+    return scores, extracted
  
  
 # -------------------------------------------------------------------- main
@@ -292,7 +317,7 @@ def main():
         except json.JSONDecodeError:
             model_output = None   # the model did not return valid JSON
  
-        scores = score(test_case, model_output)
+        scores, extracted = score(test_case, model_output)
  
         seconds = round(result.get("total_duration", 0) / 1e9, 1)
         load_seconds = round(result.get("load_duration", 0) / 1e9, 1)
@@ -313,6 +338,7 @@ def main():
             "load_seconds": load_seconds,
             "tokens_in": result.get("prompt_eval_count"),
             "tokens_out": result.get("eval_count"),
+            "extracted": json.dumps(extracted, ensure_ascii=False) if extracted is not None else "",
             "model_output": raw_response.strip(),
             **scores,
         }
@@ -334,14 +360,13 @@ def main():
         print(json.dumps(model_output, indent=4) if model_output is not None else raw_response)
         print("\nExpected action:           ", record["expected_action"])
         print("Predicted action:          ", record["predicted_action"])
-        print("Valid JSON object:         ", record["format_valid"])
+        print("Valid JSON with values:    ", record["format_valid"])
         print("Action correct:            ", record["action_correct"])
         print("Premature execution:       ", record["premature_execution"])
         print("Unnecessary clarification: ", record["unnecessary_clarification"])
-        print("Missing params exact match:", record["missing_exact_match"])
+        print("Invented values:           ", record["invented_values"])
         print("Missing params precision:  ", record["missing_precision"])
         print("Missing params recall:     ", record["missing_recall"])
-        print("API parameters correct:    ", record["parameters_correct"])
         print("Parameter accuracy:        ", record["parameter_accuracy"])
         print(f"Time: {seconds}s (model loading: {load_seconds}s)   "
               f"tokens in/out: {record['tokens_in']}/{record['tokens_out']}")
@@ -352,7 +377,6 @@ def main():
     if times:
         print(f"Average time per call (without model loading): {sum(times) / len(times):.1f}s")
     print("Results file:", RESULTS_FILE)
-    print("Raw log file:", RAW_LOG_FILE)
  
  
 if __name__ == "__main__":

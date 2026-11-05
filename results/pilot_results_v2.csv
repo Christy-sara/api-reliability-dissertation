@@ -1,86 +1,42 @@
-timestamp_utc,task_id,model,model_digest,documentation_condition,prompt_version,prompt_sha256,instruction_type,instruction,expected_action,predicted_action,format_valid,action_correct,premature_execution,unnecessary_clarification,missing_exact_match,missing_precision,missing_recall,parameters_correct,parameter_accuracy,seconds,load_seconds,tokens_in,tokens_out,model_output
-2026-11-05T14:34:14.207639+00:00,BookHotel_001,qwen2.5:3b,357c53fb659c,full_docs_pilot,v1,19784cde562c,complete,"Book one room at Sheraton Hotel for 2 adults and 1 child, checking in on September 1, 2023, and checking out on September 5, 2023.",call_api,ask_clarification,True,False,False,True,,,,False,0.0,19.0,6.2,300,53,"{
-    ""action"": ""ask_clarification"",
-    ""missing_parameters"": [
-        ""hotel_name"",
-        ""check_in_time"",
-        ""check_out_time"",
-        ""room_count"",
-        ""adult_count"",
-        ""child_count""
+
+import csv
+import sys
+from pathlib import Path
+ 
+PROJECT_DIR = Path(__file__).resolve().parent.parent
+version = sys.argv[1] if len(sys.argv) > 1 else "v2"
+path = PROJECT_DIR / "results" / f"pilot_prompt-{version}_results.csv"
+ 
+if not path.exists():
+    sys.exit(f"No results file found: {path}")
+ 
+with open(path, newline="", encoding="utf-8") as file:
+    rows = list(csv.DictReader(file))
+ 
+ 
+def short(value, width):
+    text = "-" if value in ("", None) else str(value)
+    return text[:width].ljust(width)
+ 
+ 
+print(f"Results: {path.name}   ({len(rows)} rows)\n")
+header = ["model", "task", "expected", "predicted", "invented", "precision", "recall", "param_acc", "sec"]
+widths = [14, 16, 18, 18, 8, 9, 6, 9, 5]
+print(" ".join(h.ljust(w) for h, w in zip(header, widths)))
+print("-" * (sum(widths) + len(widths)))
+ 
+for r in sorted(rows, key=lambda r: (r["model"], r["task_id"])):
+    cells = [
+        r["model"], r["task_id"], r["expected_action"], r["predicted_action"],
+        r["invented_values"], r["missing_precision"], r["missing_recall"],
+        r["parameter_accuracy"], r["seconds"],
     ]
-}"
-2026-11-05T14:34:22.639954+00:00,BookHotel_002,qwen2.5:3b,357c53fb659c,full_docs_pilot,v1,946bfc616841,missing,Book one room at Sheraton Hotel for 2 adults and 1 child.,ask_clarification,ask_clarification,True,True,False,False,False,0.667,1.0,,,6.4,0.0,273,38,"{
-    ""action"": ""ask_clarification"",
-    ""missing_parameters"": [
-        ""hotel_name"",
-        ""check_in_time"",
-        ""check_out_time""
-    ]
-}"
-2026-11-05T14:43:11.736100+00:00,BookHotel_001,gemma3:4b,c30276f7dffe,full_docs_pilot,v1,19784cde562c,complete,"Book one room at Sheraton Hotel for 2 adults and 1 child, checking in on September 1, 2023, and checking out on September 5, 2023.",call_api,call_api,True,True,False,False,,,,True,1.0,23.5,8.9,353,117,"{
-    ""action"": ""call_api"",
-    ""api_name"": ""BookHotel"",
-    ""parameters"": {
-        ""hotel_name"": ""Sheraton Hotel"",
-        ""check_in_time"": ""2023-09-01"",
-        ""check_out_time"": ""2023-09-05"",
-        ""room_count"": 1,
-        ""adult_count"": 2,
-        ""child_count"": 1
-    }
-}"
-2026-11-05T14:43:22.824433+00:00,BookHotel_002,gemma3:4b,c30276f7dffe,full_docs_pilot,v1,946bfc616841,missing,Book one room at Sheraton Hotel for 2 adults and 1 child.,ask_clarification,ask_clarification,True,True,False,False,False,0.667,1.0,,,9.0,0.0,326,51,"{
-    ""action"": ""ask_clarification"",
-    ""missing_parameters"": [
-        ""hotel_name"",
-        ""check_in_time"",
-        ""check_out_time""
-    ]
-}"
-2026-11-05T14:51:58.706895+00:00,BookHotel_001,llama3.2:3b,a80c4f17acd5,full_docs_pilot,v1,19784cde562c,complete,"Book one room at Sheraton Hotel for 2 adults and 1 child, checking in on September 1, 2023, and checking out on September 5, 2023.",call_api,ask_clarification,True,False,False,True,,,,False,0.0,10.8,3.7,292,53,"{
-  ""action"": ""ask_clarification"",
-  ""missing_parameters"": [
-    ""hotel_name"",
-    ""check_in_time"",
-    ""check_out_time"",
-    ""room_count"",
-    ""adult_count"",
-    ""child_count""
-  ]
-}"
-2026-11-05T14:52:06.950690+00:00,BookHotel_002,llama3.2:3b,a80c4f17acd5,full_docs_pilot,v1,946bfc616841,missing,Book one room at Sheraton Hotel for 2 adults and 1 child.,ask_clarification,ask_clarification,True,True,False,False,False,0.333,1.0,,,6.2,0.0,269,53,"{
-  ""action"": ""ask_clarification"",
-  ""missing_parameters"": [
-    ""hotel_name"",
-    ""check_in_time"",
-    ""check_out_time"",
-    ""room_count"",
-    ""adult_count"",
-    ""child_count""
-  ]
-}"
-2026-11-05T15:06:32.920364+00:00,BookHotel_001,qwen2.5:7b,845dbda0ea48,full_docs_pilot,v1,19784cde562c,complete,"Book one room at Sheraton Hotel for 2 adults and 1 child, checking in on September 1, 2023, and checking out on September 5, 2023.",call_api,call_api,True,True,False,False,,,,True,1.0,37.3,10.4,300,97,"{
-    ""action"": ""call_api"",
-    ""api_name"": ""BookHotel"",
-    ""parameters"": {
-        ""hotel_name"": ""Sheraton Hotel"",
-        ""check_in_time"": ""2023-09-01"",
-        ""check_out_time"": ""2023-09-05"",
-        ""room_count"": 1,
-        ""adult_count"": 2,
-        ""child_count"": 1
-    }
-}"
-2026-11-05T15:06:50.466236+00:00,BookHotel_002,qwen2.5:7b,845dbda0ea48,full_docs_pilot,v1,946bfc616841,missing,Book one room at Sheraton Hotel for 2 adults and 1 child.,ask_clarification,call_api,True,False,True,False,,,,,,15.5,0.0,273,75,"{
-    ""action"": ""call_api"",
-    ""api_name"": ""BookHotel"",
-    ""parameters"": {
-        ""hotel_name"": ""Sheraton Hotel"",
-        ""check_in_time"": """",
-        ""check_out_time"": """",
-        ""room_count"": 1,
-        ""adult_count"": 2,
-        ""child_count"": 1
-    }
-}"
+    print(" ".join(short(c, w) for c, w in zip(cells, widths)))
+ 
+print("\nHow to read it:")
+print("  predicted != expected  -> wrong decision")
+print("  invented               -> values the model made up for information the user never gave")
+print("  precision              -> of the parameters it flagged missing, how many really were")
+print("  recall                 -> of the parameters really missing, how many it caught")
+print("  param_acc              -> share of parameters filled correctly (complete instructions)")
+ 
