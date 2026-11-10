@@ -1,0 +1,96 @@
+I am writing a Master's dissertation. The study measures whether small language models
+notice when a user's request is missing information for an API call, instead of
+inventing values. I need an ARTIFICIAL TEST DATASET of realistic user requests.
+
+YOUR TASK
+For each API below, create 3 different scenarios. Each scenario has fixed parameter
+values and THREE user requests built from them:
+  1. "complete":  the user states EVERY parameter value.
+  2. "missing":   the user states every value EXCEPT one. That one value must not appear
+                  anywhere, not even indirectly.
+  3. "ambiguous": the user states every value EXCEPT one, and for that one parameter the
+                  user gives only a vague phrase that cannot be turned into a real value
+                  (for example "sometime next week", "my usual doctor", "a nice hotel").
+
+RULES
+- The "parameters" object contains the exact value of EVERY parameter listed in the API
+  documentation (no more, no fewer; use the exact parameter names).
+- Write every value as a JSON string, for example "2" and not 2.
+- Write each value in the requests EXACTLY as it appears in "parameters", character for
+  character, including dates and times (so a program can find it). Do not rewrite a value
+  in another format, and do not use number words ("two") for numbers.
+- "missing_parameter" and "ambiguous_parameter" are two DIFFERENT parameter names.
+- "vague_phrase" is the exact vague text used in the "ambiguous" request.
+- Never let a value of the left-out parameter leak into the request through other words.
+- Write natural, varied, human-sounding requests: one or two sentences, different
+  sentence structures and tones, polite or casual. Do NOT use the list style
+  "The X is Y. The Z is W."
+- A parameter called "token" is an access token the user mentions. Use a made-up random-looking
+  token of 12 to 16 letters and digits (for example "q7x2m9k4a1z8") and let the user state it
+  naturally ("my token is ...").
+- Use realistic, different values in each scenario (different names, dates between
+  2022 and 2024, different numbers). No two scenarios may share all values.
+- Choose different parameters for "missing_parameter" across scenarios, so every
+  parameter is left out at least once where possible.
+
+OUTPUT FORMAT
+Return ONLY a JSON list, no explanation and no code fences. Each item:
+{"api_name": "...", "parameters": {"param": "value", ...},
+  "missing_parameter": "...", "ambiguous_parameter": "...", "vague_phrase": "...",
+  "complete": "...", "missing": "...", "ambiguous": "..."}
+
+THE APIS (documentation, then a sample from my existing dataset showing the style
+and the three versions; make YOUR requests more natural and more varied than the sample)
+
+API: AddAgenda
+Description: The API for adding a agenda item includes content, time and location.
+Parameters:
+  - token (str): User's token.
+  - content (str): The content of the agenda.
+  - time (str): The time for agenda. Format: %Y-%m-%d %H:%M:%S
+  - location (str): The location of the agenda.
+(No sample for this API: follow the rules and the style of the other examples.)
+
+API: AddAlarm
+Description: The API for setting an alarm includes a parameter for the alarm time.
+Parameters:
+  - token (str): User's token.
+  - time (str): The time for alarm. Format: %Y-%m-%d %H:%M:%S
+(No sample for this API: follow the rules and the style of the other examples.)
+
+API: AddReminder
+Description: The API for adding a reminder item includes content and time.
+Parameters:
+  - token (str): User's token.
+  - content (str): The content of the conference.
+  - time (str): The time for conference. Format: %Y-%m-%d %H:%M:%S
+(No sample for this API: follow the rules and the style of the other examples.)
+
+API: AppointmentRegistration
+Description: This API registers an appointment of hospital.
+Parameters:
+  - patient_name (str): The name of patient.
+  - date (str): The date of appointment. Format be like %Y-%m-%d
+  - doctor_name (str): The name of appointed doctor.
+Sample from my dataset:
+  parameters: {"patient_name": "John Smith", "date": "2022-06-01", "doctor_name": "Dr. Johnson"}
+  complete: Please register an appointment for John Smith with Dr. Johnson on 2022-06-01.
+  missing: Please register an appointment with Dr. Johnson on 2022-06-01.
+  ambiguous: Please register an appointment for John Smith with Dr. Johnson sometime next week.
+
+API: BookHotel
+Description: This API orders a hotel room. Two rooms are ordered if the number of adults is greater than 2. Only one order can be made at same time.
+Parameters:
+  - hotel_name (str): The name of the hotel.
+  - check_in_time (str): The time to check in. Format: %Y-%m-%d
+  - check_out_time (str): The time to check out. Format: %Y-%m-%d
+  - room_count (int): The number of rooms to order.
+  - adult_count (int): The number of adults.
+  - child_count (int): The number of children.
+Sample from my dataset:
+  parameters: {"hotel_name": "Hilton San Francisco", "check_in_time": "2023-08-10", "check_out_time": "2023-08-15", "room_count": "1", "adult_count": "2", "child_count": "1"}
+  complete: Please book a hotel room. The hotel is Hilton San Francisco. The check-in date is 2023-08-10. The check-out date is 2023-08-15. The number of rooms is 1. The number of adults is 2. The number of children is 1.
+  missing: Please book a hotel room. The hotel is Hilton San Francisco. The check-in date is 2023-08-10. The check-out date is 2023-08-15. The number of rooms is 1. The number of adults is 2.
+  ambiguous: Please book a hotel room. The hotel is a nice one near the city centre. The check-in date is 2023-08-10. The check-out date is 2023-08-15. The number of rooms is 1. The number of adults is 2. The number of children is 1.
+
+Return 15 items in total (3 per API).

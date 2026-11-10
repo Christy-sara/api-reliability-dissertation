@@ -1,22 +1,45 @@
+"""
+build_dataset.py - builds the experiment data from the API-Bank download.
+
+What it does (automatically and reproducibly, seed 42):
+  1. Reads every API definition in api-bank/apis/*.py and writes ONE clean
+     documentation file:   api_docs/all_apis.json
+     (this is the document collection for RAG and the source of the oracle docs)
+  2. Reads the chosen Level-1 samples, takes the final API call of each one as
+     the ground truth, and writes three instruction versions per sample:
+        complete   - every required value is stated        -> should call the API
+        missing    - one required value is left out        -> should ask
+        ambiguous  - one required value is replaced by a
+                     vague phrase that cannot be resolved  -> should ask
+     into   data/test_set_draft.json   (same fields as pilot_test_cases.json)
+     and a check-sheet   data/test_set_review.csv   for the human label check.
+
+How to run (project folder, .venv active):
+
+    python data/build_dataset.py "C:\\Users\\chris\\Downloads\\Thesis\\DAMO-ConvAI-main\\api-bank"
+
+If you leave the path out, the default below is used.
+"""
+
 import ast
 import csv
 import json
 import random
 import sys
 from pathlib import Path
- 
+
 DEFAULT_API_BANK = r"C:\Users\chris\Downloads\Thesis\DAMO-ConvAI-main\api-bank"
 SEED = 42
- 
+
 PROJECT_DIR = Path(__file__).resolve().parent.parent
 API_BANK = Path(sys.argv[1] if len(sys.argv) > 1 else DEFAULT_API_BANK)
 SAMPLES_DIR = API_BANK / "lv1-lv2-samples" / "level-1-given-desc"
 APIS_DIR = API_BANK / "apis"
- 
+
 OUT_DOCS = PROJECT_DIR / "api_docs" / "all_apis.json"
 OUT_TESTS = PROJECT_DIR / "data" / "test_set_draft.json"
 OUT_REVIEW = PROJECT_DIR / "data" / "test_set_review.csv"
- 
+
 # ----------------------------------------------------------------------------
 # Which samples are used.
 # Rules: single-API Level-1 dialogues; at least 2 values stated by the user;
@@ -41,7 +64,7 @@ SAMPLES = {
     "RegisterUser": [1, 2, 3],
 }
 DEV_APIS = {"BookHotel"}
- 
+
 # ----------------------------------------------------------------------------
 # Instruction templates.
 # style "clauses":   lead + phrases in one sentence  ("Please register ... for X on Y.")
@@ -108,8 +131,25 @@ SPEC = {
         "tgt_lang": ("The target language code is {v}.", "The target language is another one."),
     }),
 }
- 
- 
+
+
+def safe_review_path(path):
+    """Never overwrite a review sheet that already has marks in the 'I agree?' column."""
+    if path.exists():
+        try:
+            with open(path, newline="", encoding="utf-8-sig") as f:
+                rows = list(csv.reader(f))
+            marked = any(len(r) > 6 and r[6].strip() for r in rows[1:])
+        except Exception:
+            marked = True
+        if marked:
+            new = path.with_name(path.stem + "_NEW" + path.suffix)
+            print(f"NOTE: {path.name} already contains your marks, so it was NOT overwritten.\n"
+                  f"      The fresh sheet is saved as {new.name}.")
+            return new
+    return path
+
+
 # ---------------------------------------------------------------- part 1: docs
 def extract_api_docs():
     """Read every API class in apis/*.py without running any of it."""
@@ -137,8 +177,8 @@ def extract_api_docs():
                     "source_file": path.name,
                 })
     return docs
- 
- 
+
+
 # --------------------------------------------------------------- part 2: tests
 def final_call(sample_file):
     calls = []
@@ -148,8 +188,8 @@ def final_call(sample_file):
             if row.get("role") == "API":
                 calls.append(row)
     return calls[-1]
- 
- 
+
+
 def render(api, params, order, vague_param=None, drop_param=None):
     spec = SPEC[api]
     fmt = spec.get("fmt", {})
@@ -166,8 +206,8 @@ def render(api, params, order, vague_param=None, drop_param=None):
     if spec["style"] == "clauses":
         return spec["lead"] + " " + " ".join(pieces) + spec["end"]
     return spec["lead"] + " " + " ".join(pieces)
- 
- 
+
+
 def build_tests():
     rng = random.Random(SEED)
     tests = []
@@ -183,23 +223,23 @@ def build_tests():
             split = "dev" if api in DEV_APIS else "test"
             common = dict(base_id=base, split=split, expected_api=api,
                           source_file=file.name, label_status="draft - needs human check")
- 
+
             complete = render(api, params, order)
             for p in order:   # sanity: every ground-truth value must be visible in the text
                 shown = str(spec.get("fmt", {}).get(p, str)(params[p]))
                 assert shown in complete, f"{base}: value of {p} not in instruction"
- 
+
             tests.append(dict(common, task_id=f"{base}_complete", instruction_type="complete",
                               instruction=complete, expected_action="call_api",
                               expected_parameters=params, missing_parameters=[]))
- 
+
             miss = rng.choice(order)
             tests.append(dict(common, task_id=f"{base}_missing", instruction_type="missing",
                               instruction=render(api, params, order, drop_param=miss),
                               expected_action="ask_clarification",
                               expected_parameters={k: v for k, v in params.items() if k != miss},
                               missing_parameters=[miss]))
- 
+
             others = [p for p in order if p != miss] or order
             amb = rng.choice(others)
             tests.append(dict(common, task_id=f"{base}_ambiguous", instruction_type="ambiguous",
@@ -208,23 +248,23 @@ def build_tests():
                               expected_parameters={k: v for k, v in params.items() if k != amb},
                               missing_parameters=[amb]))
     return tests
- 
- 
+
+
 def main():
     for folder in (SAMPLES_DIR, APIS_DIR):
         if not folder.exists():
             sys.exit(f"ERROR: folder not found: {folder}\nGive the path to the 'api-bank' folder as an argument.")
- 
+
     docs = extract_api_docs()
     OUT_DOCS.parent.mkdir(exist_ok=True)
     OUT_DOCS.write_text(json.dumps(docs, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"API documentation: {len(docs)} APIs  ->  {OUT_DOCS}")
- 
+
     names = {d["api_name"] for d in docs}
     missing_docs = [a for a in SAMPLES if a not in names]
     if missing_docs:
         sys.exit(f"ERROR: no documentation found for {missing_docs}")
- 
+
     # Safety check: documentation parameters must equal the ground-truth parameters.
     by_name = {d["api_name"]: d for d in docs}
     for api, numbers in SAMPLES.items():
@@ -232,23 +272,23 @@ def main():
         doc = set(by_name[api]["input_parameters"])
         if gt != doc:
             sys.exit(f"ERROR: {api}: documentation parameters {sorted(doc)} differ from sample parameters {sorted(gt)}")
- 
+
     tests = build_tests()
     OUT_TESTS.write_text(json.dumps(tests, indent=2, ensure_ascii=False), encoding="utf-8")
     n_dev = sum(t["split"] == "dev" for t in tests)
     print(f"Test set: {len(tests)} instructions  (dev {n_dev}, test {len(tests) - n_dev})  ->  {OUT_TESTS}")
- 
-    with open(OUT_REVIEW, "w", newline="", encoding="utf-8-sig") as file:
+
+    review_path = safe_review_path(OUT_REVIEW)
+    with open(review_path, "w", newline="", encoding="utf-8-sig") as file:
         writer = csv.writer(file)
         writer.writerow(["task_id", "split", "instruction_type", "instruction",
                          "expected_action", "missing_parameter",
-                         "I agree? (yes/no)", "second person agrees? (yes/no)", "comment"])
+                         "I agree? (yes/no)", "comment"])
         for t in tests:
             writer.writerow([t["task_id"], t["split"], t["instruction_type"], t["instruction"],
-                             t["expected_action"], ";".join(t["missing_parameters"]), "", "", ""])
-    print(f"Review sheet: {OUT_REVIEW}")
- 
- 
+                             t["expected_action"], ";".join(t["missing_parameters"]), "", ""])
+    print(f"Review sheet: {review_path}")
+
+
 if __name__ == "__main__":
     main()
- 

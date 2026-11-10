@@ -1,0 +1,11 @@
+GENERATION RECORD (Dataset B, synthetic instructions)
+
+Model name and version: ChatGPT, free version (ChatGPT "classic" web interface). GPT-6 Model
+Date of generation: 08.11.2026
+Settings (temperature etc.): default settings of the web interface 
+Prompt: synthetic/prompts/batch1.txt to batch5.txt, used unchanged, each pasted into a new chat
+Output: JSON replies saved as synthetic/raw/batch1.json to batch5.json
+Number of attempts per batch: 1 attempt for each of the 5 batches. 
+Regeneration: 2 BookHotel scenarios in batch 1 were rejected by the automatic checker (a value written in a different form; a second value dropped). They were regenerated in the same chat with a short correction message, and saved as batch6.json.
+Validation: automatic check with data/synthetic_data.py validate (75 of 77 scenarios accepted, 2 rejected as above), followed by the author's manual check.
+Removed afterwards: 5 borderline "ambiguous" instructions (QueryHealthData_S1, ModifyAlarm_S2, BookHotel_S3, ModifyRegistration_S3, QueryStock_S3) and, in Dataset A, 3 duplicate instructions.

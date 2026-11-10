@@ -1,0 +1,6 @@
+Scenarios received: 77   accepted: 75   rejected: 2
+Instructions written: 225   per API: {'AddAgenda': 3, 'AddAlarm': 3, 'AddReminder': 3, 'AppointmentRegistration': 3, 'BookHotel': 3, 'CancelTimedSwitch': 3, 'DeleteAgenda': 3, 'DeleteAlarm': 3, 'DeleteReminder': 3, 'DocumentQA': 3, 'GetUserToken': 3, 'ModifyAgenda': 3, 'ModifyAlarm': 3, 'ModifyPassword': 3, 'ModifyRegistration': 3, 'ModifyReminder': 3, 'OpenBankAccount': 3, 'QueryAgenda': 3, 'QueryAlarm': 3, 'QueryHealthData': 3, 'QueryRegistration': 3, 'QueryReminder': 3, 'QueryStock': 3, 'RegisterUser': 3, 'SendEmail': 3}
+
+REJECTED batch1.json / BookHotel: complete: value of child_count ('0') not found; missing: value of child_count ('0') not found; ambiguous: value of child_count ('0') not found
+REJECTED batch1.json / BookHotel: missing: value of check_out_time ('2024-07-13') not found
+WARNING  batch6.json / BookHotel: missing: absence of child_count cannot be checked automatically (same value as another parameter)

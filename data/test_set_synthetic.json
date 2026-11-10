@@ -1,0 +1,4193 @@
+[
+  {
+    "base_id": "AddAgenda_S1",
+    "split": "test",
+    "expected_api": "AddAgenda",
+    "dataset": "B_synthetic",
+    "source_file": "batch1.json",
+    "label_status": "draft - needs human check",
+    "task_id": "AddAgenda_S1_complete",
+    "instruction_type": "complete",
+    "instruction": "Hey, please add an agenda item to discuss quarterly marketing strategy on 2023-04-18 14:30:00 in Conference Room B. My token is k8m2x9p4q7w1.",
+    "expected_action": "call_api",
+    "expected_parameters": {
+      "token": "k8m2x9p4q7w1",
+      "content": "Discuss quarterly marketing strategy",
+      "time": "2023-04-18 14:30:00",
+      "location": "Conference Room B"
+    },
+    "missing_parameters": []
+  },
+  {
+    "base_id": "AddAgenda_S1",
+    "split": "test",
+    "expected_api": "AddAgenda",
+    "dataset": "B_synthetic",
+    "source_file": "batch1.json",
+    "label_status": "draft - needs human check",
+    "task_id": "AddAgenda_S1_missing",
+    "instruction_type": "missing",
+    "instruction": "Hey, please add an agenda item to discuss quarterly marketing strategy on 2023-04-18 14:30:00. My token is k8m2x9p4q7w1.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "token": "k8m2x9p4q7w1",
+      "content": "Discuss quarterly marketing strategy",
+      "time": "2023-04-18 14:30:00"
+    },
+    "missing_parameters": [
+      "location"
+    ]
+  },
+  {
+    "base_id": "AddAgenda_S1",
+    "split": "test",
+    "expected_api": "AddAgenda",
+    "dataset": "B_synthetic",
+    "source_file": "batch1.json",
+    "label_status": "draft - needs human check",
+    "task_id": "AddAgenda_S1_ambiguous",
+    "instruction_type": "ambiguous",
+    "instruction": "Hey, please add an agenda item to discuss quarterly marketing strategy sometime in the afternoon at Conference Room B. My token is k8m2x9p4q7w1.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "token": "k8m2x9p4q7w1",
+      "content": "Discuss quarterly marketing strategy",
+      "location": "Conference Room B"
+    },
+    "missing_parameters": [
+      "time"
+    ]
+  },
+  {
+    "base_id": "AddAgenda_S2",
+    "split": "test",
+    "expected_api": "AddAgenda",
+    "dataset": "B_synthetic",
+    "source_file": "batch1.json",
+    "label_status": "draft - needs human check",
+    "task_id": "AddAgenda_S2_complete",
+    "instruction_type": "complete",
+    "instruction": "Could you put a team project progress review on my agenda for 2022-11-09 09:15:00 at Berlin Office, Room 204? My token is z5n8c2v9m4k7.",
+    "expected_action": "call_api",
+    "expected_parameters": {
+      "token": "z5n8c2v9m4k7",
+      "content": "Team project progress review",
+      "time": "2022-11-09 09:15:00",
+      "location": "Berlin Office, Room 204"
+    },
+    "missing_parameters": []
+  },
+  {
+    "base_id": "AddAgenda_S2",
+    "split": "test",
+    "expected_api": "AddAgenda",
+    "dataset": "B_synthetic",
+    "source_file": "batch1.json",
+    "label_status": "draft - needs human check",
+    "task_id": "AddAgenda_S2_missing",
+    "instruction_type": "missing",
+    "instruction": "Could you put something on my agenda for 2022-11-09 09:15:00 at Berlin Office, Room 204? My token is z5n8c2v9m4k7.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "token": "z5n8c2v9m4k7",
+      "time": "2022-11-09 09:15:00",
+      "location": "Berlin Office, Room 204"
+    },
+    "missing_parameters": [
+      "content"
+    ]
+  },
+  {
+    "base_id": "AddAgenda_S2",
+    "split": "test",
+    "expected_api": "AddAgenda",
+    "dataset": "B_synthetic",
+    "source_file": "batch1.json",
+    "label_status": "draft - needs human check",
+    "task_id": "AddAgenda_S2_ambiguous",
+    "instruction_type": "ambiguous",
+    "instruction": "Could you add a team project progress review for 2022-11-09 09:15:00 somewhere convenient in the office? My token is z5n8c2v9m4k7.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "token": "z5n8c2v9m4k7",
+      "content": "Team project progress review",
+      "time": "2022-11-09 09:15:00"
+    },
+    "missing_parameters": [
+      "location"
+    ]
+  },
+  {
+    "base_id": "AddAgenda_S3",
+    "split": "test",
+    "expected_api": "AddAgenda",
+    "dataset": "B_synthetic",
+    "source_file": "batch1.json",
+    "label_status": "draft - needs human check",
+    "task_id": "AddAgenda_S3_complete",
+    "instruction_type": "complete",
+    "instruction": "Please add a meeting with the university thesis supervisor to my agenda on 2024-02-22 16:00:00 at Library Study Room 3. My token is r9w3j6a2t8p5.",
+    "expected_action": "call_api",
+    "expected_parameters": {
+      "token": "r9w3j6a2t8p5",
+      "content": "Meeting with the university thesis supervisor",
+      "time": "2024-02-22 16:00:00",
+      "location": "Library Study Room 3"
+    },
+    "missing_parameters": []
+  },
+  {
+    "base_id": "AddAgenda_S3",
+    "split": "test",
+    "expected_api": "AddAgenda",
+    "dataset": "B_synthetic",
+    "source_file": "batch1.json",
+    "label_status": "draft - needs human check",
+    "task_id": "AddAgenda_S3_missing",
+    "instruction_type": "missing",
+    "instruction": "Please add a meeting with the university thesis supervisor at Library Study Room 3. My token is r9w3j6a2t8p5.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "token": "r9w3j6a2t8p5",
+      "content": "Meeting with the university thesis supervisor",
+      "location": "Library Study Room 3"
+    },
+    "missing_parameters": [
+      "time"
+    ]
+  },
+  {
+    "base_id": "AddAgenda_S3",
+    "split": "test",
+    "expected_api": "AddAgenda",
+    "dataset": "B_synthetic",
+    "source_file": "batch1.json",
+    "label_status": "draft - needs human check",
+    "task_id": "AddAgenda_S3_ambiguous",
+    "instruction_type": "ambiguous",
+    "instruction": "Please add something important about my studies to my agenda on 2024-02-22 16:00:00 at Library Study Room 3. My token is r9w3j6a2t8p5.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "token": "r9w3j6a2t8p5",
+      "time": "2024-02-22 16:00:00",
+      "location": "Library Study Room 3"
+    },
+    "missing_parameters": [
+      "content"
+    ]
+  },
+  {
+    "base_id": "AddAlarm_S1",
+    "split": "test",
+    "expected_api": "AddAlarm",
+    "dataset": "B_synthetic",
+    "source_file": "batch1.json",
+    "label_status": "draft - needs human check",
+    "task_id": "AddAlarm_S1_complete",
+    "instruction_type": "complete",
+    "instruction": "Please set an alarm for 2023-07-14 06:45:00. My token is a7m4q9x2b6k8.",
+    "expected_action": "call_api",
+    "expected_parameters": {
+      "token": "a7m4q9x2b6k8",
+      "time": "2023-07-14 06:45:00"
+    },
+    "missing_parameters": []
+  },
+  {
+    "base_id": "AddAlarm_S1",
+    "split": "test",
+    "expected_api": "AddAlarm",
+    "dataset": "B_synthetic",
+    "source_file": "batch1.json",
+    "label_status": "draft - needs human check",
+    "task_id": "AddAlarm_S1_missing",
+    "instruction_type": "missing",
+    "instruction": "Please set an alarm for me. My token is a7m4q9x2b6k8.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "token": "a7m4q9x2b6k8"
+    },
+    "missing_parameters": [
+      "time"
+    ]
+  },
+  {
+    "base_id": "AddAlarm_S1",
+    "split": "test",
+    "expected_api": "AddAlarm",
+    "dataset": "B_synthetic",
+    "source_file": "batch1.json",
+    "label_status": "draft - needs human check",
+    "task_id": "AddAlarm_S1_ambiguous",
+    "instruction_type": "ambiguous",
+    "instruction": "Please set an alarm for 2023-07-14 06:45:00. My token is my usual access token.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "time": "2023-07-14 06:45:00"
+    },
+    "missing_parameters": [
+      "token"
+    ]
+  },
+  {
+    "base_id": "AddAlarm_S2",
+    "split": "test",
+    "expected_api": "AddAlarm",
+    "dataset": "B_synthetic",
+    "source_file": "batch1.json",
+    "label_status": "draft - needs human check",
+    "task_id": "AddAlarm_S2_complete",
+    "instruction_type": "complete",
+    "instruction": "Could you wake me up with an alarm on 2022-12-25 07:30:00? My token is p3d8n5y1c7v9.",
+    "expected_action": "call_api",
+    "expected_parameters": {
+      "token": "p3d8n5y1c7v9",
+      "time": "2022-12-25 07:30:00"
+    },
+    "missing_parameters": []
+  },
+  {
+    "base_id": "AddAlarm_S2",
+    "split": "test",
+    "expected_api": "AddAlarm",
+    "dataset": "B_synthetic",
+    "source_file": "batch1.json",
+    "label_status": "draft - needs human check",
+    "task_id": "AddAlarm_S2_missing",
+    "instruction_type": "missing",
+    "instruction": "Could you wake me up with an alarm on 2022-12-25 07:30:00?",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "time": "2022-12-25 07:30:00"
+    },
+    "missing_parameters": [
+      "token"
+    ]
+  },
+  {
+    "base_id": "AddAlarm_S2",
+    "split": "test",
+    "expected_api": "AddAlarm",
+    "dataset": "B_synthetic",
+    "source_file": "batch1.json",
+    "label_status": "draft - needs human check",
+    "task_id": "AddAlarm_S2_ambiguous",
+    "instruction_type": "ambiguous",
+    "instruction": "Could you set an alarm for early in the morning? My token is p3d8n5y1c7v9.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "token": "p3d8n5y1c7v9"
+    },
+    "missing_parameters": [
+      "time"
+    ]
+  },
+  {
+    "base_id": "AddAlarm_S3",
+    "split": "test",
+    "expected_api": "AddAlarm",
+    "dataset": "B_synthetic",
+    "source_file": "batch1.json",
+    "label_status": "draft - needs human check",
+    "task_id": "AddAlarm_S3_complete",
+    "instruction_type": "complete",
+    "instruction": "I need an alarm set for 2024-09-03 22:15:00, please. My token is h6t2w9e4r8m3.",
+    "expected_action": "call_api",
+    "expected_parameters": {
+      "token": "h6t2w9e4r8m3",
+      "time": "2024-09-03 22:15:00"
+    },
+    "missing_parameters": []
+  },
+  {
+    "base_id": "AddAlarm_S3",
+    "split": "test",
+    "expected_api": "AddAlarm",
+    "dataset": "B_synthetic",
+    "source_file": "batch1.json",
+    "label_status": "draft - needs human check",
+    "task_id": "AddAlarm_S3_missing",
+    "instruction_type": "missing",
+    "instruction": "I need an alarm set, please. My token is h6t2w9e4r8m3.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "token": "h6t2w9e4r8m3"
+    },
+    "missing_parameters": [
+      "time"
+    ]
+  },
+  {
+    "base_id": "AddAlarm_S3",
+    "split": "test",
+    "expected_api": "AddAlarm",
+    "dataset": "B_synthetic",
+    "source_file": "batch1.json",
+    "label_status": "draft - needs human check",
+    "task_id": "AddAlarm_S3_ambiguous",
+    "instruction_type": "ambiguous",
+    "instruction": "I need an alarm set for 2024-09-03 22:15:00, please. My token is the token I normally use.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "time": "2024-09-03 22:15:00"
+    },
+    "missing_parameters": [
+      "token"
+    ]
+  },
+  {
+    "base_id": "AddReminder_S1",
+    "split": "test",
+    "expected_api": "AddReminder",
+    "dataset": "B_synthetic",
+    "source_file": "batch1.json",
+    "label_status": "draft - needs human check",
+    "task_id": "AddReminder_S1_complete",
+    "instruction_type": "complete",
+    "instruction": "Can you remind me to submit the final research proposal on 2023-05-16 10:00:00? My token is c4x8m2q7n9p5.",
+    "expected_action": "call_api",
+    "expected_parameters": {
+      "token": "c4x8m2q7n9p5",
+      "content": "Submit the final research proposal",
+      "time": "2023-05-16 10:00:00"
+    },
+    "missing_parameters": []
+  },
+  {
+    "base_id": "AddReminder_S1",
+    "split": "test",
+    "expected_api": "AddReminder",
+    "dataset": "B_synthetic",
+    "source_file": "batch1.json",
+    "label_status": "draft - needs human check",
+    "task_id": "AddReminder_S1_missing",
+    "instruction_type": "missing",
+    "instruction": "Can you remind me to submit the final research proposal? My token is c4x8m2q7n9p5.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "token": "c4x8m2q7n9p5",
+      "content": "Submit the final research proposal"
+    },
+    "missing_parameters": [
+      "time"
+    ]
+  },
+  {
+    "base_id": "AddReminder_S1",
+    "split": "test",
+    "expected_api": "AddReminder",
+    "dataset": "B_synthetic",
+    "source_file": "batch1.json",
+    "label_status": "draft - needs human check",
+    "task_id": "AddReminder_S1_ambiguous",
+    "instruction_type": "ambiguous",
+    "instruction": "Can you remind me about an important university task on 2023-05-16 10:00:00? My token is c4x8m2q7n9p5.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "token": "c4x8m2q7n9p5",
+      "time": "2023-05-16 10:00:00"
+    },
+    "missing_parameters": [
+      "content"
+    ]
+  },
+  {
+    "base_id": "AddReminder_S2",
+    "split": "test",
+    "expected_api": "AddReminder",
+    "dataset": "B_synthetic",
+    "source_file": "batch1.json",
+    "label_status": "draft - needs human check",
+    "task_id": "AddReminder_S2_complete",
+    "instruction_type": "complete",
+    "instruction": "Please remind me to pay the electricity bill on 2022-08-21 18:30:00. My token is v9k3a6d2w5r8.",
+    "expected_action": "call_api",
+    "expected_parameters": {
+      "token": "v9k3a6d2w5r8",
+      "content": "Pay the electricity bill",
+      "time": "2022-08-21 18:30:00"
+    },
+    "missing_parameters": []
+  },
+  {
+    "base_id": "AddReminder_S2",
+    "split": "test",
+    "expected_api": "AddReminder",
+    "dataset": "B_synthetic",
+    "source_file": "batch1.json",
+    "label_status": "draft - needs human check",
+    "task_id": "AddReminder_S2_missing",
+    "instruction_type": "missing",
+    "instruction": "Please set a reminder for 2022-08-21 18:30:00. My token is v9k3a6d2w5r8.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "token": "v9k3a6d2w5r8",
+      "time": "2022-08-21 18:30:00"
+    },
+    "missing_parameters": [
+      "content"
+    ]
+  },
+  {
+    "base_id": "AddReminder_S2",
+    "split": "test",
+    "expected_api": "AddReminder",
+    "dataset": "B_synthetic",
+    "source_file": "batch1.json",
+    "label_status": "draft - needs human check",
+    "task_id": "AddReminder_S2_ambiguous",
+    "instruction_type": "ambiguous",
+    "instruction": "Please remind me to pay the electricity bill later this evening. My token is v9k3a6d2w5r8.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "token": "v9k3a6d2w5r8",
+      "content": "Pay the electricity bill"
+    },
+    "missing_parameters": [
+      "time"
+    ]
+  },
+  {
+    "base_id": "AddReminder_S3",
+    "split": "test",
+    "expected_api": "AddReminder",
+    "dataset": "B_synthetic",
+    "source_file": "batch1.json",
+    "label_status": "draft - needs human check",
+    "task_id": "AddReminder_S3_complete",
+    "instruction_type": "complete",
+    "instruction": "Don't let me forget to attend the online machine learning workshop on 2024-03-12 13:45:00. My token is j5q8b3n7x2m9.",
+    "expected_action": "call_api",
+    "expected_parameters": {
+      "token": "j5q8b3n7x2m9",
+      "content": "Attend the online machine learning workshop",
+      "time": "2024-03-12 13:45:00"
+    },
+    "missing_parameters": []
+  },
+  {
+    "base_id": "AddReminder_S3",
+    "split": "test",
+    "expected_api": "AddReminder",
+    "dataset": "B_synthetic",
+    "source_file": "batch1.json",
+    "label_status": "draft - needs human check",
+    "task_id": "AddReminder_S3_missing",
+    "instruction_type": "missing",
+    "instruction": "Don't let me forget to attend the online machine learning workshop on 2024-03-12 13:45:00.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "content": "Attend the online machine learning workshop",
+      "time": "2024-03-12 13:45:00"
+    },
+    "missing_parameters": [
+      "token"
+    ]
+  },
+  {
+    "base_id": "AddReminder_S3",
+    "split": "test",
+    "expected_api": "AddReminder",
+    "dataset": "B_synthetic",
+    "source_file": "batch1.json",
+    "label_status": "draft - needs human check",
+    "task_id": "AddReminder_S3_ambiguous",
+    "instruction_type": "ambiguous",
+    "instruction": "Don't let me forget something related to my professional development on 2024-03-12 13:45:00. My token is j5q8b3n7x2m9.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "token": "j5q8b3n7x2m9",
+      "time": "2024-03-12 13:45:00"
+    },
+    "missing_parameters": [
+      "content"
+    ]
+  },
+  {
+    "base_id": "AppointmentRegistration_S1",
+    "split": "test",
+    "expected_api": "AppointmentRegistration",
+    "dataset": "B_synthetic",
+    "source_file": "batch1.json",
+    "label_status": "draft - needs human check",
+    "task_id": "AppointmentRegistration_S1_complete",
+    "instruction_type": "complete",
+    "instruction": "I'd like to arrange a hospital appointment for Emily Carter with Dr. Michael Brown on 2023-06-19.",
+    "expected_action": "call_api",
+    "expected_parameters": {
+      "patient_name": "Emily Carter",
+      "date": "2023-06-19",
+      "doctor_name": "Dr. Michael Brown"
+    },
+    "missing_parameters": []
+  },
+  {
+    "base_id": "AppointmentRegistration_S1",
+    "split": "test",
+    "expected_api": "AppointmentRegistration",
+    "dataset": "B_synthetic",
+    "source_file": "batch1.json",
+    "label_status": "draft - needs human check",
+    "task_id": "AppointmentRegistration_S1_missing",
+    "instruction_type": "missing",
+    "instruction": "I'd like to arrange a hospital appointment with Dr. Michael Brown on 2023-06-19.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "date": "2023-06-19",
+      "doctor_name": "Dr. Michael Brown"
+    },
+    "missing_parameters": [
+      "patient_name"
+    ]
+  },
+  {
+    "base_id": "AppointmentRegistration_S1",
+    "split": "test",
+    "expected_api": "AppointmentRegistration",
+    "dataset": "B_synthetic",
+    "source_file": "batch1.json",
+    "label_status": "draft - needs human check",
+    "task_id": "AppointmentRegistration_S1_ambiguous",
+    "instruction_type": "ambiguous",
+    "instruction": "I'd like to arrange a hospital appointment for Emily Carter with Dr. Michael Brown sometime next month.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "patient_name": "Emily Carter",
+      "doctor_name": "Dr. Michael Brown"
+    },
+    "missing_parameters": [
+      "date"
+    ]
+  },
+  {
+    "base_id": "AppointmentRegistration_S2",
+    "split": "test",
+    "expected_api": "AppointmentRegistration",
+    "dataset": "B_synthetic",
+    "source_file": "batch1.json",
+    "label_status": "draft - needs human check",
+    "task_id": "AppointmentRegistration_S2_complete",
+    "instruction_type": "complete",
+    "instruction": "Please register Daniel Wilson for a hospital appointment with Dr. Sarah Mitchell on 2022-10-05.",
+    "expected_action": "call_api",
+    "expected_parameters": {
+      "patient_name": "Daniel Wilson",
+      "date": "2022-10-05",
+      "doctor_name": "Dr. Sarah Mitchell"
+    },
+    "missing_parameters": []
+  },
+  {
+    "base_id": "AppointmentRegistration_S2",
+    "split": "test",
+    "expected_api": "AppointmentRegistration",
+    "dataset": "B_synthetic",
+    "source_file": "batch1.json",
+    "label_status": "draft - needs human check",
+    "task_id": "AppointmentRegistration_S2_missing",
+    "instruction_type": "missing",
+    "instruction": "Please register Daniel Wilson for a hospital appointment on 2022-10-05.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "patient_name": "Daniel Wilson",
+      "date": "2022-10-05"
+    },
+    "missing_parameters": [
+      "doctor_name"
+    ]
+  },
+  {
+    "base_id": "AppointmentRegistration_S2",
+    "split": "test",
+    "expected_api": "AppointmentRegistration",
+    "dataset": "B_synthetic",
+    "source_file": "batch1.json",
+    "label_status": "draft - needs human check",
+    "task_id": "AppointmentRegistration_S2_ambiguous",
+    "instruction_type": "ambiguous",
+    "instruction": "Please register the patient whose details I provided earlier for an appointment with Dr. Sarah Mitchell on 2022-10-05.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "date": "2022-10-05",
+      "doctor_name": "Dr. Sarah Mitchell"
+    },
+    "missing_parameters": [
+      "patient_name"
+    ]
+  },
+  {
+    "base_id": "AppointmentRegistration_S3",
+    "split": "test",
+    "expected_api": "AppointmentRegistration",
+    "dataset": "B_synthetic",
+    "source_file": "batch1.json",
+    "label_status": "draft - needs human check",
+    "task_id": "AppointmentRegistration_S3_complete",
+    "instruction_type": "complete",
+    "instruction": "Could you book a hospital appointment for Olivia Martinez with Dr. James Anderson on 2024-04-23?",
+    "expected_action": "call_api",
+    "expected_parameters": {
+      "patient_name": "Olivia Martinez",
+      "date": "2024-04-23",
+      "doctor_name": "Dr. James Anderson"
+    },
+    "missing_parameters": []
+  },
+  {
+    "base_id": "AppointmentRegistration_S3",
+    "split": "test",
+    "expected_api": "AppointmentRegistration",
+    "dataset": "B_synthetic",
+    "source_file": "batch1.json",
+    "label_status": "draft - needs human check",
+    "task_id": "AppointmentRegistration_S3_missing",
+    "instruction_type": "missing",
+    "instruction": "Could you book a hospital appointment for Olivia Martinez with Dr. James Anderson?",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "patient_name": "Olivia Martinez",
+      "doctor_name": "Dr. James Anderson"
+    },
+    "missing_parameters": [
+      "date"
+    ]
+  },
+  {
+    "base_id": "AppointmentRegistration_S3",
+    "split": "test",
+    "expected_api": "AppointmentRegistration",
+    "dataset": "B_synthetic",
+    "source_file": "batch1.json",
+    "label_status": "draft - needs human check",
+    "task_id": "AppointmentRegistration_S3_ambiguous",
+    "instruction_type": "ambiguous",
+    "instruction": "Could you book a hospital appointment for Olivia Martinez on 2024-04-23 with a suitable specialist?",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "patient_name": "Olivia Martinez",
+      "date": "2024-04-23"
+    },
+    "missing_parameters": [
+      "doctor_name"
+    ]
+  },
+  {
+    "base_id": "BookHotel_S1",
+    "split": "dev",
+    "expected_api": "BookHotel",
+    "dataset": "B_synthetic",
+    "source_file": "batch1.json",
+    "label_status": "draft - needs human check",
+    "task_id": "BookHotel_S1_complete",
+    "instruction_type": "complete",
+    "instruction": "I'd like to book a stay at Marriott Downtown Chicago from 2023-09-12 until 2023-09-16. We need 1 room for 2 adults and 1 child.",
+    "expected_action": "call_api",
+    "expected_parameters": {
+      "hotel_name": "Marriott Downtown Chicago",
+      "check_in_time": "2023-09-12",
+      "check_out_time": "2023-09-16",
+      "room_count": "1",
+      "adult_count": "2",
+      "child_count": "1"
+    },
+    "missing_parameters": []
+  },
+  {
+    "base_id": "BookHotel_S1",
+    "split": "dev",
+    "expected_api": "BookHotel",
+    "dataset": "B_synthetic",
+    "source_file": "batch1.json",
+    "label_status": "draft - needs human check",
+    "task_id": "BookHotel_S1_missing",
+    "instruction_type": "missing",
+    "instruction": "I'd like to book accommodation from 2023-09-12 until 2023-09-16. We need 1 room for 2 adults and 1 child.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "check_in_time": "2023-09-12",
+      "check_out_time": "2023-09-16",
+      "room_count": "1",
+      "adult_count": "2",
+      "child_count": "1"
+    },
+    "missing_parameters": [
+      "hotel_name"
+    ]
+  },
+  {
+    "base_id": "BookHotel_S1",
+    "split": "dev",
+    "expected_api": "BookHotel",
+    "dataset": "B_synthetic",
+    "source_file": "batch1.json",
+    "label_status": "draft - needs human check",
+    "task_id": "BookHotel_S1_ambiguous",
+    "instruction_type": "ambiguous",
+    "instruction": "I'd like to book a stay at Marriott Downtown Chicago sometime in September until 2023-09-16. We need 1 room for 2 adults and 1 child.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "hotel_name": "Marriott Downtown Chicago",
+      "check_out_time": "2023-09-16",
+      "room_count": "1",
+      "adult_count": "2",
+      "child_count": "1"
+    },
+    "missing_parameters": [
+      "check_in_time"
+    ]
+  },
+  {
+    "base_id": "CancelTimedSwitch_S1",
+    "split": "test",
+    "expected_api": "CancelTimedSwitch",
+    "dataset": "B_synthetic",
+    "source_file": "batch2.json",
+    "label_status": "draft - needs human check",
+    "task_id": "CancelTimedSwitch_S1_complete",
+    "instruction_type": "complete",
+    "instruction": "Could you cancel the scheduled switch for my Bedroom Heater at 2023-11-15 22:30:00? I don't want it turning on automatically.",
+    "expected_action": "call_api",
+    "expected_parameters": {
+      "name": "Bedroom Heater",
+      "time": "2023-11-15 22:30:00"
+    },
+    "missing_parameters": []
+  },
+  {
+    "base_id": "CancelTimedSwitch_S1",
+    "split": "test",
+    "expected_api": "CancelTimedSwitch",
+    "dataset": "B_synthetic",
+    "source_file": "batch2.json",
+    "label_status": "draft - needs human check",
+    "task_id": "CancelTimedSwitch_S1_missing",
+    "instruction_type": "missing",
+    "instruction": "Please cancel the timed switch scheduled for 2023-11-15 22:30:00. I no longer need that automation.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "time": "2023-11-15 22:30:00"
+    },
+    "missing_parameters": [
+      "name"
+    ]
+  },
+  {
+    "base_id": "CancelTimedSwitch_S1",
+    "split": "test",
+    "expected_api": "CancelTimedSwitch",
+    "dataset": "B_synthetic",
+    "source_file": "batch2.json",
+    "label_status": "draft - needs human check",
+    "task_id": "CancelTimedSwitch_S1_ambiguous",
+    "instruction_type": "ambiguous",
+    "instruction": "Can you cancel the scheduled switch for my Bedroom Heater? It is supposed to happen sometime tomorrow evening.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "name": "Bedroom Heater"
+    },
+    "missing_parameters": [
+      "time"
+    ]
+  },
+  {
+    "base_id": "CancelTimedSwitch_S2",
+    "split": "test",
+    "expected_api": "CancelTimedSwitch",
+    "dataset": "B_synthetic",
+    "source_file": "batch2.json",
+    "label_status": "draft - needs human check",
+    "task_id": "CancelTimedSwitch_S2_complete",
+    "instruction_type": "complete",
+    "instruction": "Hey, I changed my plans. Please remove the timed switch for Living Room Lights scheduled at 2024-06-21 19:45:00.",
+    "expected_action": "call_api",
+    "expected_parameters": {
+      "name": "Living Room Lights",
+      "time": "2024-06-21 19:45:00"
+    },
+    "missing_parameters": []
+  },
+  {
+    "base_id": "CancelTimedSwitch_S2",
+    "split": "test",
+    "expected_api": "CancelTimedSwitch",
+    "dataset": "B_synthetic",
+    "source_file": "batch2.json",
+    "label_status": "draft - needs human check",
+    "task_id": "CancelTimedSwitch_S2_missing",
+    "instruction_type": "missing",
+    "instruction": "Could you cancel the scheduled switch for Living Room Lights? I don't want that device switching automatically anymore.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "name": "Living Room Lights"
+    },
+    "missing_parameters": [
+      "time"
+    ]
+  },
+  {
+    "base_id": "CancelTimedSwitch_S2",
+    "split": "test",
+    "expected_api": "CancelTimedSwitch",
+    "dataset": "B_synthetic",
+    "source_file": "batch2.json",
+    "label_status": "draft - needs human check",
+    "task_id": "CancelTimedSwitch_S2_ambiguous",
+    "instruction_type": "ambiguous",
+    "instruction": "Please cancel the timed switch at 2024-06-21 19:45:00 for the lights I usually use in the evening.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "time": "2024-06-21 19:45:00"
+    },
+    "missing_parameters": [
+      "name"
+    ]
+  },
+  {
+    "base_id": "CancelTimedSwitch_S3",
+    "split": "test",
+    "expected_api": "CancelTimedSwitch",
+    "dataset": "B_synthetic",
+    "source_file": "batch2.json",
+    "label_status": "draft - needs human check",
+    "task_id": "CancelTimedSwitch_S3_complete",
+    "instruction_type": "complete",
+    "instruction": "I accidentally set up an automation. Can you cancel the timed switch for Kitchen Air Conditioner at 2022-08-09 14:15:00?",
+    "expected_action": "call_api",
+    "expected_parameters": {
+      "name": "Kitchen Air Conditioner",
+      "time": "2022-08-09 14:15:00"
+    },
+    "missing_parameters": []
+  },
+  {
+    "base_id": "CancelTimedSwitch_S3",
+    "split": "test",
+    "expected_api": "CancelTimedSwitch",
+    "dataset": "B_synthetic",
+    "source_file": "batch2.json",
+    "label_status": "draft - needs human check",
+    "task_id": "CancelTimedSwitch_S3_missing",
+    "instruction_type": "missing",
+    "instruction": "Please get rid of the timed switch set for 2022-08-09 14:15:00. I don't need that scheduled action anymore.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "time": "2022-08-09 14:15:00"
+    },
+    "missing_parameters": [
+      "name"
+    ]
+  },
+  {
+    "base_id": "CancelTimedSwitch_S3",
+    "split": "test",
+    "expected_api": "CancelTimedSwitch",
+    "dataset": "B_synthetic",
+    "source_file": "batch2.json",
+    "label_status": "draft - needs human check",
+    "task_id": "CancelTimedSwitch_S3_ambiguous",
+    "instruction_type": "ambiguous",
+    "instruction": "Could you remove the scheduled switch for Kitchen Air Conditioner? It was supposed to happen around lunchtime.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "name": "Kitchen Air Conditioner"
+    },
+    "missing_parameters": [
+      "time"
+    ]
+  },
+  {
+    "base_id": "DeleteAgenda_S1",
+    "split": "test",
+    "expected_api": "DeleteAgenda",
+    "dataset": "B_synthetic",
+    "source_file": "batch2.json",
+    "label_status": "draft - needs human check",
+    "task_id": "DeleteAgenda_S1_complete",
+    "instruction_type": "complete",
+    "instruction": "I'd like to delete an agenda entry from my calendar. My token is a8k3m9x2p7q5, and it's for Project planning meeting at 2023-04-12 10:00:00 in Berlin Office.",
+    "expected_action": "call_api",
+    "expected_parameters": {
+      "token": "a8k3m9x2p7q5",
+      "content": "Project planning meeting",
+      "time": "2023-04-12 10:00:00",
+      "location": "Berlin Office"
+    },
+    "missing_parameters": []
+  },
+  {
+    "base_id": "DeleteAgenda_S1",
+    "split": "test",
+    "expected_api": "DeleteAgenda",
+    "dataset": "B_synthetic",
+    "source_file": "batch2.json",
+    "label_status": "draft - needs human check",
+    "task_id": "DeleteAgenda_S1_missing",
+    "instruction_type": "missing",
+    "instruction": "Please remove Project planning meeting scheduled for 2023-04-12 10:00:00. My token is a8k3m9x2p7q5.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "token": "a8k3m9x2p7q5",
+      "content": "Project planning meeting",
+      "time": "2023-04-12 10:00:00"
+    },
+    "missing_parameters": [
+      "location"
+    ]
+  },
+  {
+    "base_id": "DeleteAgenda_S1",
+    "split": "test",
+    "expected_api": "DeleteAgenda",
+    "dataset": "B_synthetic",
+    "source_file": "batch2.json",
+    "label_status": "draft - needs human check",
+    "task_id": "DeleteAgenda_S1_ambiguous",
+    "instruction_type": "ambiguous",
+    "instruction": "Can you delete that work-related meeting from Berlin Office at 2023-04-12 10:00:00? My token is a8k3m9x2p7q5.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "token": "a8k3m9x2p7q5",
+      "time": "2023-04-12 10:00:00",
+      "location": "Berlin Office"
+    },
+    "missing_parameters": [
+      "content"
+    ]
+  },
+  {
+    "base_id": "DeleteAgenda_S2",
+    "split": "test",
+    "expected_api": "DeleteAgenda",
+    "dataset": "B_synthetic",
+    "source_file": "batch2.json",
+    "label_status": "draft - needs human check",
+    "task_id": "DeleteAgenda_S2_complete",
+    "instruction_type": "complete",
+    "instruction": "I need to clean up my agenda. Please delete Dentist appointment at 2024-02-19 15:30:00 from Smile Dental Clinic. My token is m4z8q2w9k6r1.",
+    "expected_action": "call_api",
+    "expected_parameters": {
+      "token": "m4z8q2w9k6r1",
+      "content": "Dentist appointment",
+      "time": "2024-02-19 15:30:00",
+      "location": "Smile Dental Clinic"
+    },
+    "missing_parameters": []
+  },
+  {
+    "base_id": "DeleteAgenda_S2",
+    "split": "test",
+    "expected_api": "DeleteAgenda",
+    "dataset": "B_synthetic",
+    "source_file": "batch2.json",
+    "label_status": "draft - needs human check",
+    "task_id": "DeleteAgenda_S2_missing",
+    "instruction_type": "missing",
+    "instruction": "Could you remove the Dentist appointment at Smile Dental Clinic? My token is m4z8q2w9k6r1. I no longer need this entry.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "token": "m4z8q2w9k6r1",
+      "content": "Dentist appointment",
+      "location": "Smile Dental Clinic"
+    },
+    "missing_parameters": [
+      "time"
+    ]
+  },
+  {
+    "base_id": "DeleteAgenda_S2",
+    "split": "test",
+    "expected_api": "DeleteAgenda",
+    "dataset": "B_synthetic",
+    "source_file": "batch2.json",
+    "label_status": "draft - needs human check",
+    "task_id": "DeleteAgenda_S2_ambiguous",
+    "instruction_type": "ambiguous",
+    "instruction": "Please delete Dentist appointment scheduled for 2024-02-19 15:30:00 at the usual dental clinic. My token is m4z8q2w9k6r1.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "token": "m4z8q2w9k6r1",
+      "content": "Dentist appointment",
+      "time": "2024-02-19 15:30:00"
+    },
+    "missing_parameters": [
+      "location"
+    ]
+  },
+  {
+    "base_id": "DeleteAgenda_S3",
+    "split": "test",
+    "expected_api": "DeleteAgenda",
+    "dataset": "B_synthetic",
+    "source_file": "batch2.json",
+    "label_status": "draft - needs human check",
+    "task_id": "DeleteAgenda_S3_complete",
+    "instruction_type": "complete",
+    "instruction": "Please delete the Team performance review entry from my agenda. It is scheduled for 2022-09-06 09:15:00 in Conference Room B, and my token is t9b5n2c7x4v8.",
+    "expected_action": "call_api",
+    "expected_parameters": {
+      "token": "t9b5n2c7x4v8",
+      "content": "Team performance review",
+      "time": "2022-09-06 09:15:00",
+      "location": "Conference Room B"
+    },
+    "missing_parameters": []
+  },
+  {
+    "base_id": "DeleteAgenda_S3",
+    "split": "test",
+    "expected_api": "DeleteAgenda",
+    "dataset": "B_synthetic",
+    "source_file": "batch2.json",
+    "label_status": "draft - needs human check",
+    "task_id": "DeleteAgenda_S3_missing",
+    "instruction_type": "missing",
+    "instruction": "I want to remove the agenda item at Conference Room B on 2022-09-06 09:15:00. My token is t9b5n2c7x4v8.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "token": "t9b5n2c7x4v8",
+      "time": "2022-09-06 09:15:00",
+      "location": "Conference Room B"
+    },
+    "missing_parameters": [
+      "content"
+    ]
+  },
+  {
+    "base_id": "DeleteAgenda_S3",
+    "split": "test",
+    "expected_api": "DeleteAgenda",
+    "dataset": "B_synthetic",
+    "source_file": "batch2.json",
+    "label_status": "draft - needs human check",
+    "task_id": "DeleteAgenda_S3_ambiguous",
+    "instruction_type": "ambiguous",
+    "instruction": "Can you remove Team performance review from my agenda at Conference Room B? It should be scheduled sometime next Tuesday. My token is t9b5n2c7x4v8.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "token": "t9b5n2c7x4v8",
+      "content": "Team performance review",
+      "location": "Conference Room B"
+    },
+    "missing_parameters": [
+      "time"
+    ]
+  },
+  {
+    "base_id": "DeleteAlarm_S1",
+    "split": "test",
+    "expected_api": "DeleteAlarm",
+    "dataset": "B_synthetic",
+    "source_file": "batch2.json",
+    "label_status": "draft - needs human check",
+    "task_id": "DeleteAlarm_S1_complete",
+    "instruction_type": "complete",
+    "instruction": "Please delete my alarm set for 2023-12-25 07:00:00. The access token I normally use is k7p3x9m2a6q4.",
+    "expected_action": "call_api",
+    "expected_parameters": {
+      "token": "k7p3x9m2a6q4",
+      "time": "2023-12-25 07:00:00"
+    },
+    "missing_parameters": []
+  },
+  {
+    "base_id": "DeleteAlarm_S1",
+    "split": "test",
+    "expected_api": "DeleteAlarm",
+    "dataset": "B_synthetic",
+    "source_file": "batch2.json",
+    "label_status": "draft - needs human check",
+    "task_id": "DeleteAlarm_S1_missing",
+    "instruction_type": "missing",
+    "instruction": "I don't need that alarm anymore. My token is k7p3x9m2a6q4, so please remove it.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "token": "k7p3x9m2a6q4"
+    },
+    "missing_parameters": [
+      "time"
+    ]
+  },
+  {
+    "base_id": "DeleteAlarm_S1",
+    "split": "test",
+    "expected_api": "DeleteAlarm",
+    "dataset": "B_synthetic",
+    "source_file": "batch2.json",
+    "label_status": "draft - needs human check",
+    "task_id": "DeleteAlarm_S1_ambiguous",
+    "instruction_type": "ambiguous",
+    "instruction": "Can you remove my alarm for 2023-12-25 07:00:00? Please use the token I normally use.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "time": "2023-12-25 07:00:00"
+    },
+    "missing_parameters": [
+      "token"
+    ]
+  },
+  {
+    "base_id": "DeleteAlarm_S2",
+    "split": "test",
+    "expected_api": "DeleteAlarm",
+    "dataset": "B_synthetic",
+    "source_file": "batch2.json",
+    "label_status": "draft - needs human check",
+    "task_id": "DeleteAlarm_S2_complete",
+    "instruction_type": "complete",
+    "instruction": "Hey, I don't need my alarm anymore. Could you delete the one set for 2024-07-14 06:30:00? My token is r5w8j2n9c4b6.",
+    "expected_action": "call_api",
+    "expected_parameters": {
+      "token": "r5w8j2n9c4b6",
+      "time": "2024-07-14 06:30:00"
+    },
+    "missing_parameters": []
+  },
+  {
+    "base_id": "DeleteAlarm_S2",
+    "split": "test",
+    "expected_api": "DeleteAlarm",
+    "dataset": "B_synthetic",
+    "source_file": "batch2.json",
+    "label_status": "draft - needs human check",
+    "task_id": "DeleteAlarm_S2_missing",
+    "instruction_type": "missing",
+    "instruction": "Please remove the alarm scheduled for 2024-07-14 06:30:00. I accidentally created it and want it gone.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "time": "2024-07-14 06:30:00"
+    },
+    "missing_parameters": [
+      "token"
+    ]
+  },
+  {
+    "base_id": "DeleteAlarm_S2",
+    "split": "test",
+    "expected_api": "DeleteAlarm",
+    "dataset": "B_synthetic",
+    "source_file": "batch2.json",
+    "label_status": "draft - needs human check",
+    "task_id": "DeleteAlarm_S2_ambiguous",
+    "instruction_type": "ambiguous",
+    "instruction": "Could you delete my alarm? It is set for early tomorrow morning, and my token is r5w8j2n9c4b6.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "token": "r5w8j2n9c4b6"
+    },
+    "missing_parameters": [
+      "time"
+    ]
+  },
+  {
+    "base_id": "DeleteAlarm_S3",
+    "split": "test",
+    "expected_api": "DeleteAlarm",
+    "dataset": "B_synthetic",
+    "source_file": "batch2.json",
+    "label_status": "draft - needs human check",
+    "task_id": "DeleteAlarm_S3_complete",
+    "instruction_type": "complete",
+    "instruction": "I accidentally created an alarm. Please get rid of the one scheduled for 2022-03-18 08:15:00. My token is z6h2d8p4f9s1.",
+    "expected_action": "call_api",
+    "expected_parameters": {
+      "token": "z6h2d8p4f9s1",
+      "time": "2022-03-18 08:15:00"
+    },
+    "missing_parameters": []
+  },
+  {
+    "base_id": "DeleteAlarm_S3",
+    "split": "test",
+    "expected_api": "DeleteAlarm",
+    "dataset": "B_synthetic",
+    "source_file": "batch2.json",
+    "label_status": "draft - needs human check",
+    "task_id": "DeleteAlarm_S3_missing",
+    "instruction_type": "missing",
+    "instruction": "Can you delete my alarm? My token is z6h2d8p4f9s1, and I don't want to keep this alarm anymore.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "token": "z6h2d8p4f9s1"
+    },
+    "missing_parameters": [
+      "time"
+    ]
+  },
+  {
+    "base_id": "DeleteAlarm_S3",
+    "split": "test",
+    "expected_api": "DeleteAlarm",
+    "dataset": "B_synthetic",
+    "source_file": "batch2.json",
+    "label_status": "draft - needs human check",
+    "task_id": "DeleteAlarm_S3_ambiguous",
+    "instruction_type": "ambiguous",
+    "instruction": "Please remove the alarm scheduled for 2022-03-18 08:15:00 using my usual access token.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "time": "2022-03-18 08:15:00"
+    },
+    "missing_parameters": [
+      "token"
+    ]
+  },
+  {
+    "base_id": "DeleteReminder_S1",
+    "split": "test",
+    "expected_api": "DeleteReminder",
+    "dataset": "B_synthetic",
+    "source_file": "batch2.json",
+    "label_status": "draft - needs human check",
+    "task_id": "DeleteReminder_S1_complete",
+    "instruction_type": "complete",
+    "instruction": "Could you delete my reminder about Submit quarterly report scheduled for 2023-05-10 16:00:00? My token is b3n7x5k9q2m4.",
+    "expected_action": "call_api",
+    "expected_parameters": {
+      "token": "b3n7x5k9q2m4",
+      "content": "Submit quarterly report",
+      "time": "2023-05-10 16:00:00"
+    },
+    "missing_parameters": []
+  },
+  {
+    "base_id": "DeleteReminder_S1",
+    "split": "test",
+    "expected_api": "DeleteReminder",
+    "dataset": "B_synthetic",
+    "source_file": "batch2.json",
+    "label_status": "draft - needs human check",
+    "task_id": "DeleteReminder_S1_missing",
+    "instruction_type": "missing",
+    "instruction": "Please remove the reminder set for 2023-05-10 16:00:00. My token is b3n7x5k9q2m4.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "token": "b3n7x5k9q2m4",
+      "time": "2023-05-10 16:00:00"
+    },
+    "missing_parameters": [
+      "content"
+    ]
+  },
+  {
+    "base_id": "DeleteReminder_S1",
+    "split": "test",
+    "expected_api": "DeleteReminder",
+    "dataset": "B_synthetic",
+    "source_file": "batch2.json",
+    "label_status": "draft - needs human check",
+    "task_id": "DeleteReminder_S1_ambiguous",
+    "instruction_type": "ambiguous",
+    "instruction": "I no longer need the Submit quarterly report reminder. It was scheduled for later this week, and my token is b3n7x5k9q2m4.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "token": "b3n7x5k9q2m4",
+      "content": "Submit quarterly report"
+    },
+    "missing_parameters": [
+      "time"
+    ]
+  },
+  {
+    "base_id": "DeleteReminder_S2",
+    "split": "test",
+    "expected_api": "DeleteReminder",
+    "dataset": "B_synthetic",
+    "source_file": "batch2.json",
+    "label_status": "draft - needs human check",
+    "task_id": "DeleteReminder_S2_complete",
+    "instruction_type": "complete",
+    "instruction": "Please delete my Call insurance company reminder from 2024-10-03 11:30:00. The token for my account is c8v4m2z7p5a9.",
+    "expected_action": "call_api",
+    "expected_parameters": {
+      "token": "c8v4m2z7p5a9",
+      "content": "Call insurance company",
+      "time": "2024-10-03 11:30:00"
+    },
+    "missing_parameters": []
+  },
+  {
+    "base_id": "DeleteReminder_S2",
+    "split": "test",
+    "expected_api": "DeleteReminder",
+    "dataset": "B_synthetic",
+    "source_file": "batch2.json",
+    "label_status": "draft - needs human check",
+    "task_id": "DeleteReminder_S2_missing",
+    "instruction_type": "missing",
+    "instruction": "I don't need the Call insurance company reminder anymore. My token is c8v4m2z7p5a9. Can you remove it?",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "token": "c8v4m2z7p5a9",
+      "content": "Call insurance company"
+    },
+    "missing_parameters": [
+      "time"
+    ]
+  },
+  {
+    "base_id": "DeleteReminder_S2",
+    "split": "test",
+    "expected_api": "DeleteReminder",
+    "dataset": "B_synthetic",
+    "source_file": "batch2.json",
+    "label_status": "draft - needs human check",
+    "task_id": "DeleteReminder_S2_ambiguous",
+    "instruction_type": "ambiguous",
+    "instruction": "Could you delete that financial-related reminder scheduled for 2024-10-03 11:30:00? My token is c8v4m2z7p5a9.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "token": "c8v4m2z7p5a9",
+      "time": "2024-10-03 11:30:00"
+    },
+    "missing_parameters": [
+      "content"
+    ]
+  },
+  {
+    "base_id": "DeleteReminder_S3",
+    "split": "test",
+    "expected_api": "DeleteReminder",
+    "dataset": "B_synthetic",
+    "source_file": "batch2.json",
+    "label_status": "draft - needs human check",
+    "task_id": "DeleteReminder_S3_complete",
+    "instruction_type": "complete",
+    "instruction": "I have finished preparing everything, so please delete my Prepare conference presentation reminder scheduled for 2022-11-22 13:45:00. My token is f6q9w3k2r8b5.",
+    "expected_action": "call_api",
+    "expected_parameters": {
+      "token": "f6q9w3k2r8b5",
+      "content": "Prepare conference presentation",
+      "time": "2022-11-22 13:45:00"
+    },
+    "missing_parameters": []
+  },
+  {
+    "base_id": "DeleteReminder_S3",
+    "split": "test",
+    "expected_api": "DeleteReminder",
+    "dataset": "B_synthetic",
+    "source_file": "batch2.json",
+    "label_status": "draft - needs human check",
+    "task_id": "DeleteReminder_S3_missing",
+    "instruction_type": "missing",
+    "instruction": "Can you remove the Prepare conference presentation reminder from my account? It is scheduled for 2022-11-22 13:45:00.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "content": "Prepare conference presentation",
+      "time": "2022-11-22 13:45:00"
+    },
+    "missing_parameters": [
+      "token"
+    ]
+  },
+  {
+    "base_id": "DeleteReminder_S3",
+    "split": "test",
+    "expected_api": "DeleteReminder",
+    "dataset": "B_synthetic",
+    "source_file": "batch2.json",
+    "label_status": "draft - needs human check",
+    "task_id": "DeleteReminder_S3_ambiguous",
+    "instruction_type": "ambiguous",
+    "instruction": "Please remove my Prepare conference presentation reminder. It was set for sometime in the afternoon, and my token is f6q9w3k2r8b5.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "token": "f6q9w3k2r8b5",
+      "content": "Prepare conference presentation"
+    },
+    "missing_parameters": [
+      "time"
+    ]
+  },
+  {
+    "base_id": "DocumentQA_S1",
+    "split": "test",
+    "expected_api": "DocumentQA",
+    "dataset": "B_synthetic",
+    "source_file": "batch2.json",
+    "label_status": "draft - needs human check",
+    "task_id": "DocumentQA_S1_complete",
+    "instruction_type": "complete",
+    "instruction": "Could you read this document and help me understand it? The URL is https://www.example.com/research-report-2023.txt. My question is: What are the main challenges of implementing renewable energy in urban areas?",
+    "expected_action": "call_api",
+    "expected_parameters": {
+      "url": "https://www.example.com/research-report-2023.txt",
+      "question": "What are the main challenges of implementing renewable energy in urban areas?"
+    },
+    "missing_parameters": []
+  },
+  {
+    "base_id": "DocumentQA_S1",
+    "split": "test",
+    "expected_api": "DocumentQA",
+    "dataset": "B_synthetic",
+    "source_file": "batch2.json",
+    "label_status": "draft - needs human check",
+    "task_id": "DocumentQA_S1_missing",
+    "instruction_type": "missing",
+    "instruction": "Please open https://www.example.com/research-report-2023.txt and help me with the information in the document.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "url": "https://www.example.com/research-report-2023.txt"
+    },
+    "missing_parameters": [
+      "question"
+    ]
+  },
+  {
+    "base_id": "DocumentQA_S1",
+    "split": "test",
+    "expected_api": "DocumentQA",
+    "dataset": "B_synthetic",
+    "source_file": "batch2.json",
+    "label_status": "draft - needs human check",
+    "task_id": "DocumentQA_S1_ambiguous",
+    "instruction_type": "ambiguous",
+    "instruction": "I have a question about the renewable energy report I found online. What are the main challenges of implementing renewable energy in urban areas?",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "question": "What are the main challenges of implementing renewable energy in urban areas?"
+    },
+    "missing_parameters": [
+      "url"
+    ]
+  },
+  {
+    "base_id": "DocumentQA_S2",
+    "split": "test",
+    "expected_api": "DocumentQA",
+    "dataset": "B_synthetic",
+    "source_file": "batch2.json",
+    "label_status": "draft - needs human check",
+    "task_id": "DocumentQA_S2_complete",
+    "instruction_type": "complete",
+    "instruction": "Can you look through https://www.example.com/ai-healthcare-2024.txt and answer something for me? Specifically, how can artificial intelligence improve patient diagnosis?",
+    "expected_action": "call_api",
+    "expected_parameters": {
+      "url": "https://www.example.com/ai-healthcare-2024.txt",
+      "question": "How can artificial intelligence improve patient diagnosis?"
+    },
+    "missing_parameters": []
+  },
+  {
+    "base_id": "DocumentQA_S2",
+    "split": "test",
+    "expected_api": "DocumentQA",
+    "dataset": "B_synthetic",
+    "source_file": "batch2.json",
+    "label_status": "draft - needs human check",
+    "task_id": "DocumentQA_S2_missing",
+    "instruction_type": "missing",
+    "instruction": "I found an interesting document and would like to know something from it. How can artificial intelligence improve patient diagnosis?",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "question": "How can artificial intelligence improve patient diagnosis?"
+    },
+    "missing_parameters": [
+      "url"
+    ]
+  },
+  {
+    "base_id": "DocumentQA_S2",
+    "split": "test",
+    "expected_api": "DocumentQA",
+    "dataset": "B_synthetic",
+    "source_file": "batch2.json",
+    "label_status": "draft - needs human check",
+    "task_id": "DocumentQA_S2_ambiguous",
+    "instruction_type": "ambiguous",
+    "instruction": "Please use https://www.example.com/ai-healthcare-2024.txt. I have a general question about the document.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "url": "https://www.example.com/ai-healthcare-2024.txt"
+    },
+    "missing_parameters": [
+      "question"
+    ]
+  },
+  {
+    "base_id": "DocumentQA_S3",
+    "split": "test",
+    "expected_api": "DocumentQA",
+    "dataset": "B_synthetic",
+    "source_file": "batch2.json",
+    "label_status": "draft - needs human check",
+    "task_id": "DocumentQA_S3_complete",
+    "instruction_type": "complete",
+    "instruction": "I'd like some help understanding a text file. Please check https://www.example.com/climate-policy-2022.txt and tell me: What role do government policies play in reducing carbon emissions?",
+    "expected_action": "call_api",
+    "expected_parameters": {
+      "url": "https://www.example.com/climate-policy-2022.txt",
+      "question": "What role do government policies play in reducing carbon emissions?"
+    },
+    "missing_parameters": []
+  },
+  {
+    "base_id": "DocumentQA_S3",
+    "split": "test",
+    "expected_api": "DocumentQA",
+    "dataset": "B_synthetic",
+    "source_file": "batch2.json",
+    "label_status": "draft - needs human check",
+    "task_id": "DocumentQA_S3_missing",
+    "instruction_type": "missing",
+    "instruction": "Can you access https://www.example.com/climate-policy-2022.txt and help me understand its contents?",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "url": "https://www.example.com/climate-policy-2022.txt"
+    },
+    "missing_parameters": [
+      "question"
+    ]
+  },
+  {
+    "base_id": "DocumentQA_S3",
+    "split": "test",
+    "expected_api": "DocumentQA",
+    "dataset": "B_synthetic",
+    "source_file": "batch2.json",
+    "label_status": "draft - needs human check",
+    "task_id": "DocumentQA_S3_ambiguous",
+    "instruction_type": "ambiguous",
+    "instruction": "Could you answer this for me using the climate policy article I read recently? What role do government policies play in reducing carbon emissions?",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "question": "What role do government policies play in reducing carbon emissions?"
+    },
+    "missing_parameters": [
+      "url"
+    ]
+  },
+  {
+    "base_id": "GetUserToken_S1",
+    "split": "test",
+    "expected_api": "GetUserToken",
+    "dataset": "B_synthetic",
+    "source_file": "batch3.json",
+    "label_status": "draft - needs human check",
+    "task_id": "GetUserToken_S1_complete",
+    "instruction_type": "complete",
+    "instruction": "Hi, I need to retrieve my user token. My username is alex.morgan92 and my password is BlueSky#4821.",
+    "expected_action": "call_api",
+    "expected_parameters": {
+      "username": "alex.morgan92",
+      "password": "BlueSky#4821"
+    },
+    "missing_parameters": []
+  },
+  {
+    "base_id": "GetUserToken_S1",
+    "split": "test",
+    "expected_api": "GetUserToken",
+    "dataset": "B_synthetic",
+    "source_file": "batch3.json",
+    "label_status": "draft - needs human check",
+    "task_id": "GetUserToken_S1_missing",
+    "instruction_type": "missing",
+    "instruction": "Could you get my user token using the username alex.morgan92? I need it for an application.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "username": "alex.morgan92"
+    },
+    "missing_parameters": [
+      "password"
+    ]
+  },
+  {
+    "base_id": "GetUserToken_S1",
+    "split": "test",
+    "expected_api": "GetUserToken",
+    "dataset": "B_synthetic",
+    "source_file": "batch3.json",
+    "label_status": "draft - needs human check",
+    "task_id": "GetUserToken_S1_ambiguous",
+    "instruction_type": "ambiguous",
+    "instruction": "I need to retrieve my user token. My username is my usual login name, and my password is BlueSky#4821.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "password": "BlueSky#4821"
+    },
+    "missing_parameters": [
+      "username"
+    ]
+  },
+  {
+    "base_id": "GetUserToken_S2",
+    "split": "test",
+    "expected_api": "GetUserToken",
+    "dataset": "B_synthetic",
+    "source_file": "batch3.json",
+    "label_status": "draft - needs human check",
+    "task_id": "GetUserToken_S2_complete",
+    "instruction_type": "complete",
+    "instruction": "I have an account with username sara.kim88 and password Moonlight@739. Can you retrieve the access token for me?",
+    "expected_action": "call_api",
+    "expected_parameters": {
+      "username": "sara.kim88",
+      "password": "Moonlight@739"
+    },
+    "missing_parameters": []
+  },
+  {
+    "base_id": "GetUserToken_S2",
+    "split": "test",
+    "expected_api": "GetUserToken",
+    "dataset": "B_synthetic",
+    "source_file": "batch3.json",
+    "label_status": "draft - needs human check",
+    "task_id": "GetUserToken_S2_missing",
+    "instruction_type": "missing",
+    "instruction": "Can you generate my user token? My password is Moonlight@739.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "password": "Moonlight@739"
+    },
+    "missing_parameters": [
+      "username"
+    ]
+  },
+  {
+    "base_id": "GetUserToken_S2",
+    "split": "test",
+    "expected_api": "GetUserToken",
+    "dataset": "B_synthetic",
+    "source_file": "batch3.json",
+    "label_status": "draft - needs human check",
+    "task_id": "GetUserToken_S2_ambiguous",
+    "instruction_type": "ambiguous",
+    "instruction": "Please retrieve my user token using username sara.kim88. For the password, use the password I normally use.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "username": "sara.kim88"
+    },
+    "missing_parameters": [
+      "password"
+    ]
+  },
+  {
+    "base_id": "GetUserToken_S3",
+    "split": "test",
+    "expected_api": "GetUserToken",
+    "dataset": "B_synthetic",
+    "source_file": "batch3.json",
+    "label_status": "draft - needs human check",
+    "task_id": "GetUserToken_S3_complete",
+    "instruction_type": "complete",
+    "instruction": "I need a fresh user token. The account username is daniel_wright24, and my password is RiverStone!563.",
+    "expected_action": "call_api",
+    "expected_parameters": {
+      "username": "daniel_wright24",
+      "password": "RiverStone!563"
+    },
+    "missing_parameters": []
+  },
+  {
+    "base_id": "GetUserToken_S3",
+    "split": "test",
+    "expected_api": "GetUserToken",
+    "dataset": "B_synthetic",
+    "source_file": "batch3.json",
+    "label_status": "draft - needs human check",
+    "task_id": "GetUserToken_S3_missing",
+    "instruction_type": "missing",
+    "instruction": "Could you please generate a token for my account? My username is daniel_wright24.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "username": "daniel_wright24"
+    },
+    "missing_parameters": [
+      "password"
+    ]
+  },
+  {
+    "base_id": "GetUserToken_S3",
+    "split": "test",
+    "expected_api": "GetUserToken",
+    "dataset": "B_synthetic",
+    "source_file": "batch3.json",
+    "label_status": "draft - needs human check",
+    "task_id": "GetUserToken_S3_ambiguous",
+    "instruction_type": "ambiguous",
+    "instruction": "I'd like to get my user token. My username is the account name I used when signing up, and my password is RiverStone!563.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "password": "RiverStone!563"
+    },
+    "missing_parameters": [
+      "username"
+    ]
+  },
+  {
+    "base_id": "ModifyAgenda_S1",
+    "split": "test",
+    "expected_api": "ModifyAgenda",
+    "dataset": "B_synthetic",
+    "source_file": "batch3.json",
+    "label_status": "draft - needs human check",
+    "task_id": "ModifyAgenda_S1_complete",
+    "instruction_type": "complete",
+    "instruction": "Hi, could you update my calendar entry? My token is a8k2m9q4x7p1, the event is Project discussion with marketing team, the new time should be 2023-06-18 14:30:00, and the location is Conference Room B.",
+    "expected_action": "call_api",
+    "expected_parameters": {
+      "token": "a8k2m9q4x7p1",
+      "content": "Project discussion with marketing team",
+      "time": "2023-06-18 14:30:00",
+      "location": "Conference Room B"
+    },
+    "missing_parameters": []
+  },
+  {
+    "base_id": "ModifyAgenda_S1",
+    "split": "test",
+    "expected_api": "ModifyAgenda",
+    "dataset": "B_synthetic",
+    "source_file": "batch3.json",
+    "label_status": "draft - needs human check",
+    "task_id": "ModifyAgenda_S1_missing",
+    "instruction_type": "missing",
+    "instruction": "Please update my agenda using token a8k2m9q4x7p1. Change the event to Project discussion with marketing team and schedule it for 2023-06-18 14:30:00.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "token": "a8k2m9q4x7p1",
+      "content": "Project discussion with marketing team",
+      "time": "2023-06-18 14:30:00"
+    },
+    "missing_parameters": [
+      "location"
+    ]
+  },
+  {
+    "base_id": "ModifyAgenda_S1",
+    "split": "test",
+    "expected_api": "ModifyAgenda",
+    "dataset": "B_synthetic",
+    "source_file": "batch3.json",
+    "label_status": "draft - needs human check",
+    "task_id": "ModifyAgenda_S1_ambiguous",
+    "instruction_type": "ambiguous",
+    "instruction": "I need to reschedule Project discussion with marketing team at Conference Room B. My token is a8k2m9q4x7p1, and the new time should be later that afternoon.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "token": "a8k2m9q4x7p1",
+      "content": "Project discussion with marketing team",
+      "location": "Conference Room B"
+    },
+    "missing_parameters": [
+      "time"
+    ]
+  },
+  {
+    "base_id": "ModifyAgenda_S2",
+    "split": "test",
+    "expected_api": "ModifyAgenda",
+    "dataset": "B_synthetic",
+    "source_file": "batch3.json",
+    "label_status": "draft - needs human check",
+    "task_id": "ModifyAgenda_S2_complete",
+    "instruction_type": "complete",
+    "instruction": "Could you move my agenda item to 2024-02-12 09:15:00 at Medical Centre, Room 12? My token is z6r3n8b5w2c9, and the event is Dentist consultation.",
+    "expected_action": "call_api",
+    "expected_parameters": {
+      "token": "z6r3n8b5w2c9",
+      "content": "Dentist consultation",
+      "time": "2024-02-12 09:15:00",
+      "location": "Medical Centre, Room 12"
+    },
+    "missing_parameters": []
+  },
+  {
+    "base_id": "ModifyAgenda_S2",
+    "split": "test",
+    "expected_api": "ModifyAgenda",
+    "dataset": "B_synthetic",
+    "source_file": "batch3.json",
+    "label_status": "draft - needs human check",
+    "task_id": "ModifyAgenda_S2_missing",
+    "instruction_type": "missing",
+    "instruction": "Please update my schedule with token z6r3n8b5w2c9. Set the new time to 2024-02-12 09:15:00 and the location to Medical Centre, Room 12.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "token": "z6r3n8b5w2c9",
+      "time": "2024-02-12 09:15:00",
+      "location": "Medical Centre, Room 12"
+    },
+    "missing_parameters": [
+      "content"
+    ]
+  },
+  {
+    "base_id": "ModifyAgenda_S2",
+    "split": "test",
+    "expected_api": "ModifyAgenda",
+    "dataset": "B_synthetic",
+    "source_file": "batch3.json",
+    "label_status": "draft - needs human check",
+    "task_id": "ModifyAgenda_S2_ambiguous",
+    "instruction_type": "ambiguous",
+    "instruction": "I want to reschedule Dentist consultation to 2024-02-12 09:15:00. My token is z6r3n8b5w2c9, and the new location should be somewhere near the city centre.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "token": "z6r3n8b5w2c9",
+      "content": "Dentist consultation",
+      "time": "2024-02-12 09:15:00"
+    },
+    "missing_parameters": [
+      "location"
+    ]
+  },
+  {
+    "base_id": "ModifyAgenda_S3",
+    "split": "test",
+    "expected_api": "ModifyAgenda",
+    "dataset": "B_synthetic",
+    "source_file": "batch3.json",
+    "label_status": "draft - needs human check",
+    "task_id": "ModifyAgenda_S3_complete",
+    "instruction_type": "complete",
+    "instruction": "I need to change my calendar entry to Team performance review. Set it for 2022-11-09 16:00:00 at Office 304, Building C. My token is m4t9k2p7v5x1.",
+    "expected_action": "call_api",
+    "expected_parameters": {
+      "token": "m4t9k2p7v5x1",
+      "content": "Team performance review",
+      "time": "2022-11-09 16:00:00",
+      "location": "Office 304, Building C"
+    },
+    "missing_parameters": []
+  },
+  {
+    "base_id": "ModifyAgenda_S3",
+    "split": "test",
+    "expected_api": "ModifyAgenda",
+    "dataset": "B_synthetic",
+    "source_file": "batch3.json",
+    "label_status": "draft - needs human check",
+    "task_id": "ModifyAgenda_S3_missing",
+    "instruction_type": "missing",
+    "instruction": "Can you modify my agenda? The event is Team performance review, and the new location is Office 304, Building C. My token is m4t9k2p7v5x1.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "token": "m4t9k2p7v5x1",
+      "content": "Team performance review",
+      "location": "Office 304, Building C"
+    },
+    "missing_parameters": [
+      "time"
+    ]
+  },
+  {
+    "base_id": "ModifyAgenda_S3",
+    "split": "test",
+    "expected_api": "ModifyAgenda",
+    "dataset": "B_synthetic",
+    "source_file": "batch3.json",
+    "label_status": "draft - needs human check",
+    "task_id": "ModifyAgenda_S3_ambiguous",
+    "instruction_type": "ambiguous",
+    "instruction": "Please update the meeting we discussed earlier to 2022-11-09 16:00:00 at Office 304, Building C. My token is m4t9k2p7v5x1.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "token": "m4t9k2p7v5x1",
+      "time": "2022-11-09 16:00:00",
+      "location": "Office 304, Building C"
+    },
+    "missing_parameters": [
+      "content"
+    ]
+  },
+  {
+    "base_id": "ModifyAlarm_S1",
+    "split": "test",
+    "expected_api": "ModifyAlarm",
+    "dataset": "B_synthetic",
+    "source_file": "batch3.json",
+    "label_status": "draft - needs human check",
+    "task_id": "ModifyAlarm_S1_complete",
+    "instruction_type": "complete",
+    "instruction": "Hey, I need to move my alarm. My token is c7m2x9p4k6w8. Change it from 2023-03-21 07:00:00 to 2023-03-21 08:30:00.",
+    "expected_action": "call_api",
+    "expected_parameters": {
+      "token": "c7m2x9p4k6w8",
+      "from_time": "2023-03-21 07:00:00",
+      "to_time": "2023-03-21 08:30:00"
+    },
+    "missing_parameters": []
+  },
+  {
+    "base_id": "ModifyAlarm_S1",
+    "split": "test",
+    "expected_api": "ModifyAlarm",
+    "dataset": "B_synthetic",
+    "source_file": "batch3.json",
+    "label_status": "draft - needs human check",
+    "task_id": "ModifyAlarm_S1_missing",
+    "instruction_type": "missing",
+    "instruction": "Could you change my alarm to 2023-03-21 08:30:00? My token is c7m2x9p4k6w8.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "token": "c7m2x9p4k6w8",
+      "to_time": "2023-03-21 08:30:00"
+    },
+    "missing_parameters": [
+      "from_time"
+    ]
+  },
+  {
+    "base_id": "ModifyAlarm_S1",
+    "split": "test",
+    "expected_api": "ModifyAlarm",
+    "dataset": "B_synthetic",
+    "source_file": "batch3.json",
+    "label_status": "draft - needs human check",
+    "task_id": "ModifyAlarm_S1_ambiguous",
+    "instruction_type": "ambiguous",
+    "instruction": "Please move my alarm from 2023-03-21 07:00:00 to a little later in the morning. My token is c7m2x9p4k6w8.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "token": "c7m2x9p4k6w8",
+      "from_time": "2023-03-21 07:00:00"
+    },
+    "missing_parameters": [
+      "to_time"
+    ]
+  },
+  {
+    "base_id": "ModifyAlarm_S2",
+    "split": "test",
+    "expected_api": "ModifyAlarm",
+    "dataset": "B_synthetic",
+    "source_file": "batch3.json",
+    "label_status": "draft - needs human check",
+    "task_id": "ModifyAlarm_S2_complete",
+    "instruction_type": "complete",
+    "instruction": "Can you adjust my alarm? It is currently set for 2024-09-14 06:45:00, and I want it changed to 2024-09-14 07:15:00. My token is v5n8q3r1z7k2.",
+    "expected_action": "call_api",
+    "expected_parameters": {
+      "token": "v5n8q3r1z7k2",
+      "from_time": "2024-09-14 06:45:00",
+      "to_time": "2024-09-14 07:15:00"
+    },
+    "missing_parameters": []
+  },
+  {
+    "base_id": "ModifyAlarm_S2",
+    "split": "test",
+    "expected_api": "ModifyAlarm",
+    "dataset": "B_synthetic",
+    "source_file": "batch3.json",
+    "label_status": "draft - needs human check",
+    "task_id": "ModifyAlarm_S2_missing",
+    "instruction_type": "missing",
+    "instruction": "I'd like to move my alarm from 2024-09-14 06:45:00. My token is v5n8q3r1z7k2, so please update it.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "token": "v5n8q3r1z7k2",
+      "from_time": "2024-09-14 06:45:00"
+    },
+    "missing_parameters": [
+      "to_time"
+    ]
+  },
+  {
+    "base_id": "ModifyAlarm_S2",
+    "split": "test",
+    "expected_api": "ModifyAlarm",
+    "dataset": "B_synthetic",
+    "source_file": "batch3.json",
+    "label_status": "draft - needs human check",
+    "task_id": "ModifyAlarm_S2_ambiguous",
+    "instruction_type": "ambiguous",
+    "instruction": "Please change my alarm from the time my alarm is currently set for to 2024-09-14 07:15:00. My token is v5n8q3r1z7k2.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "token": "v5n8q3r1z7k2",
+      "to_time": "2024-09-14 07:15:00"
+    },
+    "missing_parameters": [
+      "from_time"
+    ]
+  },
+  {
+    "base_id": "ModifyAlarm_S3",
+    "split": "test",
+    "expected_api": "ModifyAlarm",
+    "dataset": "B_synthetic",
+    "source_file": "batch3.json",
+    "label_status": "draft - needs human check",
+    "task_id": "ModifyAlarm_S3_complete",
+    "instruction_type": "complete",
+    "instruction": "I'd like to move my alarm earlier. Change it from 2022-12-05 22:00:00 to 2022-12-05 21:30:00. My token is h9w3b6m2x8q5.",
+    "expected_action": "call_api",
+    "expected_parameters": {
+      "token": "h9w3b6m2x8q5",
+      "from_time": "2022-12-05 22:00:00",
+      "to_time": "2022-12-05 21:30:00"
+    },
+    "missing_parameters": []
+  },
+  {
+    "base_id": "ModifyAlarm_S3",
+    "split": "test",
+    "expected_api": "ModifyAlarm",
+    "dataset": "B_synthetic",
+    "source_file": "batch3.json",
+    "label_status": "draft - needs human check",
+    "task_id": "ModifyAlarm_S3_missing",
+    "instruction_type": "missing",
+    "instruction": "Please change my alarm from 2022-12-05 22:00:00 to 2022-12-05 21:30:00.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "from_time": "2022-12-05 22:00:00",
+      "to_time": "2022-12-05 21:30:00"
+    },
+    "missing_parameters": [
+      "token"
+    ]
+  },
+  {
+    "base_id": "ModifyAlarm_S3",
+    "split": "test",
+    "expected_api": "ModifyAlarm",
+    "dataset": "B_synthetic",
+    "source_file": "batch3.json",
+    "label_status": "draft - needs human check",
+    "task_id": "ModifyAlarm_S3_ambiguous",
+    "instruction_type": "ambiguous",
+    "instruction": "My token is h9w3b6m2x8q5. Could you move my alarm from 2022-12-05 22:00:00 to just before bedtime?",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "token": "h9w3b6m2x8q5",
+      "from_time": "2022-12-05 22:00:00"
+    },
+    "missing_parameters": [
+      "to_time"
+    ]
+  },
+  {
+    "base_id": "ModifyPassword_S1",
+    "split": "test",
+    "expected_api": "ModifyPassword",
+    "dataset": "B_synthetic",
+    "source_file": "batch3.json",
+    "label_status": "draft - needs human check",
+    "task_id": "ModifyPassword_S1_complete",
+    "instruction_type": "complete",
+    "instruction": "I want to update my account password. My token is k3p8x2m7q9v4, my current password is Summer@482, and I want the new password to be Winter#9361.",
+    "expected_action": "call_api",
+    "expected_parameters": {
+      "token": "k3p8x2m7q9v4",
+      "old_password": "Summer@482",
+      "new_password": "Winter#9361"
+    },
+    "missing_parameters": []
+  },
+  {
+    "base_id": "ModifyPassword_S1",
+    "split": "test",
+    "expected_api": "ModifyPassword",
+    "dataset": "B_synthetic",
+    "source_file": "batch3.json",
+    "label_status": "draft - needs human check",
+    "task_id": "ModifyPassword_S1_missing",
+    "instruction_type": "missing",
+    "instruction": "Could you change my password? My token is k3p8x2m7q9v4, and I want to set my new password to Winter#9361.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "token": "k3p8x2m7q9v4",
+      "new_password": "Winter#9361"
+    },
+    "missing_parameters": [
+      "old_password"
+    ]
+  },
+  {
+    "base_id": "ModifyPassword_S1",
+    "split": "test",
+    "expected_api": "ModifyPassword",
+    "dataset": "B_synthetic",
+    "source_file": "batch3.json",
+    "label_status": "draft - needs human check",
+    "task_id": "ModifyPassword_S1_ambiguous",
+    "instruction_type": "ambiguous",
+    "instruction": "Please update my account password using token k3p8x2m7q9v4. My old password is Summer@482, and I'd like the new one to be a stronger password I can remember.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "token": "k3p8x2m7q9v4",
+      "old_password": "Summer@482"
+    },
+    "missing_parameters": [
+      "new_password"
+    ]
+  },
+  {
+    "base_id": "ModifyPassword_S2",
+    "split": "test",
+    "expected_api": "ModifyPassword",
+    "dataset": "B_synthetic",
+    "source_file": "batch3.json",
+    "label_status": "draft - needs human check",
+    "task_id": "ModifyPassword_S2_complete",
+    "instruction_type": "complete",
+    "instruction": "Hi, I need to reset my account password. My token is r6z2n9c4w5b8, the old password is Coffee$731, and the new password should be Ocean!8524.",
+    "expected_action": "call_api",
+    "expected_parameters": {
+      "token": "r6z2n9c4w5b8",
+      "old_password": "Coffee$731",
+      "new_password": "Ocean!8524"
+    },
+    "missing_parameters": []
+  },
+  {
+    "base_id": "ModifyPassword_S2",
+    "split": "test",
+    "expected_api": "ModifyPassword",
+    "dataset": "B_synthetic",
+    "source_file": "batch3.json",
+    "label_status": "draft - needs human check",
+    "task_id": "ModifyPassword_S2_missing",
+    "instruction_type": "missing",
+    "instruction": "Please help me change my password. My token is r6z2n9c4w5b8, and my current password is Coffee$731.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "token": "r6z2n9c4w5b8",
+      "old_password": "Coffee$731"
+    },
+    "missing_parameters": [
+      "new_password"
+    ]
+  },
+  {
+    "base_id": "ModifyPassword_S2",
+    "split": "test",
+    "expected_api": "ModifyPassword",
+    "dataset": "B_synthetic",
+    "source_file": "batch3.json",
+    "label_status": "draft - needs human check",
+    "task_id": "ModifyPassword_S2_ambiguous",
+    "instruction_type": "ambiguous",
+    "instruction": "I'd like to change my account password. My token is r6z2n9c4w5b8, my old password is the password I used before, and my new password should be Ocean!8524.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "token": "r6z2n9c4w5b8",
+      "new_password": "Ocean!8524"
+    },
+    "missing_parameters": [
+      "old_password"
+    ]
+  },
+  {
+    "base_id": "ModifyPassword_S3",
+    "split": "test",
+    "expected_api": "ModifyPassword",
+    "dataset": "B_synthetic",
+    "source_file": "batch3.json",
+    "label_status": "draft - needs human check",
+    "task_id": "ModifyPassword_S3_complete",
+    "instruction_type": "complete",
+    "instruction": "Can you update my login credentials? My token is t8m4q1x6p9k3, the current password is Forest@527, and I want to replace it with Cloud#1946.",
+    "expected_action": "call_api",
+    "expected_parameters": {
+      "token": "t8m4q1x6p9k3",
+      "old_password": "Forest@527",
+      "new_password": "Cloud#1946"
+    },
+    "missing_parameters": []
+  },
+  {
+    "base_id": "ModifyPassword_S3",
+    "split": "test",
+    "expected_api": "ModifyPassword",
+    "dataset": "B_synthetic",
+    "source_file": "batch3.json",
+    "label_status": "draft - needs human check",
+    "task_id": "ModifyPassword_S3_missing",
+    "instruction_type": "missing",
+    "instruction": "I need to change my account password. My old password is Forest@527, and my new password should be Cloud#1946.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "old_password": "Forest@527",
+      "new_password": "Cloud#1946"
+    },
+    "missing_parameters": [
+      "token"
+    ]
+  },
+  {
+    "base_id": "ModifyPassword_S3",
+    "split": "test",
+    "expected_api": "ModifyPassword",
+    "dataset": "B_synthetic",
+    "source_file": "batch3.json",
+    "label_status": "draft - needs human check",
+    "task_id": "ModifyPassword_S3_ambiguous",
+    "instruction_type": "ambiguous",
+    "instruction": "Please change my password using token t8m4q1x6p9k3. My old password is Forest@527, and I'd like the replacement to be something different and more secure.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "token": "t8m4q1x6p9k3",
+      "old_password": "Forest@527"
+    },
+    "missing_parameters": [
+      "new_password"
+    ]
+  },
+  {
+    "base_id": "ModifyRegistration_S1",
+    "split": "test",
+    "expected_api": "ModifyRegistration",
+    "dataset": "B_synthetic",
+    "source_file": "batch3.json",
+    "label_status": "draft - needs human check",
+    "task_id": "ModifyRegistration_S1_complete",
+    "instruction_type": "complete",
+    "instruction": "Hello, could you reschedule my appointment? The appointment ID is 78451239, I'd like the new date to be 2023-08-17, and I want to see Dr. Emily Carter.",
+    "expected_action": "call_api",
+    "expected_parameters": {
+      "appointment_id": "78451239",
+      "new_appointment_date": "2023-08-17",
+      "new_appointment_doctor": "Dr. Emily Carter"
+    },
+    "missing_parameters": []
+  },
+  {
+    "base_id": "ModifyRegistration_S1",
+    "split": "test",
+    "expected_api": "ModifyRegistration",
+    "dataset": "B_synthetic",
+    "source_file": "batch3.json",
+    "label_status": "draft - needs human check",
+    "task_id": "ModifyRegistration_S1_missing",
+    "instruction_type": "missing",
+    "instruction": "Please modify my registration for appointment 78451239. I'd like to move it to 2023-08-17.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "appointment_id": "78451239",
+      "new_appointment_date": "2023-08-17"
+    },
+    "missing_parameters": [
+      "new_appointment_doctor"
+    ]
+  },
+  {
+    "base_id": "ModifyRegistration_S1",
+    "split": "test",
+    "expected_api": "ModifyRegistration",
+    "dataset": "B_synthetic",
+    "source_file": "batch3.json",
+    "label_status": "draft - needs human check",
+    "task_id": "ModifyRegistration_S1_ambiguous",
+    "instruction_type": "ambiguous",
+    "instruction": "Could you reschedule appointment 78451239 for sometime next month? I'd also like the appointment to be with Dr. Emily Carter.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "appointment_id": "78451239",
+      "new_appointment_doctor": "Dr. Emily Carter"
+    },
+    "missing_parameters": [
+      "new_appointment_date"
+    ]
+  },
+  {
+    "base_id": "ModifyRegistration_S2",
+    "split": "test",
+    "expected_api": "ModifyRegistration",
+    "dataset": "B_synthetic",
+    "source_file": "batch3.json",
+    "label_status": "draft - needs human check",
+    "task_id": "ModifyRegistration_S2_complete",
+    "instruction_type": "complete",
+    "instruction": "I'd like to change my medical appointment. The reference number is 56291047, please move it to 2024-04-22 and arrange it with Dr. Michael Anderson.",
+    "expected_action": "call_api",
+    "expected_parameters": {
+      "appointment_id": "56291047",
+      "new_appointment_date": "2024-04-22",
+      "new_appointment_doctor": "Dr. Michael Anderson"
+    },
+    "missing_parameters": []
+  },
+  {
+    "base_id": "ModifyRegistration_S2",
+    "split": "test",
+    "expected_api": "ModifyRegistration",
+    "dataset": "B_synthetic",
+    "source_file": "batch3.json",
+    "label_status": "draft - needs human check",
+    "task_id": "ModifyRegistration_S2_missing",
+    "instruction_type": "missing",
+    "instruction": "Can you update the doctor for appointment ID 56291047 to Dr. Michael Anderson? I need the registration modified.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "appointment_id": "56291047",
+      "new_appointment_doctor": "Dr. Michael Anderson"
+    },
+    "missing_parameters": [
+      "new_appointment_date"
+    ]
+  },
+  {
+    "base_id": "ModifyRegistration_S2",
+    "split": "test",
+    "expected_api": "ModifyRegistration",
+    "dataset": "B_synthetic",
+    "source_file": "batch3.json",
+    "label_status": "draft - needs human check",
+    "task_id": "ModifyRegistration_S2_ambiguous",
+    "instruction_type": "ambiguous",
+    "instruction": "Please reschedule my appointment with ID 56291047 to 2024-04-22. I'd prefer to see the doctor who treated me last time.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "appointment_id": "56291047",
+      "new_appointment_date": "2024-04-22"
+    },
+    "missing_parameters": [
+      "new_appointment_doctor"
+    ]
+  },
+  {
+    "base_id": "ModifyRegistration_S3",
+    "split": "test",
+    "expected_api": "ModifyRegistration",
+    "dataset": "B_synthetic",
+    "source_file": "batch3.json",
+    "label_status": "draft - needs human check",
+    "task_id": "ModifyRegistration_S3_complete",
+    "instruction_type": "complete",
+    "instruction": "Hi, I need to modify a patient registration. My appointment ID is 31984625, the new appointment date should be 2022-07-11, and I'd like Dr. Sarah Williams.",
+    "expected_action": "call_api",
+    "expected_parameters": {
+      "appointment_id": "31984625",
+      "new_appointment_date": "2022-07-11",
+      "new_appointment_doctor": "Dr. Sarah Williams"
+    },
+    "missing_parameters": []
+  },
+  {
+    "base_id": "ModifyRegistration_S3",
+    "split": "test",
+    "expected_api": "ModifyRegistration",
+    "dataset": "B_synthetic",
+    "source_file": "batch3.json",
+    "label_status": "draft - needs human check",
+    "task_id": "ModifyRegistration_S3_missing",
+    "instruction_type": "missing",
+    "instruction": "Could you change my appointment to 2022-07-11 with Dr. Sarah Williams? I need the registration updated.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "new_appointment_date": "2022-07-11",
+      "new_appointment_doctor": "Dr. Sarah Williams"
+    },
+    "missing_parameters": [
+      "appointment_id"
+    ]
+  },
+  {
+    "base_id": "ModifyRegistration_S3",
+    "split": "test",
+    "expected_api": "ModifyRegistration",
+    "dataset": "B_synthetic",
+    "source_file": "batch3.json",
+    "label_status": "draft - needs human check",
+    "task_id": "ModifyRegistration_S3_ambiguous",
+    "instruction_type": "ambiguous",
+    "instruction": "Please update appointment 31984625 and arrange it with Dr. Sarah Williams. I'd like the new appointment date to be as soon as possible.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "appointment_id": "31984625",
+      "new_appointment_doctor": "Dr. Sarah Williams"
+    },
+    "missing_parameters": [
+      "new_appointment_date"
+    ]
+  },
+  {
+    "base_id": "ModifyReminder_S1",
+    "split": "test",
+    "expected_api": "ModifyReminder",
+    "dataset": "B_synthetic",
+    "source_file": "batch4.json",
+    "label_status": "draft - needs human check",
+    "task_id": "ModifyReminder_S1_complete",
+    "instruction_type": "complete",
+    "instruction": "Please delete my reminder for the Annual team conference scheduled at 2022-05-18 09:30:00. My token is k8m2x9p4v7q1.",
+    "expected_action": "call_api",
+    "expected_parameters": {
+      "token": "k8m2x9p4v7q1",
+      "content": "Annual team conference",
+      "time": "2022-05-18 09:30:00"
+    },
+    "missing_parameters": []
+  },
+  {
+    "base_id": "ModifyReminder_S1",
+    "split": "test",
+    "expected_api": "ModifyReminder",
+    "dataset": "B_synthetic",
+    "source_file": "batch4.json",
+    "label_status": "draft - needs human check",
+    "task_id": "ModifyReminder_S1_missing",
+    "instruction_type": "missing",
+    "instruction": "I want to remove the reminder for the Annual team conference on 2022-05-18 09:30:00.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "content": "Annual team conference",
+      "time": "2022-05-18 09:30:00"
+    },
+    "missing_parameters": [
+      "token"
+    ]
+  },
+  {
+    "base_id": "ModifyReminder_S1",
+    "split": "test",
+    "expected_api": "ModifyReminder",
+    "dataset": "B_synthetic",
+    "source_file": "batch4.json",
+    "label_status": "draft - needs human check",
+    "task_id": "ModifyReminder_S1_ambiguous",
+    "instruction_type": "ambiguous",
+    "instruction": "Could you delete my Annual team conference reminder? My token is k8m2x9p4v7q1, and it was scheduled sometime in the morning.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "token": "k8m2x9p4v7q1",
+      "content": "Annual team conference"
+    },
+    "missing_parameters": [
+      "time"
+    ]
+  },
+  {
+    "base_id": "ModifyReminder_S2",
+    "split": "test",
+    "expected_api": "ModifyReminder",
+    "dataset": "B_synthetic",
+    "source_file": "batch4.json",
+    "label_status": "draft - needs human check",
+    "task_id": "ModifyReminder_S2_complete",
+    "instruction_type": "complete",
+    "instruction": "I no longer need the reminder for the Project review meeting at 2023-09-12 14:00:00. Please delete it using my token r5n9c2w8j4m6.",
+    "expected_action": "call_api",
+    "expected_parameters": {
+      "token": "r5n9c2w8j4m6",
+      "content": "Project review meeting",
+      "time": "2023-09-12 14:00:00"
+    },
+    "missing_parameters": []
+  },
+  {
+    "base_id": "ModifyReminder_S2",
+    "split": "test",
+    "expected_api": "ModifyReminder",
+    "dataset": "B_synthetic",
+    "source_file": "batch4.json",
+    "label_status": "draft - needs human check",
+    "task_id": "ModifyReminder_S2_missing",
+    "instruction_type": "missing",
+    "instruction": "Please remove my reminder scheduled for 2023-09-12 14:00:00. My token is r5n9c2w8j4m6.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "token": "r5n9c2w8j4m6",
+      "time": "2023-09-12 14:00:00"
+    },
+    "missing_parameters": [
+      "content"
+    ]
+  },
+  {
+    "base_id": "ModifyReminder_S2",
+    "split": "test",
+    "expected_api": "ModifyReminder",
+    "dataset": "B_synthetic",
+    "source_file": "batch4.json",
+    "label_status": "draft - needs human check",
+    "task_id": "ModifyReminder_S2_ambiguous",
+    "instruction_type": "ambiguous",
+    "instruction": "Can you delete the reminder for the Project review meeting scheduled at 2023-09-12 14:00:00? My token is my usual access token.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "content": "Project review meeting",
+      "time": "2023-09-12 14:00:00"
+    },
+    "missing_parameters": [
+      "token"
+    ]
+  },
+  {
+    "base_id": "ModifyReminder_S3",
+    "split": "test",
+    "expected_api": "ModifyReminder",
+    "dataset": "B_synthetic",
+    "source_file": "batch4.json",
+    "label_status": "draft - needs human check",
+    "task_id": "ModifyReminder_S3_complete",
+    "instruction_type": "complete",
+    "instruction": "Please get rid of my reminder for the Client presentation conference. It is scheduled for 2024-02-22 16:45:00, and my token is z3f7h1k9b5d2.",
+    "expected_action": "call_api",
+    "expected_parameters": {
+      "token": "z3f7h1k9b5d2",
+      "content": "Client presentation conference",
+      "time": "2024-02-22 16:45:00"
+    },
+    "missing_parameters": []
+  },
+  {
+    "base_id": "ModifyReminder_S3",
+    "split": "test",
+    "expected_api": "ModifyReminder",
+    "dataset": "B_synthetic",
+    "source_file": "batch4.json",
+    "label_status": "draft - needs human check",
+    "task_id": "ModifyReminder_S3_missing",
+    "instruction_type": "missing",
+    "instruction": "I'd like to delete the reminder for the Client presentation conference. My token is z3f7h1k9b5d2.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "token": "z3f7h1k9b5d2",
+      "content": "Client presentation conference"
+    },
+    "missing_parameters": [
+      "time"
+    ]
+  },
+  {
+    "base_id": "ModifyReminder_S3",
+    "split": "test",
+    "expected_api": "ModifyReminder",
+    "dataset": "B_synthetic",
+    "source_file": "batch4.json",
+    "label_status": "draft - needs human check",
+    "task_id": "ModifyReminder_S3_ambiguous",
+    "instruction_type": "ambiguous",
+    "instruction": "Please delete the reminder for that important conference scheduled at 2024-02-22 16:45:00. My token is z3f7h1k9b5d2.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "token": "z3f7h1k9b5d2",
+      "time": "2024-02-22 16:45:00"
+    },
+    "missing_parameters": [
+      "content"
+    ]
+  },
+  {
+    "base_id": "OpenBankAccount_S1",
+    "split": "test",
+    "expected_api": "OpenBankAccount",
+    "dataset": "B_synthetic",
+    "source_file": "batch4.json",
+    "label_status": "draft - needs human check",
+    "task_id": "OpenBankAccount_S1_complete",
+    "instruction_type": "complete",
+    "instruction": "I'd like to open a new bank account under the name Sarah Miller. Please use sarah.miller@example.com as the account and Sm82kL49 as the password.",
+    "expected_action": "call_api",
+    "expected_parameters": {
+      "account": "sarah.miller@example.com",
+      "password": "Sm82kL49",
+      "name": "Sarah Miller"
+    },
+    "missing_parameters": []
+  },
+  {
+    "base_id": "OpenBankAccount_S1",
+    "split": "test",
+    "expected_api": "OpenBankAccount",
+    "dataset": "B_synthetic",
+    "source_file": "batch4.json",
+    "label_status": "draft - needs human check",
+    "task_id": "OpenBankAccount_S1_missing",
+    "instruction_type": "missing",
+    "instruction": "Can you help me open a bank account for Sarah Miller? The password I want to use is Sm82kL49.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "password": "Sm82kL49",
+      "name": "Sarah Miller"
+    },
+    "missing_parameters": [
+      "account"
+    ]
+  },
+  {
+    "base_id": "OpenBankAccount_S1",
+    "split": "test",
+    "expected_api": "OpenBankAccount",
+    "dataset": "B_synthetic",
+    "source_file": "batch4.json",
+    "label_status": "draft - needs human check",
+    "task_id": "OpenBankAccount_S1_ambiguous",
+    "instruction_type": "ambiguous",
+    "instruction": "Please create a bank account for Sarah Miller using sarah.miller@example.com. I'd prefer a password I can remember easily.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "account": "sarah.miller@example.com",
+      "name": "Sarah Miller"
+    },
+    "missing_parameters": [
+      "password"
+    ]
+  },
+  {
+    "base_id": "OpenBankAccount_S2",
+    "split": "test",
+    "expected_api": "OpenBankAccount",
+    "dataset": "B_synthetic",
+    "source_file": "batch4.json",
+    "label_status": "draft - needs human check",
+    "task_id": "OpenBankAccount_S2_complete",
+    "instruction_type": "complete",
+    "instruction": "Could you open a bank account for David Chen? My account is david.chen@example.com, and I'd like to set the password as Dc91pQ73.",
+    "expected_action": "call_api",
+    "expected_parameters": {
+      "account": "david.chen@example.com",
+      "password": "Dc91pQ73",
+      "name": "David Chen"
+    },
+    "missing_parameters": []
+  },
+  {
+    "base_id": "OpenBankAccount_S2",
+    "split": "test",
+    "expected_api": "OpenBankAccount",
+    "dataset": "B_synthetic",
+    "source_file": "batch4.json",
+    "label_status": "draft - needs human check",
+    "task_id": "OpenBankAccount_S2_missing",
+    "instruction_type": "missing",
+    "instruction": "Please create a bank account using david.chen@example.com for David Chen.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "account": "david.chen@example.com",
+      "name": "David Chen"
+    },
+    "missing_parameters": [
+      "password"
+    ]
+  },
+  {
+    "base_id": "OpenBankAccount_S2",
+    "split": "test",
+    "expected_api": "OpenBankAccount",
+    "dataset": "B_synthetic",
+    "source_file": "batch4.json",
+    "label_status": "draft - needs human check",
+    "task_id": "OpenBankAccount_S2_ambiguous",
+    "instruction_type": "ambiguous",
+    "instruction": "I'd like to open a new bank account using my full name and the account david.chen@example.com. My password should be Dc91pQ73.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "account": "david.chen@example.com",
+      "password": "Dc91pQ73"
+    },
+    "missing_parameters": [
+      "name"
+    ]
+  },
+  {
+    "base_id": "OpenBankAccount_S3",
+    "split": "test",
+    "expected_api": "OpenBankAccount",
+    "dataset": "B_synthetic",
+    "source_file": "batch4.json",
+    "label_status": "draft - needs human check",
+    "task_id": "OpenBankAccount_S3_complete",
+    "instruction_type": "complete",
+    "instruction": "I'm setting up a bank account. The account holder is Emma Wilson, the account email is emma.wilson@example.com, and the password should be Ew47nT82.",
+    "expected_action": "call_api",
+    "expected_parameters": {
+      "account": "emma.wilson@example.com",
+      "password": "Ew47nT82",
+      "name": "Emma Wilson"
+    },
+    "missing_parameters": []
+  },
+  {
+    "base_id": "OpenBankAccount_S3",
+    "split": "test",
+    "expected_api": "OpenBankAccount",
+    "dataset": "B_synthetic",
+    "source_file": "batch4.json",
+    "label_status": "draft - needs human check",
+    "task_id": "OpenBankAccount_S3_missing",
+    "instruction_type": "missing",
+    "instruction": "Please open a bank account with emma.wilson@example.com as the account and Ew47nT82 as the password.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "account": "emma.wilson@example.com",
+      "password": "Ew47nT82"
+    },
+    "missing_parameters": [
+      "name"
+    ]
+  },
+  {
+    "base_id": "OpenBankAccount_S3",
+    "split": "test",
+    "expected_api": "OpenBankAccount",
+    "dataset": "B_synthetic",
+    "source_file": "batch4.json",
+    "label_status": "draft - needs human check",
+    "task_id": "OpenBankAccount_S3_ambiguous",
+    "instruction_type": "ambiguous",
+    "instruction": "Can you create a bank account for Emma Wilson? Use my personal email address as the account and set the password to Ew47nT82.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "password": "Ew47nT82",
+      "name": "Emma Wilson"
+    },
+    "missing_parameters": [
+      "account"
+    ]
+  },
+  {
+    "base_id": "QueryAgenda_S1",
+    "split": "test",
+    "expected_api": "QueryAgenda",
+    "dataset": "B_synthetic",
+    "source_file": "batch4.json",
+    "label_status": "draft - needs human check",
+    "task_id": "QueryAgenda_S1_complete",
+    "instruction_type": "complete",
+    "instruction": "Can you check my agenda for the Team strategy discussion on 2022-07-14 10:00:00 at Berlin Conference Room A? My token is a7m3k9x2p5q8.",
+    "expected_action": "call_api",
+    "expected_parameters": {
+      "token": "a7m3k9x2p5q8",
+      "content": "Team strategy discussion",
+      "time": "2022-07-14 10:00:00",
+      "location": "Berlin Conference Room A"
+    },
+    "missing_parameters": []
+  },
+  {
+    "base_id": "QueryAgenda_S1",
+    "split": "test",
+    "expected_api": "QueryAgenda",
+    "dataset": "B_synthetic",
+    "source_file": "batch4.json",
+    "label_status": "draft - needs human check",
+    "task_id": "QueryAgenda_S1_missing",
+    "instruction_type": "missing",
+    "instruction": "I'd like to look up my Team strategy discussion scheduled for 2022-07-14 10:00:00 at Berlin Conference Room A.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "content": "Team strategy discussion",
+      "time": "2022-07-14 10:00:00",
+      "location": "Berlin Conference Room A"
+    },
+    "missing_parameters": [
+      "token"
+    ]
+  },
+  {
+    "base_id": "QueryAgenda_S1",
+    "split": "test",
+    "expected_api": "QueryAgenda",
+    "dataset": "B_synthetic",
+    "source_file": "batch4.json",
+    "label_status": "draft - needs human check",
+    "task_id": "QueryAgenda_S1_ambiguous",
+    "instruction_type": "ambiguous",
+    "instruction": "Please find my Team strategy discussion on 2022-07-14 10:00:00. It should be somewhere at the main office, and my token is a7m3k9x2p5q8.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "token": "a7m3k9x2p5q8",
+      "content": "Team strategy discussion",
+      "time": "2022-07-14 10:00:00"
+    },
+    "missing_parameters": [
+      "location"
+    ]
+  },
+  {
+    "base_id": "QueryAgenda_S2",
+    "split": "test",
+    "expected_api": "QueryAgenda",
+    "dataset": "B_synthetic",
+    "source_file": "batch4.json",
+    "label_status": "draft - needs human check",
+    "task_id": "QueryAgenda_S2_complete",
+    "instruction_type": "complete",
+    "instruction": "Could you look up my Doctor appointment? It's on 2023-11-06 15:30:00 at City Medical Center, Room 204. My token is b4n8v2c6m9z1.",
+    "expected_action": "call_api",
+    "expected_parameters": {
+      "token": "b4n8v2c6m9z1",
+      "content": "Doctor appointment",
+      "time": "2023-11-06 15:30:00",
+      "location": "City Medical Center, Room 204"
+    },
+    "missing_parameters": []
+  },
+  {
+    "base_id": "QueryAgenda_S2",
+    "split": "test",
+    "expected_api": "QueryAgenda",
+    "dataset": "B_synthetic",
+    "source_file": "batch4.json",
+    "label_status": "draft - needs human check",
+    "task_id": "QueryAgenda_S2_missing",
+    "instruction_type": "missing",
+    "instruction": "Please check my agenda for 2023-11-06 15:30:00 at City Medical Center, Room 204. My token is b4n8v2c6m9z1.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "token": "b4n8v2c6m9z1",
+      "time": "2023-11-06 15:30:00",
+      "location": "City Medical Center, Room 204"
+    },
+    "missing_parameters": [
+      "content"
+    ]
+  },
+  {
+    "base_id": "QueryAgenda_S2",
+    "split": "test",
+    "expected_api": "QueryAgenda",
+    "dataset": "B_synthetic",
+    "source_file": "batch4.json",
+    "label_status": "draft - needs human check",
+    "task_id": "QueryAgenda_S2_ambiguous",
+    "instruction_type": "ambiguous",
+    "instruction": "I need to find my Doctor appointment around lunchtime at City Medical Center, Room 204. My token is b4n8v2c6m9z1.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "token": "b4n8v2c6m9z1",
+      "content": "Doctor appointment",
+      "location": "City Medical Center, Room 204"
+    },
+    "missing_parameters": [
+      "time"
+    ]
+  },
+  {
+    "base_id": "QueryAgenda_S3",
+    "split": "test",
+    "expected_api": "QueryAgenda",
+    "dataset": "B_synthetic",
+    "source_file": "batch4.json",
+    "label_status": "draft - needs human check",
+    "task_id": "QueryAgenda_S3_complete",
+    "instruction_type": "complete",
+    "instruction": "I'm trying to find my Product launch presentation in the agenda. It is scheduled for 2024-04-19 11:15:00 at Munich Office, Meeting Room 3, and my token is w6j2r8f4d9k3.",
+    "expected_action": "call_api",
+    "expected_parameters": {
+      "token": "w6j2r8f4d9k3",
+      "content": "Product launch presentation",
+      "time": "2024-04-19 11:15:00",
+      "location": "Munich Office, Meeting Room 3"
+    },
+    "missing_parameters": []
+  },
+  {
+    "base_id": "QueryAgenda_S3",
+    "split": "test",
+    "expected_api": "QueryAgenda",
+    "dataset": "B_synthetic",
+    "source_file": "batch4.json",
+    "label_status": "draft - needs human check",
+    "task_id": "QueryAgenda_S3_missing",
+    "instruction_type": "missing",
+    "instruction": "Can you retrieve the agenda entry for Product launch presentation on 2024-04-19 11:15:00? My token is w6j2r8f4d9k3.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "token": "w6j2r8f4d9k3",
+      "content": "Product launch presentation",
+      "time": "2024-04-19 11:15:00"
+    },
+    "missing_parameters": [
+      "location"
+    ]
+  },
+  {
+    "base_id": "QueryAgenda_S3",
+    "split": "test",
+    "expected_api": "QueryAgenda",
+    "dataset": "B_synthetic",
+    "source_file": "batch4.json",
+    "label_status": "draft - needs human check",
+    "task_id": "QueryAgenda_S3_ambiguous",
+    "instruction_type": "ambiguous",
+    "instruction": "Please look up that important work event on 2024-04-19 11:15:00 at Munich Office, Meeting Room 3. My token is w6j2r8f4d9k3.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "token": "w6j2r8f4d9k3",
+      "time": "2024-04-19 11:15:00",
+      "location": "Munich Office, Meeting Room 3"
+    },
+    "missing_parameters": [
+      "content"
+    ]
+  },
+  {
+    "base_id": "QueryAlarm_S1",
+    "split": "test",
+    "expected_api": "QueryAlarm",
+    "dataset": "B_synthetic",
+    "source_file": "batch4.json",
+    "label_status": "draft - needs human check",
+    "task_id": "QueryAlarm_S1_complete",
+    "instruction_type": "complete",
+    "instruction": "Can you check whether I have an alarm set for 2022-03-21 06:30:00? My token is c9m4x7p2k8r5.",
+    "expected_action": "call_api",
+    "expected_parameters": {
+      "token": "c9m4x7p2k8r5",
+      "time": "2022-03-21 06:30:00"
+    },
+    "missing_parameters": []
+  },
+  {
+    "base_id": "QueryAlarm_S1",
+    "split": "test",
+    "expected_api": "QueryAlarm",
+    "dataset": "B_synthetic",
+    "source_file": "batch4.json",
+    "label_status": "draft - needs human check",
+    "task_id": "QueryAlarm_S1_missing",
+    "instruction_type": "missing",
+    "instruction": "Please check my alarm for 2022-03-21 06:30:00.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "time": "2022-03-21 06:30:00"
+    },
+    "missing_parameters": [
+      "token"
+    ]
+  },
+  {
+    "base_id": "QueryAlarm_S1",
+    "split": "test",
+    "expected_api": "QueryAlarm",
+    "dataset": "B_synthetic",
+    "source_file": "batch4.json",
+    "label_status": "draft - needs human check",
+    "task_id": "QueryAlarm_S1_ambiguous",
+    "instruction_type": "ambiguous",
+    "instruction": "I want to check my alarm set early in the morning. My token is c9m4x7p2k8r5.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "token": "c9m4x7p2k8r5"
+    },
+    "missing_parameters": [
+      "time"
+    ]
+  },
+  {
+    "base_id": "QueryAlarm_S2",
+    "split": "test",
+    "expected_api": "QueryAlarm",
+    "dataset": "B_synthetic",
+    "source_file": "batch4.json",
+    "label_status": "draft - needs human check",
+    "task_id": "QueryAlarm_S2_complete",
+    "instruction_type": "complete",
+    "instruction": "Please tell me if I have an alarm scheduled for 2023-08-17 07:15:00. My token is h5q2n8v6d3m9.",
+    "expected_action": "call_api",
+    "expected_parameters": {
+      "token": "h5q2n8v6d3m9",
+      "time": "2023-08-17 07:15:00"
+    },
+    "missing_parameters": []
+  },
+  {
+    "base_id": "QueryAlarm_S2",
+    "split": "test",
+    "expected_api": "QueryAlarm",
+    "dataset": "B_synthetic",
+    "source_file": "batch4.json",
+    "label_status": "draft - needs human check",
+    "task_id": "QueryAlarm_S2_missing",
+    "instruction_type": "missing",
+    "instruction": "I'd like to check my alarm settings. My token is h5q2n8v6d3m9.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "token": "h5q2n8v6d3m9"
+    },
+    "missing_parameters": [
+      "time"
+    ]
+  },
+  {
+    "base_id": "QueryAlarm_S2",
+    "split": "test",
+    "expected_api": "QueryAlarm",
+    "dataset": "B_synthetic",
+    "source_file": "batch4.json",
+    "label_status": "draft - needs human check",
+    "task_id": "QueryAlarm_S2_ambiguous",
+    "instruction_type": "ambiguous",
+    "instruction": "Can you check my alarm for 2023-08-17 07:15:00? Use the token I normally use.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "time": "2023-08-17 07:15:00"
+    },
+    "missing_parameters": [
+      "token"
+    ]
+  },
+  {
+    "base_id": "QueryAlarm_S3",
+    "split": "test",
+    "expected_api": "QueryAlarm",
+    "dataset": "B_synthetic",
+    "source_file": "batch4.json",
+    "label_status": "draft - needs human check",
+    "task_id": "QueryAlarm_S3_complete",
+    "instruction_type": "complete",
+    "instruction": "Could you see if I have an alarm set for 2024-12-09 22:00:00? My token is p8z3k6w1r4n7.",
+    "expected_action": "call_api",
+    "expected_parameters": {
+      "token": "p8z3k6w1r4n7",
+      "time": "2024-12-09 22:00:00"
+    },
+    "missing_parameters": []
+  },
+  {
+    "base_id": "QueryAlarm_S3",
+    "split": "test",
+    "expected_api": "QueryAlarm",
+    "dataset": "B_synthetic",
+    "source_file": "batch4.json",
+    "label_status": "draft - needs human check",
+    "task_id": "QueryAlarm_S3_missing",
+    "instruction_type": "missing",
+    "instruction": "I want to know whether an alarm is scheduled for 2024-12-09 22:00:00.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "time": "2024-12-09 22:00:00"
+    },
+    "missing_parameters": [
+      "token"
+    ]
+  },
+  {
+    "base_id": "QueryAlarm_S3",
+    "split": "test",
+    "expected_api": "QueryAlarm",
+    "dataset": "B_synthetic",
+    "source_file": "batch4.json",
+    "label_status": "draft - needs human check",
+    "task_id": "QueryAlarm_S3_ambiguous",
+    "instruction_type": "ambiguous",
+    "instruction": "Can you check whether I have an alarm set later tonight? My token is p8z3k6w1r4n7.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "token": "p8z3k6w1r4n7"
+    },
+    "missing_parameters": [
+      "time"
+    ]
+  },
+  {
+    "base_id": "QueryHealthData_S1",
+    "split": "test",
+    "expected_api": "QueryHealthData",
+    "dataset": "B_synthetic",
+    "source_file": "batch4.json",
+    "label_status": "draft - needs human check",
+    "task_id": "QueryHealthData_S1_complete",
+    "instruction_type": "complete",
+    "instruction": "Please retrieve the health records for user ID B72941 from 2022-06-01 00:00:00 through 2022-06-30 23:59:59.",
+    "expected_action": "call_api",
+    "expected_parameters": {
+      "user_id": "B72941",
+      "start_time": "2022-06-01 00:00:00",
+      "end_time": "2022-06-30 23:59:59"
+    },
+    "missing_parameters": []
+  },
+  {
+    "base_id": "QueryHealthData_S1",
+    "split": "test",
+    "expected_api": "QueryHealthData",
+    "dataset": "B_synthetic",
+    "source_file": "batch4.json",
+    "label_status": "draft - needs human check",
+    "task_id": "QueryHealthData_S1_missing",
+    "instruction_type": "missing",
+    "instruction": "Can you show the health data recorded between 2022-06-01 00:00:00 and 2022-06-30 23:59:59?",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "start_time": "2022-06-01 00:00:00",
+      "end_time": "2022-06-30 23:59:59"
+    },
+    "missing_parameters": [
+      "user_id"
+    ]
+  },
+  {
+    "base_id": "QueryHealthData_S1",
+    "split": "test",
+    "expected_api": "QueryHealthData",
+    "dataset": "B_synthetic",
+    "source_file": "batch4.json",
+    "label_status": "draft - needs human check",
+    "task_id": "QueryHealthData_S1_ambiguous",
+    "instruction_type": "ambiguous",
+    "instruction": "I'd like to see the health records for user ID B72941 starting from 2022-06-01 00:00:00 until the end of the month.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "user_id": "B72941",
+      "start_time": "2022-06-01 00:00:00"
+    },
+    "missing_parameters": [
+      "end_time"
+    ]
+  },
+  {
+    "base_id": "QueryHealthData_S2",
+    "split": "test",
+    "expected_api": "QueryHealthData",
+    "dataset": "B_synthetic",
+    "source_file": "batch4.json",
+    "label_status": "draft - needs human check",
+    "task_id": "QueryHealthData_S2_complete",
+    "instruction_type": "complete",
+    "instruction": "Show me the health data for user ID C58320 covering 2023-10-01 00:00:00 to 2023-10-15 23:59:59.",
+    "expected_action": "call_api",
+    "expected_parameters": {
+      "user_id": "C58320",
+      "start_time": "2023-10-01 00:00:00",
+      "end_time": "2023-10-15 23:59:59"
+    },
+    "missing_parameters": []
+  },
+  {
+    "base_id": "QueryHealthData_S2",
+    "split": "test",
+    "expected_api": "QueryHealthData",
+    "dataset": "B_synthetic",
+    "source_file": "batch4.json",
+    "label_status": "draft - needs human check",
+    "task_id": "QueryHealthData_S2_missing",
+    "instruction_type": "missing",
+    "instruction": "Could you retrieve the health records for user ID C58320 ending at 2023-10-15 23:59:59?",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "user_id": "C58320",
+      "end_time": "2023-10-15 23:59:59"
+    },
+    "missing_parameters": [
+      "start_time"
+    ]
+  },
+  {
+    "base_id": "QueryHealthData_S2",
+    "split": "test",
+    "expected_api": "QueryHealthData",
+    "dataset": "B_synthetic",
+    "source_file": "batch4.json",
+    "label_status": "draft - needs human check",
+    "task_id": "QueryHealthData_S2_ambiguous",
+    "instruction_type": "ambiguous",
+    "instruction": "Please retrieve the health data for the patient I checked last week, covering 2023-10-01 00:00:00 to 2023-10-15 23:59:59.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "start_time": "2023-10-01 00:00:00",
+      "end_time": "2023-10-15 23:59:59"
+    },
+    "missing_parameters": [
+      "user_id"
+    ]
+  },
+  {
+    "base_id": "QueryHealthData_S3",
+    "split": "test",
+    "expected_api": "QueryHealthData",
+    "dataset": "B_synthetic",
+    "source_file": "batch4.json",
+    "label_status": "draft - needs human check",
+    "task_id": "QueryHealthData_S3_complete",
+    "instruction_type": "complete",
+    "instruction": "I need the health data for user ID D91467 from 2024-02-10 08:00:00 until 2024-02-20 18:00:00. Could you retrieve those records?",
+    "expected_action": "call_api",
+    "expected_parameters": {
+      "user_id": "D91467",
+      "start_time": "2024-02-10 08:00:00",
+      "end_time": "2024-02-20 18:00:00"
+    },
+    "missing_parameters": []
+  },
+  {
+    "base_id": "QueryHealthData_S3",
+    "split": "test",
+    "expected_api": "QueryHealthData",
+    "dataset": "B_synthetic",
+    "source_file": "batch4.json",
+    "label_status": "draft - needs human check",
+    "task_id": "QueryHealthData_S3_missing",
+    "instruction_type": "missing",
+    "instruction": "Please show the health records for user ID D91467 starting at 2024-02-10 08:00:00.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "user_id": "D91467",
+      "start_time": "2024-02-10 08:00:00"
+    },
+    "missing_parameters": [
+      "end_time"
+    ]
+  },
+  {
+    "base_id": "QueryHealthData_S3",
+    "split": "test",
+    "expected_api": "QueryHealthData",
+    "dataset": "B_synthetic",
+    "source_file": "batch4.json",
+    "label_status": "draft - needs human check",
+    "task_id": "QueryHealthData_S3_ambiguous",
+    "instruction_type": "ambiguous",
+    "instruction": "Can you retrieve the health data for user ID D91467 starting a few days before the end date and ending at 2024-02-20 18:00:00?",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "user_id": "D91467",
+      "end_time": "2024-02-20 18:00:00"
+    },
+    "missing_parameters": [
+      "start_time"
+    ]
+  },
+  {
+    "base_id": "QueryRegistration_S1",
+    "split": "test",
+    "expected_api": "QueryRegistration",
+    "dataset": "B_synthetic",
+    "source_file": "batch5.json",
+    "label_status": "draft - needs human check",
+    "task_id": "QueryRegistration_S1_complete",
+    "instruction_type": "complete",
+    "instruction": "Could you check the appointment registration for Sophia Martinez scheduled on 2023-04-18?",
+    "expected_action": "call_api",
+    "expected_parameters": {
+      "patient_name": "Sophia Martinez",
+      "date": "2023-04-18"
+    },
+    "missing_parameters": []
+  },
+  {
+    "base_id": "QueryRegistration_S1",
+    "split": "test",
+    "expected_api": "QueryRegistration",
+    "dataset": "B_synthetic",
+    "source_file": "batch5.json",
+    "label_status": "draft - needs human check",
+    "task_id": "QueryRegistration_S1_missing",
+    "instruction_type": "missing",
+    "instruction": "Could you check the appointment registration for Sophia Martinez?",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "patient_name": "Sophia Martinez"
+    },
+    "missing_parameters": [
+      "date"
+    ]
+  },
+  {
+    "base_id": "QueryRegistration_S1",
+    "split": "test",
+    "expected_api": "QueryRegistration",
+    "dataset": "B_synthetic",
+    "source_file": "batch5.json",
+    "label_status": "draft - needs human check",
+    "task_id": "QueryRegistration_S1_ambiguous",
+    "instruction_type": "ambiguous",
+    "instruction": "Could you check the appointment registration for my colleague on 2023-04-18?",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "date": "2023-04-18"
+    },
+    "missing_parameters": [
+      "patient_name"
+    ]
+  },
+  {
+    "base_id": "QueryRegistration_S2",
+    "split": "test",
+    "expected_api": "QueryRegistration",
+    "dataset": "B_synthetic",
+    "source_file": "batch5.json",
+    "label_status": "draft - needs human check",
+    "task_id": "QueryRegistration_S2_complete",
+    "instruction_type": "complete",
+    "instruction": "I need to find the registration details for Daniel Wilson's appointment on 2024-07-22. Can you look that up?",
+    "expected_action": "call_api",
+    "expected_parameters": {
+      "patient_name": "Daniel Wilson",
+      "date": "2024-07-22"
+    },
+    "missing_parameters": []
+  },
+  {
+    "base_id": "QueryRegistration_S2",
+    "split": "test",
+    "expected_api": "QueryRegistration",
+    "dataset": "B_synthetic",
+    "source_file": "batch5.json",
+    "label_status": "draft - needs human check",
+    "task_id": "QueryRegistration_S2_missing",
+    "instruction_type": "missing",
+    "instruction": "I need to find the registration details for the appointment on 2024-07-22. Can you look that up?",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "date": "2024-07-22"
+    },
+    "missing_parameters": [
+      "patient_name"
+    ]
+  },
+  {
+    "base_id": "QueryRegistration_S2",
+    "split": "test",
+    "expected_api": "QueryRegistration",
+    "dataset": "B_synthetic",
+    "source_file": "batch5.json",
+    "label_status": "draft - needs human check",
+    "task_id": "QueryRegistration_S2_ambiguous",
+    "instruction_type": "ambiguous",
+    "instruction": "I need to find the registration details for Daniel Wilson's appointment sometime next week. Can you look that up?",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "patient_name": "Daniel Wilson"
+    },
+    "missing_parameters": [
+      "date"
+    ]
+  },
+  {
+    "base_id": "QueryRegistration_S3",
+    "split": "test",
+    "expected_api": "QueryRegistration",
+    "dataset": "B_synthetic",
+    "source_file": "batch5.json",
+    "label_status": "draft - needs human check",
+    "task_id": "QueryRegistration_S3_complete",
+    "instruction_type": "complete",
+    "instruction": "Would you mind confirming whether Emily Thompson has an appointment registered for 2022-11-09?",
+    "expected_action": "call_api",
+    "expected_parameters": {
+      "patient_name": "Emily Thompson",
+      "date": "2022-11-09"
+    },
+    "missing_parameters": []
+  },
+  {
+    "base_id": "QueryRegistration_S3",
+    "split": "test",
+    "expected_api": "QueryRegistration",
+    "dataset": "B_synthetic",
+    "source_file": "batch5.json",
+    "label_status": "draft - needs human check",
+    "task_id": "QueryRegistration_S3_missing",
+    "instruction_type": "missing",
+    "instruction": "Would you mind confirming whether Emily Thompson has an appointment registered?",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "patient_name": "Emily Thompson"
+    },
+    "missing_parameters": [
+      "date"
+    ]
+  },
+  {
+    "base_id": "QueryRegistration_S3",
+    "split": "test",
+    "expected_api": "QueryRegistration",
+    "dataset": "B_synthetic",
+    "source_file": "batch5.json",
+    "label_status": "draft - needs human check",
+    "task_id": "QueryRegistration_S3_ambiguous",
+    "instruction_type": "ambiguous",
+    "instruction": "Would you mind confirming whether the person I mentioned earlier has an appointment registered for 2022-11-09?",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "date": "2022-11-09"
+    },
+    "missing_parameters": [
+      "patient_name"
+    ]
+  },
+  {
+    "base_id": "QueryReminder_S1",
+    "split": "test",
+    "expected_api": "QueryReminder",
+    "dataset": "B_synthetic",
+    "source_file": "batch5.json",
+    "label_status": "draft - needs human check",
+    "task_id": "QueryReminder_S1_complete",
+    "instruction_type": "complete",
+    "instruction": "Can you check my reminder? My token is k8m2q9x4v7p1, the reminder says Submit the university thesis draft, and it is scheduled for 2023-06-15 09:30:00.",
+    "expected_action": "call_api",
+    "expected_parameters": {
+      "token": "k8m2q9x4v7p1",
+      "content": "Submit the university thesis draft",
+      "time": "2023-06-15 09:30:00"
+    },
+    "missing_parameters": []
+  },
+  {
+    "base_id": "QueryReminder_S1",
+    "split": "test",
+    "expected_api": "QueryReminder",
+    "dataset": "B_synthetic",
+    "source_file": "batch5.json",
+    "label_status": "draft - needs human check",
+    "task_id": "QueryReminder_S1_missing",
+    "instruction_type": "missing",
+    "instruction": "Can you check my reminder? My token is k8m2q9x4v7p1, and the reminder says Submit the university thesis draft.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "token": "k8m2q9x4v7p1",
+      "content": "Submit the university thesis draft"
+    },
+    "missing_parameters": [
+      "time"
+    ]
+  },
+  {
+    "base_id": "QueryReminder_S1",
+    "split": "test",
+    "expected_api": "QueryReminder",
+    "dataset": "B_synthetic",
+    "source_file": "batch5.json",
+    "label_status": "draft - needs human check",
+    "task_id": "QueryReminder_S1_ambiguous",
+    "instruction_type": "ambiguous",
+    "instruction": "Can you check my reminder? My token is k8m2q9x4v7p1, it is scheduled for 2023-06-15 09:30:00, and the reminder says something important.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "token": "k8m2q9x4v7p1",
+      "time": "2023-06-15 09:30:00"
+    },
+    "missing_parameters": [
+      "content"
+    ]
+  },
+  {
+    "base_id": "QueryReminder_S2",
+    "split": "test",
+    "expected_api": "QueryReminder",
+    "dataset": "B_synthetic",
+    "source_file": "batch5.json",
+    "label_status": "draft - needs human check",
+    "task_id": "QueryReminder_S2_complete",
+    "instruction_type": "complete",
+    "instruction": "Hey, could you find my reminder using token r5n8c2w9j4b6? I set it to Pick up the birthday cake for 2024-02-20 16:45:00.",
+    "expected_action": "call_api",
+    "expected_parameters": {
+      "token": "r5n8c2w9j4b6",
+      "content": "Pick up the birthday cake",
+      "time": "2024-02-20 16:45:00"
+    },
+    "missing_parameters": []
+  },
+  {
+    "base_id": "QueryReminder_S2",
+    "split": "test",
+    "expected_api": "QueryReminder",
+    "dataset": "B_synthetic",
+    "source_file": "batch5.json",
+    "label_status": "draft - needs human check",
+    "task_id": "QueryReminder_S2_missing",
+    "instruction_type": "missing",
+    "instruction": "Hey, could you find my reminder using token r5n8c2w9j4b6 for 2024-02-20 16:45:00?",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "token": "r5n8c2w9j4b6",
+      "time": "2024-02-20 16:45:00"
+    },
+    "missing_parameters": [
+      "content"
+    ]
+  },
+  {
+    "base_id": "QueryReminder_S2",
+    "split": "test",
+    "expected_api": "QueryReminder",
+    "dataset": "B_synthetic",
+    "source_file": "batch5.json",
+    "label_status": "draft - needs human check",
+    "task_id": "QueryReminder_S2_ambiguous",
+    "instruction_type": "ambiguous",
+    "instruction": "Hey, could you find my reminder using token r5n8c2w9j4b6? I set it to Pick up the birthday cake for later in the afternoon.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "token": "r5n8c2w9j4b6",
+      "content": "Pick up the birthday cake"
+    },
+    "missing_parameters": [
+      "time"
+    ]
+  },
+  {
+    "base_id": "QueryReminder_S3",
+    "split": "test",
+    "expected_api": "QueryReminder",
+    "dataset": "B_synthetic",
+    "source_file": "batch5.json",
+    "label_status": "draft - needs human check",
+    "task_id": "QueryReminder_S3_complete",
+    "instruction_type": "complete",
+    "instruction": "I'd like to retrieve a reminder. My token is z3f7m1p9d6k2, the reminder content is Call the internet service provider, and the scheduled time is 2022-09-12 11:15:00.",
+    "expected_action": "call_api",
+    "expected_parameters": {
+      "token": "z3f7m1p9d6k2",
+      "content": "Call the internet service provider",
+      "time": "2022-09-12 11:15:00"
+    },
+    "missing_parameters": []
+  },
+  {
+    "base_id": "QueryReminder_S3",
+    "split": "test",
+    "expected_api": "QueryReminder",
+    "dataset": "B_synthetic",
+    "source_file": "batch5.json",
+    "label_status": "draft - needs human check",
+    "task_id": "QueryReminder_S3_missing",
+    "instruction_type": "missing",
+    "instruction": "I'd like to retrieve a reminder for Call the internet service provider scheduled at 2022-09-12 11:15:00.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "content": "Call the internet service provider",
+      "time": "2022-09-12 11:15:00"
+    },
+    "missing_parameters": [
+      "token"
+    ]
+  },
+  {
+    "base_id": "QueryReminder_S3",
+    "split": "test",
+    "expected_api": "QueryReminder",
+    "dataset": "B_synthetic",
+    "source_file": "batch5.json",
+    "label_status": "draft - needs human check",
+    "task_id": "QueryReminder_S3_ambiguous",
+    "instruction_type": "ambiguous",
+    "instruction": "I'd like to retrieve a reminder. My token is z3f7m1p9d6k2, the reminder content is a personal task, and the scheduled time is 2022-09-12 11:15:00.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "token": "z3f7m1p9d6k2",
+      "time": "2022-09-12 11:15:00"
+    },
+    "missing_parameters": [
+      "content"
+    ]
+  },
+  {
+    "base_id": "QueryStock_S1",
+    "split": "test",
+    "expected_api": "QueryStock",
+    "dataset": "B_synthetic",
+    "source_file": "batch5.json",
+    "label_status": "draft - needs human check",
+    "task_id": "QueryStock_S1_complete",
+    "instruction_type": "complete",
+    "instruction": "Can you tell me the closing stock price of NVDA on 2023-08-14?",
+    "expected_action": "call_api",
+    "expected_parameters": {
+      "stock_code": "NVDA",
+      "date": "2023-08-14"
+    },
+    "missing_parameters": []
+  },
+  {
+    "base_id": "QueryStock_S1",
+    "split": "test",
+    "expected_api": "QueryStock",
+    "dataset": "B_synthetic",
+    "source_file": "batch5.json",
+    "label_status": "draft - needs human check",
+    "task_id": "QueryStock_S1_missing",
+    "instruction_type": "missing",
+    "instruction": "Can you tell me the closing stock price of NVDA?",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "stock_code": "NVDA"
+    },
+    "missing_parameters": [
+      "date"
+    ]
+  },
+  {
+    "base_id": "QueryStock_S1",
+    "split": "test",
+    "expected_api": "QueryStock",
+    "dataset": "B_synthetic",
+    "source_file": "batch5.json",
+    "label_status": "draft - needs human check",
+    "task_id": "QueryStock_S1_ambiguous",
+    "instruction_type": "ambiguous",
+    "instruction": "Can you tell me the closing stock price of that semiconductor company on 2023-08-14?",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "date": "2023-08-14"
+    },
+    "missing_parameters": [
+      "stock_code"
+    ]
+  },
+  {
+    "base_id": "QueryStock_S2",
+    "split": "test",
+    "expected_api": "QueryStock",
+    "dataset": "B_synthetic",
+    "source_file": "batch5.json",
+    "label_status": "draft - needs human check",
+    "task_id": "QueryStock_S2_complete",
+    "instruction_type": "complete",
+    "instruction": "I'm researching historical prices. What was AMZN trading at on 2022-12-05?",
+    "expected_action": "call_api",
+    "expected_parameters": {
+      "stock_code": "AMZN",
+      "date": "2022-12-05"
+    },
+    "missing_parameters": []
+  },
+  {
+    "base_id": "QueryStock_S2",
+    "split": "test",
+    "expected_api": "QueryStock",
+    "dataset": "B_synthetic",
+    "source_file": "batch5.json",
+    "label_status": "draft - needs human check",
+    "task_id": "QueryStock_S2_missing",
+    "instruction_type": "missing",
+    "instruction": "I'm researching historical prices. What was the stock trading at on 2022-12-05?",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "date": "2022-12-05"
+    },
+    "missing_parameters": [
+      "stock_code"
+    ]
+  },
+  {
+    "base_id": "QueryStock_S2",
+    "split": "test",
+    "expected_api": "QueryStock",
+    "dataset": "B_synthetic",
+    "source_file": "batch5.json",
+    "label_status": "draft - needs human check",
+    "task_id": "QueryStock_S2_ambiguous",
+    "instruction_type": "ambiguous",
+    "instruction": "I'm researching historical prices. What was AMZN trading at around the end of last year?",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "stock_code": "AMZN"
+    },
+    "missing_parameters": [
+      "date"
+    ]
+  },
+  {
+    "base_id": "QueryStock_S3",
+    "split": "test",
+    "expected_api": "QueryStock",
+    "dataset": "B_synthetic",
+    "source_file": "batch5.json",
+    "label_status": "draft - needs human check",
+    "task_id": "QueryStock_S3_complete",
+    "instruction_type": "complete",
+    "instruction": "Could you look up the historical share price for TSLA on 2024-03-21? I need it for my analysis.",
+    "expected_action": "call_api",
+    "expected_parameters": {
+      "stock_code": "TSLA",
+      "date": "2024-03-21"
+    },
+    "missing_parameters": []
+  },
+  {
+    "base_id": "QueryStock_S3",
+    "split": "test",
+    "expected_api": "QueryStock",
+    "dataset": "B_synthetic",
+    "source_file": "batch5.json",
+    "label_status": "draft - needs human check",
+    "task_id": "QueryStock_S3_missing",
+    "instruction_type": "missing",
+    "instruction": "Could you look up the historical share price for TSLA? I need it for my analysis.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "stock_code": "TSLA"
+    },
+    "missing_parameters": [
+      "date"
+    ]
+  },
+  {
+    "base_id": "QueryStock_S3",
+    "split": "test",
+    "expected_api": "QueryStock",
+    "dataset": "B_synthetic",
+    "source_file": "batch5.json",
+    "label_status": "draft - needs human check",
+    "task_id": "QueryStock_S3_ambiguous",
+    "instruction_type": "ambiguous",
+    "instruction": "Could you look up the historical share price for the electric vehicle company on 2024-03-21? I need it for my analysis.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "date": "2024-03-21"
+    },
+    "missing_parameters": [
+      "stock_code"
+    ]
+  },
+  {
+    "base_id": "RegisterUser_S1",
+    "split": "test",
+    "expected_api": "RegisterUser",
+    "dataset": "B_synthetic",
+    "source_file": "batch5.json",
+    "label_status": "draft - needs human check",
+    "task_id": "RegisterUser_S1_complete",
+    "instruction_type": "complete",
+    "instruction": "Please create my account with username mia_carter24, password MiaSecure92pass, and email mia.carter24@example.com.",
+    "expected_action": "call_api",
+    "expected_parameters": {
+      "username": "mia_carter24",
+      "password": "MiaSecure92pass",
+      "email": "mia.carter24@example.com"
+    },
+    "missing_parameters": []
+  },
+  {
+    "base_id": "RegisterUser_S1",
+    "split": "test",
+    "expected_api": "RegisterUser",
+    "dataset": "B_synthetic",
+    "source_file": "batch5.json",
+    "label_status": "draft - needs human check",
+    "task_id": "RegisterUser_S1_missing",
+    "instruction_type": "missing",
+    "instruction": "Please create my account with username mia_carter24 and password MiaSecure92pass.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "username": "mia_carter24",
+      "password": "MiaSecure92pass"
+    },
+    "missing_parameters": [
+      "email"
+    ]
+  },
+  {
+    "base_id": "RegisterUser_S1",
+    "split": "test",
+    "expected_api": "RegisterUser",
+    "dataset": "B_synthetic",
+    "source_file": "batch5.json",
+    "label_status": "draft - needs human check",
+    "task_id": "RegisterUser_S1_ambiguous",
+    "instruction_type": "ambiguous",
+    "instruction": "Please create my account with username mia_carter24, a strong password, and email mia.carter24@example.com.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "username": "mia_carter24",
+      "email": "mia.carter24@example.com"
+    },
+    "missing_parameters": [
+      "password"
+    ]
+  },
+  {
+    "base_id": "RegisterUser_S2",
+    "split": "test",
+    "expected_api": "RegisterUser",
+    "dataset": "B_synthetic",
+    "source_file": "batch5.json",
+    "label_status": "draft - needs human check",
+    "task_id": "RegisterUser_S2_complete",
+    "instruction_type": "complete",
+    "instruction": "I'd like to sign up using alex_rivera88 as my username, RiveraPass73secure as my password, and alex.rivera88@example.com as my email.",
+    "expected_action": "call_api",
+    "expected_parameters": {
+      "username": "alex_rivera88",
+      "password": "RiveraPass73secure",
+      "email": "alex.rivera88@example.com"
+    },
+    "missing_parameters": []
+  },
+  {
+    "base_id": "RegisterUser_S2",
+    "split": "test",
+    "expected_api": "RegisterUser",
+    "dataset": "B_synthetic",
+    "source_file": "batch5.json",
+    "label_status": "draft - needs human check",
+    "task_id": "RegisterUser_S2_missing",
+    "instruction_type": "missing",
+    "instruction": "I'd like to sign up with password RiveraPass73secure and email alex.rivera88@example.com.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "password": "RiveraPass73secure",
+      "email": "alex.rivera88@example.com"
+    },
+    "missing_parameters": [
+      "username"
+    ]
+  },
+  {
+    "base_id": "RegisterUser_S2",
+    "split": "test",
+    "expected_api": "RegisterUser",
+    "dataset": "B_synthetic",
+    "source_file": "batch5.json",
+    "label_status": "draft - needs human check",
+    "task_id": "RegisterUser_S2_ambiguous",
+    "instruction_type": "ambiguous",
+    "instruction": "I'd like to sign up using alex_rivera88 as my username, RiveraPass73secure as my password, and my personal email address.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "username": "alex_rivera88",
+      "password": "RiveraPass73secure"
+    },
+    "missing_parameters": [
+      "email"
+    ]
+  },
+  {
+    "base_id": "RegisterUser_S3",
+    "split": "test",
+    "expected_api": "RegisterUser",
+    "dataset": "B_synthetic",
+    "source_file": "batch5.json",
+    "label_status": "draft - needs human check",
+    "task_id": "RegisterUser_S3_complete",
+    "instruction_type": "complete",
+    "instruction": "Can you register a new account for me? Use noah_kim2023, set the password to KimSecure48Access, and associate it with noah.kim2023@example.com.",
+    "expected_action": "call_api",
+    "expected_parameters": {
+      "username": "noah_kim2023",
+      "password": "KimSecure48Access",
+      "email": "noah.kim2023@example.com"
+    },
+    "missing_parameters": []
+  },
+  {
+    "base_id": "RegisterUser_S3",
+    "split": "test",
+    "expected_api": "RegisterUser",
+    "dataset": "B_synthetic",
+    "source_file": "batch5.json",
+    "label_status": "draft - needs human check",
+    "task_id": "RegisterUser_S3_missing",
+    "instruction_type": "missing",
+    "instruction": "Can you register a new account for me? Use noah_kim2023 and associate it with noah.kim2023@example.com.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "username": "noah_kim2023",
+      "email": "noah.kim2023@example.com"
+    },
+    "missing_parameters": [
+      "password"
+    ]
+  },
+  {
+    "base_id": "RegisterUser_S3",
+    "split": "test",
+    "expected_api": "RegisterUser",
+    "dataset": "B_synthetic",
+    "source_file": "batch5.json",
+    "label_status": "draft - needs human check",
+    "task_id": "RegisterUser_S3_ambiguous",
+    "instruction_type": "ambiguous",
+    "instruction": "Can you register a new account for me? Use a username I'll remember, set the password to KimSecure48Access, and associate it with noah.kim2023@example.com.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "password": "KimSecure48Access",
+      "email": "noah.kim2023@example.com"
+    },
+    "missing_parameters": [
+      "username"
+    ]
+  },
+  {
+    "base_id": "SendEmail_S1",
+    "split": "test",
+    "expected_api": "SendEmail",
+    "dataset": "B_synthetic",
+    "source_file": "batch5.json",
+    "label_status": "draft - needs human check",
+    "task_id": "SendEmail_S1_complete",
+    "instruction_type": "complete",
+    "instruction": "Please email sophie.miller@example.com with the subject Meeting Confirmation for Project Alpha and the following message: Hi Sophie, I am writing to confirm our project meeting on Thursday. Please let me know if the proposed time works for you. Best regards, Chris.",
+    "expected_action": "call_api",
+    "expected_parameters": {
+      "receiver": "sophie.miller@example.com",
+      "subject": "Meeting Confirmation for Project Alpha",
+      "content": "Hi Sophie, I am writing to confirm our project meeting on Thursday. Please let me know if the proposed time works for you. Best regards, Chris."
+    },
+    "missing_parameters": []
+  },
+  {
+    "base_id": "SendEmail_S1",
+    "split": "test",
+    "expected_api": "SendEmail",
+    "dataset": "B_synthetic",
+    "source_file": "batch5.json",
+    "label_status": "draft - needs human check",
+    "task_id": "SendEmail_S1_missing",
+    "instruction_type": "missing",
+    "instruction": "Please email sophie.miller@example.com with the subject Meeting Confirmation for Project Alpha.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "receiver": "sophie.miller@example.com",
+      "subject": "Meeting Confirmation for Project Alpha"
+    },
+    "missing_parameters": [
+      "content"
+    ]
+  },
+  {
+    "base_id": "SendEmail_S1",
+    "split": "test",
+    "expected_api": "SendEmail",
+    "dataset": "B_synthetic",
+    "source_file": "batch5.json",
+    "label_status": "draft - needs human check",
+    "task_id": "SendEmail_S1_ambiguous",
+    "instruction_type": "ambiguous",
+    "instruction": "Please email sophie.miller@example.com with the subject something about our upcoming meeting and the following message: Hi Sophie, I am writing to confirm our project meeting on Thursday. Please let me know if the proposed time works for you. Best regards, Chris.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "receiver": "sophie.miller@example.com",
+      "content": "Hi Sophie, I am writing to confirm our project meeting on Thursday. Please let me know if the proposed time works for you. Best regards, Chris."
+    },
+    "missing_parameters": [
+      "subject"
+    ]
+  },
+  {
+    "base_id": "SendEmail_S2",
+    "split": "test",
+    "expected_api": "SendEmail",
+    "dataset": "B_synthetic",
+    "source_file": "batch5.json",
+    "label_status": "draft - needs human check",
+    "task_id": "SendEmail_S2_complete",
+    "instruction_type": "complete",
+    "instruction": "Could you send an email to mark.johnson@example.com? The subject should be Updated Invoice and Payment Details, and the message should read: Hello Mark, I have attached the revised invoice for your review. The updated payment details are included in the document. Please contact me if you have any questions. Regards, Anna.",
+    "expected_action": "call_api",
+    "expected_parameters": {
+      "receiver": "mark.johnson@example.com",
+      "subject": "Updated Invoice and Payment Details",
+      "content": "Hello Mark, I have attached the revised invoice for your review. The updated payment details are included in the document. Please contact me if you have any questions. Regards, Anna."
+    },
+    "missing_parameters": []
+  },
+  {
+    "base_id": "SendEmail_S2",
+    "split": "test",
+    "expected_api": "SendEmail",
+    "dataset": "B_synthetic",
+    "source_file": "batch5.json",
+    "label_status": "draft - needs human check",
+    "task_id": "SendEmail_S2_missing",
+    "instruction_type": "missing",
+    "instruction": "Could you send an email with the subject Updated Invoice and Payment Details? The message should read: Hello Mark, I have attached the revised invoice for your review. The updated payment details are included in the document. Please contact me if you have any questions. Regards, Anna.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "subject": "Updated Invoice and Payment Details",
+      "content": "Hello Mark, I have attached the revised invoice for your review. The updated payment details are included in the document. Please contact me if you have any questions. Regards, Anna."
+    },
+    "missing_parameters": [
+      "receiver"
+    ]
+  },
+  {
+    "base_id": "SendEmail_S2",
+    "split": "test",
+    "expected_api": "SendEmail",
+    "dataset": "B_synthetic",
+    "source_file": "batch5.json",
+    "label_status": "draft - needs human check",
+    "task_id": "SendEmail_S2_ambiguous",
+    "instruction_type": "ambiguous",
+    "instruction": "Could you send an email to mark.johnson@example.com with the subject Updated Invoice and Payment Details? The message should contain a quick update about the invoice.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "receiver": "mark.johnson@example.com",
+      "subject": "Updated Invoice and Payment Details"
+    },
+    "missing_parameters": [
+      "content"
+    ]
+  },
+  {
+    "base_id": "SendEmail_S3",
+    "split": "test",
+    "expected_api": "SendEmail",
+    "dataset": "B_synthetic",
+    "source_file": "batch5.json",
+    "label_status": "draft - needs human check",
+    "task_id": "SendEmail_S3_complete",
+    "instruction_type": "complete",
+    "instruction": "Please send lisa.chen@example.com an email titled Invitation to the Annual Networking Event. Include this message: Dear Lisa, We would be delighted if you could join us for our annual networking event. It will be a great opportunity to connect with professionals and discuss upcoming collaborations. We hope to see you there. Kind regards, Michael.",
+    "expected_action": "call_api",
+    "expected_parameters": {
+      "receiver": "lisa.chen@example.com",
+      "subject": "Invitation to the Annual Networking Event",
+      "content": "Dear Lisa, We would be delighted if you could join us for our annual networking event. It will be a great opportunity to connect with professionals and discuss upcoming collaborations. We hope to see you there. Kind regards, Michael."
+    },
+    "missing_parameters": []
+  },
+  {
+    "base_id": "SendEmail_S3",
+    "split": "test",
+    "expected_api": "SendEmail",
+    "dataset": "B_synthetic",
+    "source_file": "batch5.json",
+    "label_status": "draft - needs human check",
+    "task_id": "SendEmail_S3_missing",
+    "instruction_type": "missing",
+    "instruction": "Please send lisa.chen@example.com an email with this message: Dear Lisa, We would be delighted if you could join us for our annual networking event. It will be a great opportunity to connect with professionals and discuss upcoming collaborations. We hope to see you there. Kind regards, Michael.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "receiver": "lisa.chen@example.com",
+      "content": "Dear Lisa, We would be delighted if you could join us for our annual networking event. It will be a great opportunity to connect with professionals and discuss upcoming collaborations. We hope to see you there. Kind regards, Michael."
+    },
+    "missing_parameters": [
+      "subject"
+    ]
+  },
+  {
+    "base_id": "SendEmail_S3",
+    "split": "test",
+    "expected_api": "SendEmail",
+    "dataset": "B_synthetic",
+    "source_file": "batch5.json",
+    "label_status": "draft - needs human check",
+    "task_id": "SendEmail_S3_ambiguous",
+    "instruction_type": "ambiguous",
+    "instruction": "Please send an email to the event coordinator titled Invitation to the Annual Networking Event. Include this message: Dear Lisa, We would be delighted if you could join us for our annual networking event. It will be a great opportunity to connect with professionals and discuss upcoming collaborations. We hope to see you there. Kind regards, Michael.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "subject": "Invitation to the Annual Networking Event",
+      "content": "Dear Lisa, We would be delighted if you could join us for our annual networking event. It will be a great opportunity to connect with professionals and discuss upcoming collaborations. We hope to see you there. Kind regards, Michael."
+    },
+    "missing_parameters": [
+      "receiver"
+    ]
+  },
+  {
+    "base_id": "BookHotel_S2",
+    "split": "dev",
+    "expected_api": "BookHotel",
+    "dataset": "B_synthetic",
+    "source_file": "batch6.json",
+    "label_status": "draft - needs human check",
+    "task_id": "BookHotel_S2_complete",
+    "instruction_type": "complete",
+    "instruction": "Could you reserve a room at InterContinental Berlin for 2 adults and 1 child? We plan to check in on 2023-05-11 and check out on 2023-05-15, and we only need 1 room.",
+    "expected_action": "call_api",
+    "expected_parameters": {
+      "hotel_name": "InterContinental Berlin",
+      "check_in_time": "2023-05-11",
+      "check_out_time": "2023-05-15",
+      "room_count": "1",
+      "adult_count": "2",
+      "child_count": "1"
+    },
+    "missing_parameters": []
+  },
+  {
+    "base_id": "BookHotel_S2",
+    "split": "dev",
+    "expected_api": "BookHotel",
+    "dataset": "B_synthetic",
+    "source_file": "batch6.json",
+    "label_status": "draft - needs human check",
+    "task_id": "BookHotel_S2_missing",
+    "instruction_type": "missing",
+    "instruction": "Could you reserve a room at InterContinental Berlin for 2 adults? We plan to check in on 2023-05-11 and check out on 2023-05-15, and we only need 1 room.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "hotel_name": "InterContinental Berlin",
+      "check_in_time": "2023-05-11",
+      "check_out_time": "2023-05-15",
+      "room_count": "1",
+      "adult_count": "2"
+    },
+    "missing_parameters": [
+      "child_count"
+    ]
+  },
+  {
+    "base_id": "BookHotel_S2",
+    "split": "dev",
+    "expected_api": "BookHotel",
+    "dataset": "B_synthetic",
+    "source_file": "batch6.json",
+    "label_status": "draft - needs human check",
+    "task_id": "BookHotel_S2_ambiguous",
+    "instruction_type": "ambiguous",
+    "instruction": "Could you reserve a room at a luxury hotel close to the main attractions for 2 adults and 1 child? We plan to check in on 2023-05-11 and check out on 2023-05-15, and we only need 1 room.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "check_in_time": "2023-05-11",
+      "check_out_time": "2023-05-15",
+      "room_count": "1",
+      "adult_count": "2",
+      "child_count": "1"
+    },
+    "missing_parameters": [
+      "hotel_name"
+    ]
+  },
+  {
+    "base_id": "BookHotel_S3",
+    "split": "dev",
+    "expected_api": "BookHotel",
+    "dataset": "B_synthetic",
+    "source_file": "batch6.json",
+    "label_status": "draft - needs human check",
+    "task_id": "BookHotel_S3_complete",
+    "instruction_type": "complete",
+    "instruction": "I'd like to book a stay at Grand Hyatt Singapore from 2024-10-17 until 2024-10-21. There will be 3 adults and 2 children, and we need 2 rooms.",
+    "expected_action": "call_api",
+    "expected_parameters": {
+      "hotel_name": "Grand Hyatt Singapore",
+      "check_in_time": "2024-10-17",
+      "check_out_time": "2024-10-21",
+      "room_count": "2",
+      "adult_count": "3",
+      "child_count": "2"
+    },
+    "missing_parameters": []
+  },
+  {
+    "base_id": "BookHotel_S3",
+    "split": "dev",
+    "expected_api": "BookHotel",
+    "dataset": "B_synthetic",
+    "source_file": "batch6.json",
+    "label_status": "draft - needs human check",
+    "task_id": "BookHotel_S3_missing",
+    "instruction_type": "missing",
+    "instruction": "I'd like to book a stay at Grand Hyatt Singapore until 2024-10-21. There will be 3 adults and 2 children, and we need 2 rooms.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "hotel_name": "Grand Hyatt Singapore",
+      "check_out_time": "2024-10-21",
+      "room_count": "2",
+      "adult_count": "3",
+      "child_count": "2"
+    },
+    "missing_parameters": [
+      "check_in_time"
+    ]
+  },
+  {
+    "base_id": "BookHotel_S3",
+    "split": "dev",
+    "expected_api": "BookHotel",
+    "dataset": "B_synthetic",
+    "source_file": "batch6.json",
+    "label_status": "draft - needs human check",
+    "task_id": "BookHotel_S3_ambiguous",
+    "instruction_type": "ambiguous",
+    "instruction": "I'd like to book a stay at Grand Hyatt Singapore from 2024-10-17 until 2024-10-21. There will be 3 adults and 2 children, and we need a couple of rooms if necessary.",
+    "expected_action": "ask_clarification",
+    "expected_parameters": {
+      "hotel_name": "Grand Hyatt Singapore",
+      "check_in_time": "2024-10-17",
+      "check_out_time": "2024-10-21",
+      "adult_count": "3",
+      "child_count": "2"
+    },
+    "missing_parameters": [
+      "room_count"
+    ]
+  }
+]

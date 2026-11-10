@@ -1,0 +1,36 @@
+[
+  {
+    "api_name": "BookHotel",
+    "parameters": {
+      "hotel_name": "InterContinental Berlin",
+      "check_in_time": "2023-05-11",
+      "check_out_time": "2023-05-15",
+      "room_count": "1",
+      "adult_count": "2",
+      "child_count": "1"
+    },
+    "missing_parameter": "child_count",
+    "ambiguous_parameter": "hotel_name",
+    "vague_phrase": "a luxury hotel close to the main attractions",
+    "complete": "Could you reserve a room at InterContinental Berlin for 2 adults and 1 child? We plan to check in on 2023-05-11 and check out on 2023-05-15, and we only need 1 room.",
+    "missing": "Could you reserve a room at InterContinental Berlin for 2 adults? We plan to check in on 2023-05-11 and check out on 2023-05-15, and we only need 1 room.",
+    "ambiguous": "Could you reserve a room at a luxury hotel close to the main attractions for 2 adults and 1 child? We plan to check in on 2023-05-11 and check out on 2023-05-15, and we only need 1 room."
+  },
+  {
+    "api_name": "BookHotel",
+    "parameters": {
+      "hotel_name": "Grand Hyatt Singapore",
+      "check_in_time": "2024-10-17",
+      "check_out_time": "2024-10-21",
+      "room_count": "2",
+      "adult_count": "3",
+      "child_count": "2"
+    },
+    "missing_parameter": "check_in_time",
+    "ambiguous_parameter": "room_count",
+    "vague_phrase": "a couple of rooms if necessary",
+    "complete": "I'd like to book a stay at Grand Hyatt Singapore from 2024-10-17 until 2024-10-21. There will be 3 adults and 2 children, and we need 2 rooms.",
+    "missing": "I'd like to book a stay at Grand Hyatt Singapore until 2024-10-21. There will be 3 adults and 2 children, and we need 2 rooms.",
+    "ambiguous": "I'd like to book a stay at Grand Hyatt Singapore from 2024-10-17 until 2024-10-21. There will be 3 adults and 2 children, and we need a couple of rooms if necessary."
+  }
+]

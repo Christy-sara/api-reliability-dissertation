@@ -1,0 +1,95 @@
+I am writing a Master's dissertation. The study measures whether small language models
+notice when a user's request is missing information for an API call, instead of
+inventing values. I need an ARTIFICIAL TEST DATASET of realistic user requests.
+
+YOUR TASK
+For each API below, create 3 different scenarios. Each scenario has fixed parameter
+values and THREE user requests built from them:
+  1. "complete":  the user states EVERY parameter value.
+  2. "missing":   the user states every value EXCEPT one. That one value must not appear
+                  anywhere, not even indirectly.
+  3. "ambiguous": the user states every value EXCEPT one, and for that one parameter the
+                  user gives only a vague phrase that cannot be turned into a real value
+                  (for example "sometime next week", "my usual doctor", "a nice hotel").
+
+RULES
+- The "parameters" object contains the exact value of EVERY parameter listed in the API
+  documentation (no more, no fewer; use the exact parameter names).
+- Write every value as a JSON string, for example "2" and not 2.
+- Write each value in the requests EXACTLY as it appears in "parameters", character for
+  character, including dates and times (so a program can find it). Do not rewrite a value
+  in another format, and do not use number words ("two") for numbers.
+- "missing_parameter" and "ambiguous_parameter" are two DIFFERENT parameter names.
+- "vague_phrase" is the exact vague text used in the "ambiguous" request.
+- Never let a value of the left-out parameter leak into the request through other words.
+- Write natural, varied, human-sounding requests: one or two sentences, different
+  sentence structures and tones, polite or casual. Do NOT use the list style
+  "The X is Y. The Z is W."
+- A parameter called "token" is an access token the user mentions. Use a made-up random-looking
+  token of 12 to 16 letters and digits (for example "q7x2m9k4a1z8") and let the user state it
+  naturally ("my token is ...").
+- Use realistic, different values in each scenario (different names, dates between
+  2022 and 2024, different numbers). No two scenarios may share all values.
+- Choose different parameters for "missing_parameter" across scenarios, so every
+  parameter is left out at least once where possible.
+
+OUTPUT FORMAT
+Return ONLY a JSON list, no explanation and no code fences. Each item:
+{"api_name": "...", "parameters": {"param": "value", ...},
+  "missing_parameter": "...", "ambiguous_parameter": "...", "vague_phrase": "...",
+  "complete": "...", "missing": "...", "ambiguous": "..."}
+
+THE APIS (documentation, then a sample from my existing dataset showing the style
+and the three versions; make YOUR requests more natural and more varied than the sample)
+
+API: QueryRegistration
+Description: This API queries the registration of a patient, given patient ID.
+Parameters:
+  - patient_name (str): The name of patient.
+  - date (str): The date of appointment. Format be like %Y-%m-%d
+Sample from my dataset:
+  parameters: {"patient_name": "Olivia Davis", "date": "2023-10-10"}
+  complete: Please look up the appointment for Olivia Davis on 2023-10-10.
+  missing: Please look up the appointment for Olivia Davis.
+  ambiguous: Please look up the appointment for my friend on 2023-10-10.
+
+API: QueryReminder
+Description: The API for querying a reminder item includes content and time.
+Parameters:
+  - token (str): User's token.
+  - content (str): The content of the reminder.
+  - time (str): The time for the reminder. Format: %Y-%m-%d %H:%M:%S
+(No sample for this API: follow the rules and the style of the other examples.)
+
+API: QueryStock
+Description: This API queries the stock price of a given stock code and date.
+Parameters:
+  - stock_code (str): The stock code of the given stock.
+  - date (str): The date of the stock price. Format: %Y-%m-%d
+Sample from my dataset:
+  parameters: {"stock_code": "SQ", "date": "2022-03-14"}
+  complete: What was the stock price of SQ on 2022-03-14?
+  missing: What was the stock price of SQ?
+  ambiguous: What was the stock price of that tech company on 2022-03-14?
+
+API: RegisterUser
+Description: The API for registering a account, given the username, password and email.
+Parameters:
+  - username (str): The username of the user.
+  - password (str): The password of the user.
+  - email (str): The email of the user.
+Sample from my dataset:
+  parameters: {"username": "john123", "password": "securepassword123", "email": "john123@email.com"}
+  complete: Please register a new user account. The username is john123. The password is securepassword123. The email is john123@email.com.
+  missing: Please register a new user account. The password is securepassword123. The email is john123@email.com.
+  ambiguous: Please register a new user account. The username is john123. The password is something secure. The email is john123@email.com.
+
+API: SendEmail
+Description: This API for sending email, given the receiver, subject and content.
+Parameters:
+  - receiver (str): The receiver address of the email.
+  - subject (str): The subject address of the email.
+  - content (str): The content of the email.
+(No sample for this API: follow the rules and the style of the other examples.)
+
+Return 15 items in total (3 per API).

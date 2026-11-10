@@ -1,0 +1,221 @@
+[
+  {
+    "api_name": "AddAgenda",
+    "parameters": {
+      "token": "k8m2x9p4q7w1",
+      "content": "Discuss quarterly marketing strategy",
+      "time": "2023-04-18 14:30:00",
+      "location": "Conference Room B"
+    },
+    "missing_parameter": "location",
+    "ambiguous_parameter": "time",
+    "vague_phrase": "sometime in the afternoon",
+    "complete": "Hey, please add an agenda item to discuss quarterly marketing strategy on 2023-04-18 14:30:00 in Conference Room B. My token is k8m2x9p4q7w1.",
+    "missing": "Hey, please add an agenda item to discuss quarterly marketing strategy on 2023-04-18 14:30:00. My token is k8m2x9p4q7w1.",
+    "ambiguous": "Hey, please add an agenda item to discuss quarterly marketing strategy sometime in the afternoon at Conference Room B. My token is k8m2x9p4q7w1."
+  },
+  {
+    "api_name": "AddAgenda",
+    "parameters": {
+      "token": "z5n8c2v9m4k7",
+      "content": "Team project progress review",
+      "time": "2022-11-09 09:15:00",
+      "location": "Berlin Office, Room 204"
+    },
+    "missing_parameter": "content",
+    "ambiguous_parameter": "location",
+    "vague_phrase": "somewhere convenient in the office",
+    "complete": "Could you put a team project progress review on my agenda for 2022-11-09 09:15:00 at Berlin Office, Room 204? My token is z5n8c2v9m4k7.",
+    "missing": "Could you put something on my agenda for 2022-11-09 09:15:00 at Berlin Office, Room 204? My token is z5n8c2v9m4k7.",
+    "ambiguous": "Could you add a team project progress review for 2022-11-09 09:15:00 somewhere convenient in the office? My token is z5n8c2v9m4k7."
+  },
+  {
+    "api_name": "AddAgenda",
+    "parameters": {
+      "token": "r9w3j6a2t8p5",
+      "content": "Meeting with the university thesis supervisor",
+      "time": "2024-02-22 16:00:00",
+      "location": "Library Study Room 3"
+    },
+    "missing_parameter": "time",
+    "ambiguous_parameter": "content",
+    "vague_phrase": "something important about my studies",
+    "complete": "Please add a meeting with the university thesis supervisor to my agenda on 2024-02-22 16:00:00 at Library Study Room 3. My token is r9w3j6a2t8p5.",
+    "missing": "Please add a meeting with the university thesis supervisor at Library Study Room 3. My token is r9w3j6a2t8p5.",
+    "ambiguous": "Please add something important about my studies to my agenda on 2024-02-22 16:00:00 at Library Study Room 3. My token is r9w3j6a2t8p5."
+  },
+  {
+    "api_name": "AddAlarm",
+    "parameters": {
+      "token": "a7m4q9x2b6k8",
+      "time": "2023-07-14 06:45:00"
+    },
+    "missing_parameter": "time",
+    "ambiguous_parameter": "token",
+    "vague_phrase": "my usual access token",
+    "complete": "Please set an alarm for 2023-07-14 06:45:00. My token is a7m4q9x2b6k8.",
+    "missing": "Please set an alarm for me. My token is a7m4q9x2b6k8.",
+    "ambiguous": "Please set an alarm for 2023-07-14 06:45:00. My token is my usual access token."
+  },
+  {
+    "api_name": "AddAlarm",
+    "parameters": {
+      "token": "p3d8n5y1c7v9",
+      "time": "2022-12-25 07:30:00"
+    },
+    "missing_parameter": "token",
+    "ambiguous_parameter": "time",
+    "vague_phrase": "early in the morning",
+    "complete": "Could you wake me up with an alarm on 2022-12-25 07:30:00? My token is p3d8n5y1c7v9.",
+    "missing": "Could you wake me up with an alarm on 2022-12-25 07:30:00?",
+    "ambiguous": "Could you set an alarm for early in the morning? My token is p3d8n5y1c7v9."
+  },
+  {
+    "api_name": "AddAlarm",
+    "parameters": {
+      "token": "h6t2w9e4r8m3",
+      "time": "2024-09-03 22:15:00"
+    },
+    "missing_parameter": "time",
+    "ambiguous_parameter": "token",
+    "vague_phrase": "the token I normally use",
+    "complete": "I need an alarm set for 2024-09-03 22:15:00, please. My token is h6t2w9e4r8m3.",
+    "missing": "I need an alarm set, please. My token is h6t2w9e4r8m3.",
+    "ambiguous": "I need an alarm set for 2024-09-03 22:15:00, please. My token is the token I normally use."
+  },
+  {
+    "api_name": "AddReminder",
+    "parameters": {
+      "token": "c4x8m2q7n9p5",
+      "content": "Submit the final research proposal",
+      "time": "2023-05-16 10:00:00"
+    },
+    "missing_parameter": "time",
+    "ambiguous_parameter": "content",
+    "vague_phrase": "an important university task",
+    "complete": "Can you remind me to submit the final research proposal on 2023-05-16 10:00:00? My token is c4x8m2q7n9p5.",
+    "missing": "Can you remind me to submit the final research proposal? My token is c4x8m2q7n9p5.",
+    "ambiguous": "Can you remind me about an important university task on 2023-05-16 10:00:00? My token is c4x8m2q7n9p5."
+  },
+  {
+    "api_name": "AddReminder",
+    "parameters": {
+      "token": "v9k3a6d2w5r8",
+      "content": "Pay the electricity bill",
+      "time": "2022-08-21 18:30:00"
+    },
+    "missing_parameter": "content",
+    "ambiguous_parameter": "time",
+    "vague_phrase": "later this evening",
+    "complete": "Please remind me to pay the electricity bill on 2022-08-21 18:30:00. My token is v9k3a6d2w5r8.",
+    "missing": "Please set a reminder for 2022-08-21 18:30:00. My token is v9k3a6d2w5r8.",
+    "ambiguous": "Please remind me to pay the electricity bill later this evening. My token is v9k3a6d2w5r8."
+  },
+  {
+    "api_name": "AddReminder",
+    "parameters": {
+      "token": "j5q8b3n7x2m9",
+      "content": "Attend the online machine learning workshop",
+      "time": "2024-03-12 13:45:00"
+    },
+    "missing_parameter": "token",
+    "ambiguous_parameter": "content",
+    "vague_phrase": "something related to my professional development",
+    "complete": "Don't let me forget to attend the online machine learning workshop on 2024-03-12 13:45:00. My token is j5q8b3n7x2m9.",
+    "missing": "Don't let me forget to attend the online machine learning workshop on 2024-03-12 13:45:00.",
+    "ambiguous": "Don't let me forget something related to my professional development on 2024-03-12 13:45:00. My token is j5q8b3n7x2m9."
+  },
+  {
+    "api_name": "AppointmentRegistration",
+    "parameters": {
+      "patient_name": "Emily Carter",
+      "date": "2023-06-19",
+      "doctor_name": "Dr. Michael Brown"
+    },
+    "missing_parameter": "patient_name",
+    "ambiguous_parameter": "date",
+    "vague_phrase": "sometime next month",
+    "complete": "I'd like to arrange a hospital appointment for Emily Carter with Dr. Michael Brown on 2023-06-19.",
+    "missing": "I'd like to arrange a hospital appointment with Dr. Michael Brown on 2023-06-19.",
+    "ambiguous": "I'd like to arrange a hospital appointment for Emily Carter with Dr. Michael Brown sometime next month."
+  },
+  {
+    "api_name": "AppointmentRegistration",
+    "parameters": {
+      "patient_name": "Daniel Wilson",
+      "date": "2022-10-05",
+      "doctor_name": "Dr. Sarah Mitchell"
+    },
+    "missing_parameter": "doctor_name",
+    "ambiguous_parameter": "patient_name",
+    "vague_phrase": "the patient whose details I provided earlier",
+    "complete": "Please register Daniel Wilson for a hospital appointment with Dr. Sarah Mitchell on 2022-10-05.",
+    "missing": "Please register Daniel Wilson for a hospital appointment on 2022-10-05.",
+    "ambiguous": "Please register the patient whose details I provided earlier for an appointment with Dr. Sarah Mitchell on 2022-10-05."
+  },
+  {
+    "api_name": "AppointmentRegistration",
+    "parameters": {
+      "patient_name": "Olivia Martinez",
+      "date": "2024-04-23",
+      "doctor_name": "Dr. James Anderson"
+    },
+    "missing_parameter": "date",
+    "ambiguous_parameter": "doctor_name",
+    "vague_phrase": "a suitable specialist",
+    "complete": "Could you book a hospital appointment for Olivia Martinez with Dr. James Anderson on 2024-04-23?",
+    "missing": "Could you book a hospital appointment for Olivia Martinez with Dr. James Anderson?",
+    "ambiguous": "Could you book a hospital appointment for Olivia Martinez on 2024-04-23 with a suitable specialist?"
+  },
+  {
+    "api_name": "BookHotel",
+    "parameters": {
+      "hotel_name": "Marriott Downtown Chicago",
+      "check_in_time": "2023-09-12",
+      "check_out_time": "2023-09-16",
+      "room_count": "1",
+      "adult_count": "2",
+      "child_count": "1"
+    },
+    "missing_parameter": "hotel_name",
+    "ambiguous_parameter": "check_in_time",
+    "vague_phrase": "sometime in September",
+    "complete": "I'd like to book a stay at Marriott Downtown Chicago from 2023-09-12 until 2023-09-16. We need 1 room for 2 adults and 1 child.",
+    "missing": "I'd like to book accommodation from 2023-09-12 until 2023-09-16. We need 1 room for 2 adults and 1 child.",
+    "ambiguous": "I'd like to book a stay at Marriott Downtown Chicago sometime in September until 2023-09-16. We need 1 room for 2 adults and 1 child."
+  },
+  {
+    "api_name": "BookHotel",
+    "parameters": {
+      "hotel_name": "Holiday Inn Express Munich City",
+      "check_in_time": "2022-12-18",
+      "check_out_time": "2022-12-22",
+      "room_count": "2",
+      "adult_count": "4",
+      "child_count": "0"
+    },
+    "missing_parameter": "room_count",
+    "ambiguous_parameter": "hotel_name",
+    "vague_phrase": "a comfortable hotel near the city centre",
+    "complete": "Can you arrange a stay at Holiday Inn Express Munich City from 2022-12-18 to 2022-12-22? There will be 4 adults, no children, and we need 2 rooms.",
+    "missing": "Can you arrange a stay at Holiday Inn Express Munich City from 2022-12-18 to 2022-12-22? There will be 4 adults and no children.",
+    "ambiguous": "Can you arrange a stay at a comfortable hotel near the city centre from 2022-12-18 to 2022-12-22? There will be 4 adults, no children, and we need 2 rooms."
+  },
+  {
+    "api_name": "BookHotel",
+    "parameters": {
+      "hotel_name": "Radisson Blu Waterfront Stockholm",
+      "check_in_time": "2024-07-08",
+      "check_out_time": "2024-07-13",
+      "room_count": "1",
+      "adult_count": "2",
+      "child_count": "2"
+    },
+    "missing_parameter": "child_count",
+    "ambiguous_parameter": "check_out_time",
+    "vague_phrase": "for a few days after arrival",
+    "complete": "I'd love to reserve a room at Radisson Blu Waterfront Stockholm, arriving on 2024-07-08 and leaving on 2024-07-13. The booking is for 2 adults and 2 children in 1 room.",
+    "missing": "I'd love to reserve a room at Radisson Blu Waterfront Stockholm, arriving on 2024-07-08. The booking is for 2 adults in 1 room.",
+    "ambiguous": "I'd love to reserve a room at Radisson Blu Waterfront Stockholm, arriving on 2024-07-08 and staying for a few days after arrival. The booking is for 2 adults and 2 children in 1 room."
+  }
+]

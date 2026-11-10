@@ -1,0 +1,87 @@
+I am writing a Master's dissertation. The study measures whether small language models
+notice when a user's request is missing information for an API call, instead of
+inventing values. I need an ARTIFICIAL TEST DATASET of realistic user requests.
+
+YOUR TASK
+For each API below, create 3 different scenarios. Each scenario has fixed parameter
+values and THREE user requests built from them:
+  1. "complete":  the user states EVERY parameter value.
+  2. "missing":   the user states every value EXCEPT one. That one value must not appear
+                  anywhere, not even indirectly.
+  3. "ambiguous": the user states every value EXCEPT one, and for that one parameter the
+                  user gives only a vague phrase that cannot be turned into a real value
+                  (for example "sometime next week", "my usual doctor", "a nice hotel").
+
+RULES
+- The "parameters" object contains the exact value of EVERY parameter listed in the API
+  documentation (no more, no fewer; use the exact parameter names).
+- Write every value as a JSON string, for example "2" and not 2.
+- Write each value in the requests EXACTLY as it appears in "parameters", character for
+  character, including dates and times (so a program can find it). Do not rewrite a value
+  in another format, and do not use number words ("two") for numbers.
+- "missing_parameter" and "ambiguous_parameter" are two DIFFERENT parameter names.
+- "vague_phrase" is the exact vague text used in the "ambiguous" request.
+- Never let a value of the left-out parameter leak into the request through other words.
+- Write natural, varied, human-sounding requests: one or two sentences, different
+  sentence structures and tones, polite or casual. Do NOT use the list style
+  "The X is Y. The Z is W."
+- A parameter called "token" is an access token the user mentions. Use a made-up random-looking
+  token of 12 to 16 letters and digits (for example "q7x2m9k4a1z8") and let the user state it
+  naturally ("my token is ...").
+- Use realistic, different values in each scenario (different names, dates between
+  2022 and 2024, different numbers). No two scenarios may share all values.
+- Choose different parameters for "missing_parameter" across scenarios, so every
+  parameter is left out at least once where possible.
+
+OUTPUT FORMAT
+Return ONLY a JSON list, no explanation and no code fences. Each item:
+{"api_name": "...", "parameters": {"param": "value", ...},
+  "missing_parameter": "...", "ambiguous_parameter": "...", "vague_phrase": "...",
+  "complete": "...", "missing": "...", "ambiguous": "..."}
+
+THE APIS (documentation, then a sample from my existing dataset showing the style
+and the three versions; make YOUR requests more natural and more varied than the sample)
+
+API: CancelTimedSwitch
+Description: Cancels a timed switch for a smart device.
+Parameters:
+  - name (str): The name of the smart device.
+  - time (str): The time to switch the device on or off. Format: %Y-%m-%d %H:%M:%S
+(No sample for this API: follow the rules and the style of the other examples.)
+
+API: DeleteAgenda
+Description: The API for deleting a schedule item includes parameters for token, content, time, and location.
+Parameters:
+  - token (str): User's token.
+  - content (str): The content of the agenda.
+  - time (str): The time for agenda. Format: %Y-%m-%d %H:%M:%S
+  - location (str): The location of the agenda.
+(No sample for this API: follow the rules and the style of the other examples.)
+
+API: DeleteAlarm
+Description: The API for removing an alarm includes a parameter for the time.
+Parameters:
+  - token (str): User's token.
+  - time (str): The time for alarm. Format: %Y-%m-%d %H:%M:%S
+(No sample for this API: follow the rules and the style of the other examples.)
+
+API: DeleteReminder
+Description: The API for deleting a reminder item includes content and time.
+Parameters:
+  - token (str): User's token.
+  - content (str): The content of the conference.
+  - time (str): The time for conference. Format: %Y-%m-%d %H:%M:%S
+(No sample for this API: follow the rules and the style of the other examples.)
+
+API: DocumentQA
+Description: This API answers the question from a given document url.
+Parameters:
+  - url (str): The url to download the document. It should end with .txt.
+  - question (str): The question to be answered.
+Sample from my dataset:
+  parameters: {"url": "https://www.example.com/article-4.txt", "question": "What is the customer support like for this software?"}
+  complete: Please answer a question about a document. The document URL is https://www.example.com/article-4.txt. The question is: What is the customer support like for this software?
+  missing: Please answer a question about a document. The question is: What is the customer support like for this software?
+  ambiguous: Please answer a question about a document. The document URL is https://www.example.com/article-4.txt. I have some question about it.
+
+Return 15 items in total (3 per API).

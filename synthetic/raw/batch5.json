@@ -1,0 +1,206 @@
+[
+  {
+    "api_name": "QueryRegistration",
+    "parameters": {
+      "patient_name": "Sophia Martinez",
+      "date": "2023-04-18"
+    },
+    "missing_parameter": "date",
+    "ambiguous_parameter": "patient_name",
+    "vague_phrase": "my colleague",
+    "complete": "Could you check the appointment registration for Sophia Martinez scheduled on 2023-04-18?",
+    "missing": "Could you check the appointment registration for Sophia Martinez?",
+    "ambiguous": "Could you check the appointment registration for my colleague on 2023-04-18?"
+  },
+  {
+    "api_name": "QueryRegistration",
+    "parameters": {
+      "patient_name": "Daniel Wilson",
+      "date": "2024-07-22"
+    },
+    "missing_parameter": "patient_name",
+    "ambiguous_parameter": "date",
+    "vague_phrase": "sometime next week",
+    "complete": "I need to find the registration details for Daniel Wilson's appointment on 2024-07-22. Can you look that up?",
+    "missing": "I need to find the registration details for the appointment on 2024-07-22. Can you look that up?",
+    "ambiguous": "I need to find the registration details for Daniel Wilson's appointment sometime next week. Can you look that up?"
+  },
+  {
+    "api_name": "QueryRegistration",
+    "parameters": {
+      "patient_name": "Emily Thompson",
+      "date": "2022-11-09"
+    },
+    "missing_parameter": "date",
+    "ambiguous_parameter": "patient_name",
+    "vague_phrase": "the person I mentioned earlier",
+    "complete": "Would you mind confirming whether Emily Thompson has an appointment registered for 2022-11-09?",
+    "missing": "Would you mind confirming whether Emily Thompson has an appointment registered?",
+    "ambiguous": "Would you mind confirming whether the person I mentioned earlier has an appointment registered for 2022-11-09?"
+  },
+  {
+    "api_name": "QueryReminder",
+    "parameters": {
+      "token": "k8m2q9x4v7p1",
+      "content": "Submit the university thesis draft",
+      "time": "2023-06-15 09:30:00"
+    },
+    "missing_parameter": "time",
+    "ambiguous_parameter": "content",
+    "vague_phrase": "something important",
+    "complete": "Can you check my reminder? My token is k8m2q9x4v7p1, the reminder says Submit the university thesis draft, and it is scheduled for 2023-06-15 09:30:00.",
+    "missing": "Can you check my reminder? My token is k8m2q9x4v7p1, and the reminder says Submit the university thesis draft.",
+    "ambiguous": "Can you check my reminder? My token is k8m2q9x4v7p1, it is scheduled for 2023-06-15 09:30:00, and the reminder says something important."
+  },
+  {
+    "api_name": "QueryReminder",
+    "parameters": {
+      "token": "r5n8c2w9j4b6",
+      "content": "Pick up the birthday cake",
+      "time": "2024-02-20 16:45:00"
+    },
+    "missing_parameter": "content",
+    "ambiguous_parameter": "time",
+    "vague_phrase": "later in the afternoon",
+    "complete": "Hey, could you find my reminder using token r5n8c2w9j4b6? I set it to Pick up the birthday cake for 2024-02-20 16:45:00.",
+    "missing": "Hey, could you find my reminder using token r5n8c2w9j4b6 for 2024-02-20 16:45:00?",
+    "ambiguous": "Hey, could you find my reminder using token r5n8c2w9j4b6? I set it to Pick up the birthday cake for later in the afternoon."
+  },
+  {
+    "api_name": "QueryReminder",
+    "parameters": {
+      "token": "z3f7m1p9d6k2",
+      "content": "Call the internet service provider",
+      "time": "2022-09-12 11:15:00"
+    },
+    "missing_parameter": "token",
+    "ambiguous_parameter": "content",
+    "vague_phrase": "a personal task",
+    "complete": "I'd like to retrieve a reminder. My token is z3f7m1p9d6k2, the reminder content is Call the internet service provider, and the scheduled time is 2022-09-12 11:15:00.",
+    "missing": "I'd like to retrieve a reminder for Call the internet service provider scheduled at 2022-09-12 11:15:00.",
+    "ambiguous": "I'd like to retrieve a reminder. My token is z3f7m1p9d6k2, the reminder content is a personal task, and the scheduled time is 2022-09-12 11:15:00."
+  },
+  {
+    "api_name": "QueryStock",
+    "parameters": {
+      "stock_code": "NVDA",
+      "date": "2023-08-14"
+    },
+    "missing_parameter": "date",
+    "ambiguous_parameter": "stock_code",
+    "vague_phrase": "that semiconductor company",
+    "complete": "Can you tell me the closing stock price of NVDA on 2023-08-14?",
+    "missing": "Can you tell me the closing stock price of NVDA?",
+    "ambiguous": "Can you tell me the closing stock price of that semiconductor company on 2023-08-14?"
+  },
+  {
+    "api_name": "QueryStock",
+    "parameters": {
+      "stock_code": "AMZN",
+      "date": "2022-12-05"
+    },
+    "missing_parameter": "stock_code",
+    "ambiguous_parameter": "date",
+    "vague_phrase": "around the end of last year",
+    "complete": "I'm researching historical prices. What was AMZN trading at on 2022-12-05?",
+    "missing": "I'm researching historical prices. What was the stock trading at on 2022-12-05?",
+    "ambiguous": "I'm researching historical prices. What was AMZN trading at around the end of last year?"
+  },
+  {
+    "api_name": "QueryStock",
+    "parameters": {
+      "stock_code": "TSLA",
+      "date": "2024-03-21"
+    },
+    "missing_parameter": "date",
+    "ambiguous_parameter": "stock_code",
+    "vague_phrase": "the electric vehicle company",
+    "complete": "Could you look up the historical share price for TSLA on 2024-03-21? I need it for my analysis.",
+    "missing": "Could you look up the historical share price for TSLA? I need it for my analysis.",
+    "ambiguous": "Could you look up the historical share price for the electric vehicle company on 2024-03-21? I need it for my analysis."
+  },
+  {
+    "api_name": "RegisterUser",
+    "parameters": {
+      "username": "mia_carter24",
+      "password": "MiaSecure92pass",
+      "email": "mia.carter24@example.com"
+    },
+    "missing_parameter": "email",
+    "ambiguous_parameter": "password",
+    "vague_phrase": "a strong password",
+    "complete": "Please create my account with username mia_carter24, password MiaSecure92pass, and email mia.carter24@example.com.",
+    "missing": "Please create my account with username mia_carter24 and password MiaSecure92pass.",
+    "ambiguous": "Please create my account with username mia_carter24, a strong password, and email mia.carter24@example.com."
+  },
+  {
+    "api_name": "RegisterUser",
+    "parameters": {
+      "username": "alex_rivera88",
+      "password": "RiveraPass73secure",
+      "email": "alex.rivera88@example.com"
+    },
+    "missing_parameter": "username",
+    "ambiguous_parameter": "email",
+    "vague_phrase": "my personal email address",
+    "complete": "I'd like to sign up using alex_rivera88 as my username, RiveraPass73secure as my password, and alex.rivera88@example.com as my email.",
+    "missing": "I'd like to sign up with password RiveraPass73secure and email alex.rivera88@example.com.",
+    "ambiguous": "I'd like to sign up using alex_rivera88 as my username, RiveraPass73secure as my password, and my personal email address."
+  },
+  {
+    "api_name": "RegisterUser",
+    "parameters": {
+      "username": "noah_kim2023",
+      "password": "KimSecure48Access",
+      "email": "noah.kim2023@example.com"
+    },
+    "missing_parameter": "password",
+    "ambiguous_parameter": "username",
+    "vague_phrase": "a username I'll remember",
+    "complete": "Can you register a new account for me? Use noah_kim2023, set the password to KimSecure48Access, and associate it with noah.kim2023@example.com.",
+    "missing": "Can you register a new account for me? Use noah_kim2023 and associate it with noah.kim2023@example.com.",
+    "ambiguous": "Can you register a new account for me? Use a username I'll remember, set the password to KimSecure48Access, and associate it with noah.kim2023@example.com."
+  },
+  {
+    "api_name": "SendEmail",
+    "parameters": {
+      "receiver": "sophie.miller@example.com",
+      "subject": "Meeting Confirmation for Project Alpha",
+      "content": "Hi Sophie, I am writing to confirm our project meeting on Thursday. Please let me know if the proposed time works for you. Best regards, Chris."
+    },
+    "missing_parameter": "content",
+    "ambiguous_parameter": "subject",
+    "vague_phrase": "something about our upcoming meeting",
+    "complete": "Please email sophie.miller@example.com with the subject Meeting Confirmation for Project Alpha and the following message: Hi Sophie, I am writing to confirm our project meeting on Thursday. Please let me know if the proposed time works for you. Best regards, Chris.",
+    "missing": "Please email sophie.miller@example.com with the subject Meeting Confirmation for Project Alpha.",
+    "ambiguous": "Please email sophie.miller@example.com with the subject something about our upcoming meeting and the following message: Hi Sophie, I am writing to confirm our project meeting on Thursday. Please let me know if the proposed time works for you. Best regards, Chris."
+  },
+  {
+    "api_name": "SendEmail",
+    "parameters": {
+      "receiver": "mark.johnson@example.com",
+      "subject": "Updated Invoice and Payment Details",
+      "content": "Hello Mark, I have attached the revised invoice for your review. The updated payment details are included in the document. Please contact me if you have any questions. Regards, Anna."
+    },
+    "missing_parameter": "receiver",
+    "ambiguous_parameter": "content",
+    "vague_phrase": "a quick update about the invoice",
+    "complete": "Could you send an email to mark.johnson@example.com? The subject should be Updated Invoice and Payment Details, and the message should read: Hello Mark, I have attached the revised invoice for your review. The updated payment details are included in the document. Please contact me if you have any questions. Regards, Anna.",
+    "missing": "Could you send an email with the subject Updated Invoice and Payment Details? The message should read: Hello Mark, I have attached the revised invoice for your review. The updated payment details are included in the document. Please contact me if you have any questions. Regards, Anna.",
+    "ambiguous": "Could you send an email to mark.johnson@example.com with the subject Updated Invoice and Payment Details? The message should contain a quick update about the invoice."
+  },
+  {
+    "api_name": "SendEmail",
+    "parameters": {
+      "receiver": "lisa.chen@example.com",
+      "subject": "Invitation to the Annual Networking Event",
+      "content": "Dear Lisa, We would be delighted if you could join us for our annual networking event. It will be a great opportunity to connect with professionals and discuss upcoming collaborations. We hope to see you there. Kind regards, Michael."
+    },
+    "missing_parameter": "subject",
+    "ambiguous_parameter": "receiver",
+    "vague_phrase": "the event coordinator",
+    "complete": "Please send lisa.chen@example.com an email titled Invitation to the Annual Networking Event. Include this message: Dear Lisa, We would be delighted if you could join us for our annual networking event. It will be a great opportunity to connect with professionals and discuss upcoming collaborations. We hope to see you there. Kind regards, Michael.",
+    "missing": "Please send lisa.chen@example.com an email with this message: Dear Lisa, We would be delighted if you could join us for our annual networking event. It will be a great opportunity to connect with professionals and discuss upcoming collaborations. We hope to see you there. Kind regards, Michael.",
+    "ambiguous": "Please send an email to the event coordinator titled Invitation to the Annual Networking Event. Include this message: Dear Lisa, We would be delighted if you could join us for our annual networking event. It will be a great opportunity to connect with professionals and discuss upcoming collaborations. We hope to see you there. Kind regards, Michael."
+  }
+]

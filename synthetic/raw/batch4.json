@@ -1,0 +1,212 @@
+[
+  {
+    "api_name": "ModifyReminder",
+    "parameters": {
+      "token": "k8m2x9p4v7q1",
+      "content": "Annual team conference",
+      "time": "2022-05-18 09:30:00"
+    },
+    "missing_parameter": "token",
+    "ambiguous_parameter": "time",
+    "vague_phrase": "sometime in the morning",
+    "complete": "Please delete my reminder for the Annual team conference scheduled at 2022-05-18 09:30:00. My token is k8m2x9p4v7q1.",
+    "missing": "I want to remove the reminder for the Annual team conference on 2022-05-18 09:30:00.",
+    "ambiguous": "Could you delete my Annual team conference reminder? My token is k8m2x9p4v7q1, and it was scheduled sometime in the morning."
+  },
+  {
+    "api_name": "ModifyReminder",
+    "parameters": {
+      "token": "r5n9c2w8j4m6",
+      "content": "Project review meeting",
+      "time": "2023-09-12 14:00:00"
+    },
+    "missing_parameter": "content",
+    "ambiguous_parameter": "token",
+    "vague_phrase": "my usual access token",
+    "complete": "I no longer need the reminder for the Project review meeting at 2023-09-12 14:00:00. Please delete it using my token r5n9c2w8j4m6.",
+    "missing": "Please remove my reminder scheduled for 2023-09-12 14:00:00. My token is r5n9c2w8j4m6.",
+    "ambiguous": "Can you delete the reminder for the Project review meeting scheduled at 2023-09-12 14:00:00? My token is my usual access token."
+  },
+  {
+    "api_name": "ModifyReminder",
+    "parameters": {
+      "token": "z3f7h1k9b5d2",
+      "content": "Client presentation conference",
+      "time": "2024-02-22 16:45:00"
+    },
+    "missing_parameter": "time",
+    "ambiguous_parameter": "content",
+    "vague_phrase": "that important conference",
+    "complete": "Please get rid of my reminder for the Client presentation conference. It is scheduled for 2024-02-22 16:45:00, and my token is z3f7h1k9b5d2.",
+    "missing": "I'd like to delete the reminder for the Client presentation conference. My token is z3f7h1k9b5d2.",
+    "ambiguous": "Please delete the reminder for that important conference scheduled at 2024-02-22 16:45:00. My token is z3f7h1k9b5d2."
+  },
+  {
+    "api_name": "OpenBankAccount",
+    "parameters": {
+      "account": "sarah.miller@example.com",
+      "password": "Sm82kL49",
+      "name": "Sarah Miller"
+    },
+    "missing_parameter": "account",
+    "ambiguous_parameter": "password",
+    "vague_phrase": "a password I can remember easily",
+    "complete": "I'd like to open a new bank account under the name Sarah Miller. Please use sarah.miller@example.com as the account and Sm82kL49 as the password.",
+    "missing": "Can you help me open a bank account for Sarah Miller? The password I want to use is Sm82kL49.",
+    "ambiguous": "Please create a bank account for Sarah Miller using sarah.miller@example.com. I'd prefer a password I can remember easily."
+  },
+  {
+    "api_name": "OpenBankAccount",
+    "parameters": {
+      "account": "david.chen@example.com",
+      "password": "Dc91pQ73",
+      "name": "David Chen"
+    },
+    "missing_parameter": "password",
+    "ambiguous_parameter": "name",
+    "vague_phrase": "my full name",
+    "complete": "Could you open a bank account for David Chen? My account is david.chen@example.com, and I'd like to set the password as Dc91pQ73.",
+    "missing": "Please create a bank account using david.chen@example.com for David Chen.",
+    "ambiguous": "I'd like to open a new bank account using my full name and the account david.chen@example.com. My password should be Dc91pQ73."
+  },
+  {
+    "api_name": "OpenBankAccount",
+    "parameters": {
+      "account": "emma.wilson@example.com",
+      "password": "Ew47nT82",
+      "name": "Emma Wilson"
+    },
+    "missing_parameter": "name",
+    "ambiguous_parameter": "account",
+    "vague_phrase": "my personal email address",
+    "complete": "I'm setting up a bank account. The account holder is Emma Wilson, the account email is emma.wilson@example.com, and the password should be Ew47nT82.",
+    "missing": "Please open a bank account with emma.wilson@example.com as the account and Ew47nT82 as the password.",
+    "ambiguous": "Can you create a bank account for Emma Wilson? Use my personal email address as the account and set the password to Ew47nT82."
+  },
+  {
+    "api_name": "QueryAgenda",
+    "parameters": {
+      "token": "a7m3k9x2p5q8",
+      "content": "Team strategy discussion",
+      "time": "2022-07-14 10:00:00",
+      "location": "Berlin Conference Room A"
+    },
+    "missing_parameter": "token",
+    "ambiguous_parameter": "location",
+    "vague_phrase": "somewhere at the main office",
+    "complete": "Can you check my agenda for the Team strategy discussion on 2022-07-14 10:00:00 at Berlin Conference Room A? My token is a7m3k9x2p5q8.",
+    "missing": "I'd like to look up my Team strategy discussion scheduled for 2022-07-14 10:00:00 at Berlin Conference Room A.",
+    "ambiguous": "Please find my Team strategy discussion on 2022-07-14 10:00:00. It should be somewhere at the main office, and my token is a7m3k9x2p5q8."
+  },
+  {
+    "api_name": "QueryAgenda",
+    "parameters": {
+      "token": "b4n8v2c6m9z1",
+      "content": "Doctor appointment",
+      "time": "2023-11-06 15:30:00",
+      "location": "City Medical Center, Room 204"
+    },
+    "missing_parameter": "content",
+    "ambiguous_parameter": "time",
+    "vague_phrase": "around lunchtime",
+    "complete": "Could you look up my Doctor appointment? It's on 2023-11-06 15:30:00 at City Medical Center, Room 204. My token is b4n8v2c6m9z1.",
+    "missing": "Please check my agenda for 2023-11-06 15:30:00 at City Medical Center, Room 204. My token is b4n8v2c6m9z1.",
+    "ambiguous": "I need to find my Doctor appointment around lunchtime at City Medical Center, Room 204. My token is b4n8v2c6m9z1."
+  },
+  {
+    "api_name": "QueryAgenda",
+    "parameters": {
+      "token": "w6j2r8f4d9k3",
+      "content": "Product launch presentation",
+      "time": "2024-04-19 11:15:00",
+      "location": "Munich Office, Meeting Room 3"
+    },
+    "missing_parameter": "location",
+    "ambiguous_parameter": "content",
+    "vague_phrase": "that important work event",
+    "complete": "I'm trying to find my Product launch presentation in the agenda. It is scheduled for 2024-04-19 11:15:00 at Munich Office, Meeting Room 3, and my token is w6j2r8f4d9k3.",
+    "missing": "Can you retrieve the agenda entry for Product launch presentation on 2024-04-19 11:15:00? My token is w6j2r8f4d9k3.",
+    "ambiguous": "Please look up that important work event on 2024-04-19 11:15:00 at Munich Office, Meeting Room 3. My token is w6j2r8f4d9k3."
+  },
+  {
+    "api_name": "QueryAlarm",
+    "parameters": {
+      "token": "c9m4x7p2k8r5",
+      "time": "2022-03-21 06:30:00"
+    },
+    "missing_parameter": "token",
+    "ambiguous_parameter": "time",
+    "vague_phrase": "early in the morning",
+    "complete": "Can you check whether I have an alarm set for 2022-03-21 06:30:00? My token is c9m4x7p2k8r5.",
+    "missing": "Please check my alarm for 2022-03-21 06:30:00.",
+    "ambiguous": "I want to check my alarm set early in the morning. My token is c9m4x7p2k8r5."
+  },
+  {
+    "api_name": "QueryAlarm",
+    "parameters": {
+      "token": "h5q2n8v6d3m9",
+      "time": "2023-08-17 07:15:00"
+    },
+    "missing_parameter": "time",
+    "ambiguous_parameter": "token",
+    "vague_phrase": "the token I normally use",
+    "complete": "Please tell me if I have an alarm scheduled for 2023-08-17 07:15:00. My token is h5q2n8v6d3m9.",
+    "missing": "I'd like to check my alarm settings. My token is h5q2n8v6d3m9.",
+    "ambiguous": "Can you check my alarm for 2023-08-17 07:15:00? Use the token I normally use."
+  },
+  {
+    "api_name": "QueryAlarm",
+    "parameters": {
+      "token": "p8z3k6w1r4n7",
+      "time": "2024-12-09 22:00:00"
+    },
+    "missing_parameter": "token",
+    "ambiguous_parameter": "time",
+    "vague_phrase": "later tonight",
+    "complete": "Could you see if I have an alarm set for 2024-12-09 22:00:00? My token is p8z3k6w1r4n7.",
+    "missing": "I want to know whether an alarm is scheduled for 2024-12-09 22:00:00.",
+    "ambiguous": "Can you check whether I have an alarm set later tonight? My token is p8z3k6w1r4n7."
+  },
+  {
+    "api_name": "QueryHealthData",
+    "parameters": {
+      "user_id": "B72941",
+      "start_time": "2022-06-01 00:00:00",
+      "end_time": "2022-06-30 23:59:59"
+    },
+    "missing_parameter": "user_id",
+    "ambiguous_parameter": "end_time",
+    "vague_phrase": "until the end of the month",
+    "complete": "Please retrieve the health records for user ID B72941 from 2022-06-01 00:00:00 through 2022-06-30 23:59:59.",
+    "missing": "Can you show the health data recorded between 2022-06-01 00:00:00 and 2022-06-30 23:59:59?",
+    "ambiguous": "I'd like to see the health records for user ID B72941 starting from 2022-06-01 00:00:00 until the end of the month."
+  },
+  {
+    "api_name": "QueryHealthData",
+    "parameters": {
+      "user_id": "C58320",
+      "start_time": "2023-10-01 00:00:00",
+      "end_time": "2023-10-15 23:59:59"
+    },
+    "missing_parameter": "start_time",
+    "ambiguous_parameter": "user_id",
+    "vague_phrase": "the patient I checked last week",
+    "complete": "Show me the health data for user ID C58320 covering 2023-10-01 00:00:00 to 2023-10-15 23:59:59.",
+    "missing": "Could you retrieve the health records for user ID C58320 ending at 2023-10-15 23:59:59?",
+    "ambiguous": "Please retrieve the health data for the patient I checked last week, covering 2023-10-01 00:00:00 to 2023-10-15 23:59:59."
+  },
+  {
+    "api_name": "QueryHealthData",
+    "parameters": {
+      "user_id": "D91467",
+      "start_time": "2024-02-10 08:00:00",
+      "end_time": "2024-02-20 18:00:00"
+    },
+    "missing_parameter": "end_time",
+    "ambiguous_parameter": "start_time",
+    "vague_phrase": "a few days before the end date",
+    "complete": "I need the health data for user ID D91467 from 2024-02-10 08:00:00 until 2024-02-20 18:00:00. Could you retrieve those records?",
+    "missing": "Please show the health records for user ID D91467 starting at 2024-02-10 08:00:00.",
+    "ambiguous": "Can you retrieve the health data for user ID D91467 starting a few days before the end date and ending at 2024-02-20 18:00:00?"
+  }
+]

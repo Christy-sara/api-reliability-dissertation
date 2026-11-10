@@ -15,7 +15,7 @@ SHOW_PROMPT = "--show-prompt" in sys.argv
  
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://localhost:11434")
 DOC_CONDITION = "full_docs_pilot"   # becomes no_rag / rag / oracle later
-PROMPT_VERSION = "v2"               # change this label whenever you edit the prompt text
+PROMPT_VERSION = "v2"               
 TEMPERATURE = 0
 SEED = 42
 NUM_PREDICT = 200                   # maximum tokens the model may write

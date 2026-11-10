@@ -1,0 +1,206 @@
+[
+  {
+    "api_name": "CancelTimedSwitch",
+    "parameters": {
+      "name": "Bedroom Heater",
+      "time": "2023-11-15 22:30:00"
+    },
+    "missing_parameter": "name",
+    "ambiguous_parameter": "time",
+    "vague_phrase": "sometime tomorrow evening",
+    "complete": "Could you cancel the scheduled switch for my Bedroom Heater at 2023-11-15 22:30:00? I don't want it turning on automatically.",
+    "missing": "Please cancel the timed switch scheduled for 2023-11-15 22:30:00. I no longer need that automation.",
+    "ambiguous": "Can you cancel the scheduled switch for my Bedroom Heater? It is supposed to happen sometime tomorrow evening."
+  },
+  {
+    "api_name": "CancelTimedSwitch",
+    "parameters": {
+      "name": "Living Room Lights",
+      "time": "2024-06-21 19:45:00"
+    },
+    "missing_parameter": "time",
+    "ambiguous_parameter": "name",
+    "vague_phrase": "the lights I usually use in the evening",
+    "complete": "Hey, I changed my plans. Please remove the timed switch for Living Room Lights scheduled at 2024-06-21 19:45:00.",
+    "missing": "Could you cancel the scheduled switch for Living Room Lights? I don't want that device switching automatically anymore.",
+    "ambiguous": "Please cancel the timed switch at 2024-06-21 19:45:00 for the lights I usually use in the evening."
+  },
+  {
+    "api_name": "CancelTimedSwitch",
+    "parameters": {
+      "name": "Kitchen Air Conditioner",
+      "time": "2022-08-09 14:15:00"
+    },
+    "missing_parameter": "name",
+    "ambiguous_parameter": "time",
+    "vague_phrase": "around lunchtime",
+    "complete": "I accidentally set up an automation. Can you cancel the timed switch for Kitchen Air Conditioner at 2022-08-09 14:15:00?",
+    "missing": "Please get rid of the timed switch set for 2022-08-09 14:15:00. I don't need that scheduled action anymore.",
+    "ambiguous": "Could you remove the scheduled switch for Kitchen Air Conditioner? It was supposed to happen around lunchtime."
+  },
+  {
+    "api_name": "DeleteAgenda",
+    "parameters": {
+      "token": "a8k3m9x2p7q5",
+      "content": "Project planning meeting",
+      "time": "2023-04-12 10:00:00",
+      "location": "Berlin Office"
+    },
+    "missing_parameter": "location",
+    "ambiguous_parameter": "content",
+    "vague_phrase": "that work-related meeting",
+    "complete": "I'd like to delete an agenda entry from my calendar. My token is a8k3m9x2p7q5, and it's for Project planning meeting at 2023-04-12 10:00:00 in Berlin Office.",
+    "missing": "Please remove Project planning meeting scheduled for 2023-04-12 10:00:00. My token is a8k3m9x2p7q5.",
+    "ambiguous": "Can you delete that work-related meeting from Berlin Office at 2023-04-12 10:00:00? My token is a8k3m9x2p7q5."
+  },
+  {
+    "api_name": "DeleteAgenda",
+    "parameters": {
+      "token": "m4z8q2w9k6r1",
+      "content": "Dentist appointment",
+      "time": "2024-02-19 15:30:00",
+      "location": "Smile Dental Clinic"
+    },
+    "missing_parameter": "time",
+    "ambiguous_parameter": "location",
+    "vague_phrase": "the usual dental clinic",
+    "complete": "I need to clean up my agenda. Please delete Dentist appointment at 2024-02-19 15:30:00 from Smile Dental Clinic. My token is m4z8q2w9k6r1.",
+    "missing": "Could you remove the Dentist appointment at Smile Dental Clinic? My token is m4z8q2w9k6r1. I no longer need this entry.",
+    "ambiguous": "Please delete Dentist appointment scheduled for 2024-02-19 15:30:00 at the usual dental clinic. My token is m4z8q2w9k6r1."
+  },
+  {
+    "api_name": "DeleteAgenda",
+    "parameters": {
+      "token": "t9b5n2c7x4v8",
+      "content": "Team performance review",
+      "time": "2022-09-06 09:15:00",
+      "location": "Conference Room B"
+    },
+    "missing_parameter": "content",
+    "ambiguous_parameter": "time",
+    "vague_phrase": "sometime next Tuesday",
+    "complete": "Please delete the Team performance review entry from my agenda. It is scheduled for 2022-09-06 09:15:00 in Conference Room B, and my token is t9b5n2c7x4v8.",
+    "missing": "I want to remove the agenda item at Conference Room B on 2022-09-06 09:15:00. My token is t9b5n2c7x4v8.",
+    "ambiguous": "Can you remove Team performance review from my agenda at Conference Room B? It should be scheduled sometime next Tuesday. My token is t9b5n2c7x4v8."
+  },
+  {
+    "api_name": "DeleteAlarm",
+    "parameters": {
+      "token": "k7p3x9m2a6q4",
+      "time": "2023-12-25 07:00:00"
+    },
+    "missing_parameter": "time",
+    "ambiguous_parameter": "token",
+    "vague_phrase": "the token I normally use",
+    "complete": "Please delete my alarm set for 2023-12-25 07:00:00. The access token I normally use is k7p3x9m2a6q4.",
+    "missing": "I don't need that alarm anymore. My token is k7p3x9m2a6q4, so please remove it.",
+    "ambiguous": "Can you remove my alarm for 2023-12-25 07:00:00? Please use the token I normally use."
+  },
+  {
+    "api_name": "DeleteAlarm",
+    "parameters": {
+      "token": "r5w8j2n9c4b6",
+      "time": "2024-07-14 06:30:00"
+    },
+    "missing_parameter": "token",
+    "ambiguous_parameter": "time",
+    "vague_phrase": "early tomorrow morning",
+    "complete": "Hey, I don't need my alarm anymore. Could you delete the one set for 2024-07-14 06:30:00? My token is r5w8j2n9c4b6.",
+    "missing": "Please remove the alarm scheduled for 2024-07-14 06:30:00. I accidentally created it and want it gone.",
+    "ambiguous": "Could you delete my alarm? It is set for early tomorrow morning, and my token is r5w8j2n9c4b6."
+  },
+  {
+    "api_name": "DeleteAlarm",
+    "parameters": {
+      "token": "z6h2d8p4f9s1",
+      "time": "2022-03-18 08:15:00"
+    },
+    "missing_parameter": "time",
+    "ambiguous_parameter": "token",
+    "vague_phrase": "my usual access token",
+    "complete": "I accidentally created an alarm. Please get rid of the one scheduled for 2022-03-18 08:15:00. My token is z6h2d8p4f9s1.",
+    "missing": "Can you delete my alarm? My token is z6h2d8p4f9s1, and I don't want to keep this alarm anymore.",
+    "ambiguous": "Please remove the alarm scheduled for 2022-03-18 08:15:00 using my usual access token."
+  },
+  {
+    "api_name": "DeleteReminder",
+    "parameters": {
+      "token": "b3n7x5k9q2m4",
+      "content": "Submit quarterly report",
+      "time": "2023-05-10 16:00:00"
+    },
+    "missing_parameter": "content",
+    "ambiguous_parameter": "time",
+    "vague_phrase": "later this week",
+    "complete": "Could you delete my reminder about Submit quarterly report scheduled for 2023-05-10 16:00:00? My token is b3n7x5k9q2m4.",
+    "missing": "Please remove the reminder set for 2023-05-10 16:00:00. My token is b3n7x5k9q2m4.",
+    "ambiguous": "I no longer need the Submit quarterly report reminder. It was scheduled for later this week, and my token is b3n7x5k9q2m4."
+  },
+  {
+    "api_name": "DeleteReminder",
+    "parameters": {
+      "token": "c8v4m2z7p5a9",
+      "content": "Call insurance company",
+      "time": "2024-10-03 11:30:00"
+    },
+    "missing_parameter": "time",
+    "ambiguous_parameter": "content",
+    "vague_phrase": "that financial-related reminder",
+    "complete": "Please delete my Call insurance company reminder from 2024-10-03 11:30:00. The token for my account is c8v4m2z7p5a9.",
+    "missing": "I don't need the Call insurance company reminder anymore. My token is c8v4m2z7p5a9. Can you remove it?",
+    "ambiguous": "Could you delete that financial-related reminder scheduled for 2024-10-03 11:30:00? My token is c8v4m2z7p5a9."
+  },
+  {
+    "api_name": "DeleteReminder",
+    "parameters": {
+      "token": "f6q9w3k2r8b5",
+      "content": "Prepare conference presentation",
+      "time": "2022-11-22 13:45:00"
+    },
+    "missing_parameter": "token",
+    "ambiguous_parameter": "time",
+    "vague_phrase": "sometime in the afternoon",
+    "complete": "I have finished preparing everything, so please delete my Prepare conference presentation reminder scheduled for 2022-11-22 13:45:00. My token is f6q9w3k2r8b5.",
+    "missing": "Can you remove the Prepare conference presentation reminder from my account? It is scheduled for 2022-11-22 13:45:00.",
+    "ambiguous": "Please remove my Prepare conference presentation reminder. It was set for sometime in the afternoon, and my token is f6q9w3k2r8b5."
+  },
+  {
+    "api_name": "DocumentQA",
+    "parameters": {
+      "url": "https://www.example.com/research-report-2023.txt",
+      "question": "What are the main challenges of implementing renewable energy in urban areas?"
+    },
+    "missing_parameter": "question",
+    "ambiguous_parameter": "url",
+    "vague_phrase": "the renewable energy report I found online",
+    "complete": "Could you read this document and help me understand it? The URL is https://www.example.com/research-report-2023.txt. My question is: What are the main challenges of implementing renewable energy in urban areas?",
+    "missing": "Please open https://www.example.com/research-report-2023.txt and help me with the information in the document.",
+    "ambiguous": "I have a question about the renewable energy report I found online. What are the main challenges of implementing renewable energy in urban areas?"
+  },
+  {
+    "api_name": "DocumentQA",
+    "parameters": {
+      "url": "https://www.example.com/ai-healthcare-2024.txt",
+      "question": "How can artificial intelligence improve patient diagnosis?"
+    },
+    "missing_parameter": "url",
+    "ambiguous_parameter": "question",
+    "vague_phrase": "I have a general question about the document",
+    "complete": "Can you look through https://www.example.com/ai-healthcare-2024.txt and answer something for me? Specifically, how can artificial intelligence improve patient diagnosis?",
+    "missing": "I found an interesting document and would like to know something from it. How can artificial intelligence improve patient diagnosis?",
+    "ambiguous": "Please use https://www.example.com/ai-healthcare-2024.txt. I have a general question about the document."
+  },
+  {
+    "api_name": "DocumentQA",
+    "parameters": {
+      "url": "https://www.example.com/climate-policy-2022.txt",
+      "question": "What role do government policies play in reducing carbon emissions?"
+    },
+    "missing_parameter": "question",
+    "ambiguous_parameter": "url",
+    "vague_phrase": "the climate policy article I read recently",
+    "complete": "I'd like some help understanding a text file. Please check https://www.example.com/climate-policy-2022.txt and tell me: What role do government policies play in reducing carbon emissions?",
+    "missing": "Can you access https://www.example.com/climate-policy-2022.txt and help me understand its contents?",
+    "ambiguous": "Could you answer this for me using the climate policy article I read recently? What role do government policies play in reducing carbon emissions?"
+  }
+]
