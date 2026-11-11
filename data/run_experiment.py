@@ -20,6 +20,7 @@ Examples (run from the project folder, .venv active, Ollama running):
     python data/run_experiment.py --models qwen2.5:3b,gemma3:4b              full run (test split)
     python data/run_experiment.py --report                                   print result tables
 
+Finished rows are skipped when you restart, so you can stop and continue at any time.
 """
 
 import argparse
@@ -249,15 +250,17 @@ def pct(num, den):
     return "-" if not den else f"{100 * num / den:.0f}%"
 
 
-def report():
+def report(split="test"):
     if not RESULTS_FILE.exists():
         sys.exit(f"No results yet: {RESULTS_FILE}")
     with open(RESULTS_FILE, newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
+    if split != "all":
+        rows = [r for r in rows if r["split"] == split]
     groups = defaultdict(list)
     for r in rows:
         groups[(r["dataset"], r["model"], r["condition"])].append(r)
-    print(f"{len(rows)} rows from {RESULTS_FILE.name}\n")
+    print(f"{len(rows)} rows from {RESULTS_FILE.name}  (split: {split})\n")
     head = ["data", "model", "condition", "n", "json ok", "API ok", "retr hit", "call ok", "ask ok", "invented", "param acc"]
     widths = [5, 13, 9, 5, 8, 7, 9, 8, 7, 9, 9]
     print(" ".join(h.ljust(w) for h, w in zip(head, widths)))
@@ -300,7 +303,7 @@ def main():
     args = p.parse_args()
 
     if args.report:
-        return report()
+        return report(args.split)
 
     docs = load_docs()
     alias = alias_groups(docs)
