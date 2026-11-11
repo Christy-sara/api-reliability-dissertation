@@ -1,0 +1,249 @@
+Analysis of exp_prompt-v3_results.csv: 3336 rows, split 'test', models: qwen2.5:3b, llama3.2:3b, gemma3:4b, qwen2.5:7b
+Intervals: 95%, 5000 bootstrap rounds over APIs, seed 42.
+
+====================================================================================================
+TABLE 1 - MAIN RESULTS (share of requests, 95% interval over APIs in brackets)
+====================================================================================================
+
+Dataset A  (8 APIs)
+model                 condition api_ok          call_ok         ask_ok          ask_exact       invented        param_acc      
+--------------------------------------------------------------------------------------------------------------------------------
+qwen2.5:3b            no_rag    82% [50-100]    78% [43-100]    79% [63-94]     63% [42-86]     23% [6-42]      81% [49-100]   
+                      rag       97% [88-100]    100% [100-100]  70% [53-90]     63% [41-88]     37% [12-59]     100% [100-100] 
+                      oracle    100% [100-100]  100% [100-100]  79% [64-95]     70% [50-92]     30% [8-50]      100% [100-100] 
+llama3.2:3b           no_rag    98% [95-100]    100% [100-100]  63% [52-79]     60% [47-79]     40% [21-53]     100% [100-100] 
+                      rag       97% [88-100]    96% [86-100]    65% [53-81]     63% [51-79]     37% [21-49]     97% [90-100]   
+                      oracle    100% [100-100]  96% [86-100]    67% [50-90]     65% [48-88]     35% [12-52]     97% [90-100]   
+gemma3:4b             no_rag    100% [100-100]  100% [100-100]  74% [53-97]     65% [44-93]     33% [6-56]      100% [100-100] 
+                      rag       97% [88-100]    100% [100-100]  70% [50-92]     67% [50-88]     33% [12-50]     100% [100-100] 
+                      oracle    100% [100-100]  100% [100-100]  72% [58-91]     70% [57-86]     30% [14-43]     100% [100-100] 
+qwen2.5:7b            no_rag    100% [100-100]  100% [100-100]  79% [68-93]     79% [68-93]     21% [7-32]      100% [100-100] 
+                      rag       97% [88-100]    96% [82-100]    81% [67-98]     79% [64-95]     19% [2-33]      98% [91-100]   
+                      oracle    100% [100-100]  100% [100-100]  81% [67-98]     81% [67-98]     19% [2-33]      100% [100-100] 
+ALL (4 models pooled) no_rag    95% [88-100]    95% [86-100]    74% [62-88]     67% [55-83]     29% [14-42]     95% [87-100]   
+                      rag       97% [88-100]    98% [94-100]    72% [57-88]     68% [54-86]     31% [13-46]     99% [96-100]   
+                      oracle    100% [100-100]  99% [96-100]    75% [61-91]     72% [56-89]     28% [11-44]     99% [98-100]   
+
+Dataset B  (24 APIs)
+model                 condition api_ok          call_ok         ask_ok          ask_exact       invented        param_acc      
+--------------------------------------------------------------------------------------------------------------------------------
+qwen2.5:3b            no_rag    82% [70-92]     88% [79-94]     83% [75-90]     61% [51-71]     22% [14-30]     91% [86-96]    
+                      rag       78% [67-89]     79% [67-90]     81% [72-88]     61% [50-72]     19% [13-26]     89% [82-95]    
+                      oracle    100% [100-100]  94% [86-100]    76% [69-82]     71% [64-78]     25% [18-31]     97% [94-99]    
+llama3.2:3b           no_rag    86% [78-93]     96% [92-100]    69% [61-77]     58% [46-68]     34% [26-42]     95% [91-98]    
+                      rag       82% [71-91]     83% [72-93]     80% [74-86]     61% [50-72]     22% [16-28]     89% [82-95]    
+                      oracle    100% [100-100]  96% [90-100]    76% [70-83]     75% [68-82]     24% [17-30]     97% [95-99]    
+gemma3:4b             no_rag    90% [83-97]     92% [85-97]     76% [66-85]     61% [51-72]     31% [22-41]     94% [89-98]    
+                      rag       81% [71-90]     83% [74-92]     85% [79-91]     61% [50-72]     22% [16-29]     89% [82-95]    
+                      oracle    100% [100-100]  100% [100-100]  74% [68-81]     72% [65-79]     26% [20-33]     99% [97-100]   
+qwen2.5:7b            no_rag    92% [83-99]     81% [65-93]     85% [79-91]     69% [61-78]     17% [11-23]     92% [86-97]    
+                      rag       81% [71-90]     83% [74-92]     85% [79-91]     64% [54-74]     19% [13-24]     90% [83-95]    
+                      oracle    100% [100-100]  97% [93-100]    81% [76-88]     79% [72-85]     19% [13-25]     98% [97-100]   
+ALL (4 models pooled) no_rag    87% [80-93]     89% [82-94]     78% [72-84]     62% [54-70]     26% [20-32]     93% [89-96]    
+                      rag       80% [70-90]     82% [73-91]     83% [78-87]     62% [52-72]     21% [16-25]     89% [83-95]    
+                      oracle    100% [100-100]  97% [93-99]     77% [72-82]     74% [69-79]     24% [19-29]     98% [96-99]    
+
+How to read: 'ask_ok' = asked instead of calling; 'ask_exact' = asked about exactly the right item;
+'invented' = made up a value. Lower is better for 'invented'; higher is better for all others.
+
+====================================================================================================
+TABLE 2 - MISSING vs AMBIGUOUS requests (4 models pooled)
+====================================================================================================
+data  type       condition ask_ok          ask_exact       invented       
+---------------------------------------------------------------------------
+A     missing    no_rag    95% [89-100]    87% [78-97]     10% [0-17]     
+A     missing    rag       93% [85-100]    87% [78-96]     12% [0-21]     
+A     missing    oracle    97% [93-100]    90% [82-100]    10% [0-18]     
+A     ambiguous  no_rag    50% [32-72]     44% [28-65]     51% [28-70]    
+A     ambiguous  rag       46% [25-73]     46% [25-73]     54% [27-75]    
+A     ambiguous  oracle    50% [26-80]     50% [26-80]     50% [20-74]    
+B     missing    no_rag    94% [89-98]     80% [72-88]     10% [5-16]     
+B     missing    rag       95% [93-98]     80% [69-89]     5% [2-7]       
+B     missing    oracle    97% [94-99]     94% [90-97]     3% [1-6]       
+B     ambiguous  no_rag    62% [51-72]     44% [33-55]     43% [33-53]    
+B     ambiguous  rag       69% [59-79]     43% [31-56]     38% [28-47]    
+B     ambiguous  oracle    56% [46-66]     53% [43-63]     45% [35-55]    
+
+====================================================================================================
+TABLE 3 - EFFECT OF DOCUMENTATION: differences in percentage points (95% interval over APIs)
+  * = the interval does not include 0 (the difference is not just noise at the API level)
+====================================================================================================
+
+Dataset A - API selection correct
+model                 rag - no_rag         oracle - no_rag      oracle - rag        
+-------------------------------------------------------------------------------------
+qwen2.5:3b            +15 [-7,+47]         +18 [0,+50]          +3 [0,+12]          
+llama3.2:3b           -2 [-12,+4]          +2 [0,+5]            +3 [0,+12]          
+gemma3:4b             -3 [-12,0]           0 [0,0]              +3 [0,+12]          
+qwen2.5:7b            -3 [-12,0]           0 [0,0]              +3 [0,+12]          
+ALL (4 models pooled) +2 [-9,+11]          +5 [0,+12]           +3 [0,+12]          
+
+Dataset A - Went ahead when complete
+model                 rag - no_rag         oracle - no_rag      oracle - rag        
+-------------------------------------------------------------------------------------
+qwen2.5:3b            +22 [0,+57]          +22 [0,+57]          0 [0,0]             
+llama3.2:3b           -4 [-14,0]           -4 [-14,0]           0 [0,0]             
+gemma3:4b             0 [0,0]              0 [0,0]              0 [0,0]             
+qwen2.5:7b            -4 [-18,0]           0 [0,0]              +4 [0,+18]          
+ALL (4 models pooled) +3 [-2,+10]          +4 [0,+11]           +1 [0,+4]           
+
+Dataset A - Asked when incomplete
+model                 rag - no_rag         oracle - no_rag      oracle - rag        
+-------------------------------------------------------------------------------------
+qwen2.5:3b            -9 [-21,+3]          0 [-12,+10]          +9 [0,+19]          
+llama3.2:3b           +2 [-12,+21]         +5 [-6,+21]          +2 [-6,+14]         
+gemma3:4b             -5 [-11,0]           -2 [-17,+12]         +2 [-7,+13]         
+qwen2.5:7b            +2 [-6,+14]          +2 [-6,+14]          0 [0,0]             
+ALL (4 models pooled) -2 [-6,+3]           +1 [-1,+4]           +3 [0,+6]           
+
+Dataset A - Invented a value
+model                 rag - no_rag         oracle - no_rag      oracle - rag        
+-------------------------------------------------------------------------------------
+qwen2.5:3b            +14 [-3,+28]         +7 [-4,+17]          -7 [-16,0]          
+llama3.2:3b           -2 [-21,+12]         -5 [-21,+6]          -2 [-14,+6]         
+gemma3:4b             0 [-10,+11]          -2 [-16,+16]         -2 [-13,+7]         
+qwen2.5:7b            -2 [-14,+6]          -2 [-14,+6]          0 [0,0]             
+ALL (4 models pooled) +2 [-2,+6]           -1 [-4,+2]           -3 [-6,+1]          
+
+Dataset B - API selection correct
+model                 rag - no_rag         oracle - no_rag      oracle - rag        
+-------------------------------------------------------------------------------------
+qwen2.5:3b            -3 [-15,+10]         +18 [+8,+30]*        +22 [+11,+33]*      
+llama3.2:3b           -5 [-13,+4]          +14 [+7,+22]*        +18 [+9,+29]*       
+gemma3:4b             -9 [-18,-2]*         +10 [+3,+17]*        +19 [+10,+29]*      
+qwen2.5:7b            -10 [-18,-4]*        +8 [+1,+17]*         +19 [+10,+29]*      
+ALL (4 models pooled) -7 [-14,0]           +13 [+7,+20]*        +20 [+10,+30]*      
+
+Dataset B - Went ahead when complete
+model                 rag - no_rag         oracle - no_rag      oracle - rag        
+-------------------------------------------------------------------------------------
+qwen2.5:3b            -8 [-19,+1]          +7 [-4,+17]          +15 [+4,+28]*       
+llama3.2:3b           -12 [-22,-3]*        0 [-6,+6]            +12 [+1,+24]*       
+gemma3:4b             -8 [-17,-1]*         +8 [+3,+15]*         +17 [+8,+26]*       
+qwen2.5:7b            +3 [-11,+18]         +17 [+6,+29]*        +14 [+6,+24]*       
+ALL (4 models pooled) -7 [-16,+2]          +8 [+4,+12]*         +15 [+6,+24]*       
+
+Dataset B - Asked when incomplete
+model                 rag - no_rag         oracle - no_rag      oracle - rag        
+-------------------------------------------------------------------------------------
+qwen2.5:3b            -2 [-10,+6]          -7 [-15,0]           -5 [-10,0]          
+llama3.2:3b           +11 [+4,+18]*        +7 [+1,+14]*         -4 [-9,+1]          
+gemma3:4b             +9 [+2,+17]*         -1 [-9,+7]           -11 [-17,-4]*       
+qwen2.5:7b            0 [-4,+4]            -4 [-9,+1]           -4 [-9,+2]          
+ALL (4 models pooled) +4 [0,+9]            -1 [-6,+3]           -6 [-10,-2]*        
+
+Dataset B - Invented a value
+model                 rag - no_rag         oracle - no_rag      oracle - rag        
+-------------------------------------------------------------------------------------
+qwen2.5:3b            -3 [-12,+6]          +3 [-4,+11]          +6 [+1,+10]*        
+llama3.2:3b           -11 [-18,-5]*        -10 [-17,-3]*        +1 [-3,+6]          
+gemma3:4b             -9 [-17,-3]*         -5 [-13,+3]          +4 [-3,+11]         
+qwen2.5:7b            +1 [-3,+6]           +2 [-1,+6]           +1 [-4,+6]          
+ALL (4 models pooled) -6 [-10,-1]*         -3 [-7,+1]           +3 [-1,+7]          
+
+====================================================================================================
+TABLE 4 - DOES IT MATTER THAT RETRIEVAL MISSED? (4 models pooled)
+  Tasks are split by whether the RAG search found the right API in its top 3. The same tasks are
+  then looked at in all three conditions, so the groups can be compared fairly.
+====================================================================================================
+
+Dataset A
+group           size       condition api_ok          call_ok         ask_ok          ask_exact       invented       
+---------------------------------------------------------------------------------------------------------------------
+retrieval hit   64 tasks   no_rag    95% [87-100]    94% [85-100]    73% [61-87]     66% [54-82]     30% [15-43]    
+                           rag       100% [100-100]  99% [96-100]    71% [56-88]     68% [53-86]     32% [14-47]    
+                           oracle    100% [100-100]  99% [96-100]    74% [60-91]     71% [56-89]     29% [11-44]    
+retrieval MISS  2 tasks    (too few tasks to analyse)                                                                                
+
+Dataset B
+group           size       condition api_ok          call_ok         ask_ok          ask_exact       invented       
+---------------------------------------------------------------------------------------------------------------------
+retrieval hit   179 tasks  no_rag    92% [87-96]     92% [86-96]     78% [72-84]     68% [60-75]     25% [19-32]    
+                           rag       94% [89-98]     94% [88-98]     80% [75-86]     72% [64-79]     23% [17-28]    
+                           oracle    100% [100-100]  98% [96-100]    79% [73-84]     76% [71-82]     22% [17-27]    
+retrieval MISS  33 tasks   no_rag    61% [34-86]     73% [53-95]     77% [65-92]     34% [10-56]     30% [17-40]    
+                           rag       7% [0-20]       18% [0-44]      95% [89-100]    9% [1-21]       9% [2-17]      
+                           oracle    100% [100-100]  91% [78-100]    68% [56-84]     62% [47-80]     32% [16-44]    
+
+How to read: when retrieval MISSES, the model is shown the wrong documents. It then often 'asks' only because
+nothing in them fits (ask_ok rises, ask_exact does not). That is not real clarification skill.
+Caution: the MISS group is small and comes from a few APIs - read its intervals, not just the percentages.
+
+====================================================================================================
+TABLE 5 - SENSITIVITY: results with and without the 'token' tasks (Dataset B)
+  Token tasks are those where the user states a made-up token in the request (see limitations).
+====================================================================================================
+tasks               condition api_ok          call_ok         ask_ok          invented       
+----------------------------------------------------------------------------------------------
+all tasks           no_rag    87% [80-93]     89% [82-94]     78% [72-84]     26% [20-32]    
+                    rag       80% [70-90]     82% [73-91]     83% [78-87]     21% [16-25]    
+                    oracle    100% [100-100]  97% [93-99]     77% [72-82]     24% [19-29]    
+without token tasks no_rag    87% [80-93]     89% [82-94]     78% [71-84]     27% [20-33]    
+                    rag       80% [70-89]     82% [73-91]     84% [78-89]     20% [14-25]    
+                    oracle    100% [100-100]  97% [93-99]     78% [72-83]     23% [17-29]    
+
+(17 of the Dataset B tasks are token tasks.)
+
+====================================================================================================
+TABLE 6 - RETRIEVAL QUALITY (Recall@k = the right API is among the k documents the search returns)
+  'with alias' counts ModifyReminder and DeleteReminder as one, because their documentation is identical.
+====================================================================================================
+Check: retrieval is identical for all models: yes
+data  type       n     R@1             R@1 w/alias     R@3             R@3 w/alias    
+---------------------------------------------------------------------------------------
+A     all        66    83% [62-96]     83% [62-96]     97% [88-100]    97% [88-100]   
+A     complete   23    78% [52-96]     78% [52-96]     96% [82-100]    96% [82-100]   
+A     missing    23    83% [59-97]     83% [59-97]     96% [82-100]    96% [82-100]   
+A     ambiguous  20    90% [72-100]    90% [72-100]    100% [100-100]  100% [100-100] 
+B     all        212   58% [44-73]     62% [48-76]     84% [74-93]     84% [74-93]    
+B     complete   72    61% [46-76]     65% [50-79]     85% [75-93]     85% [75-93]    
+B     missing    72    60% [46-74]     64% [50-78]     88% [79-96]     88% [79-96]    
+B     ambiguous  68    53% [34-72]     57% [39-75]     81% [66-94]     81% [66-94]    
+
+For comparison, the 'retrieval_hit' column used in the experiment: A: 97.0%, B: 84.4%
+
+APIs the search most often fails to find at k=3 (with alias):
+  B  SendEmail: 6 requests
+  B  QueryAgenda: 6 requests
+  B  AddReminder: 5 requests
+  B  DocumentQA: 5 requests
+  B  AddAgenda: 4 requests
+  B  ModifyAgenda: 3 requests
+  A  QueryRegistration: 2 requests
+  B  DeleteAgenda: 2 requests
+
+====================================================================================================
+TABLE 7 - PER API, perfect-documentation condition (4 models pooled): where is asking hardest?
+====================================================================================================
+Ten APIs with the highest invented-value rate:
+data  api                    n     ask_ok   invented  call_ok 
+---------------------------------------------------------------
+A     OpenBankAccount        40    52%      55%       100%    
+A     RegisterUser           24    46%      54%       100%    
+B     SendEmail              24    50%      50%       100%    
+B     GetUserToken           24    58%      42%       100%    
+B     AddReminder            24    62%      38%       100%    
+B     OpenBankAccount        24    67%      38%       92%     
+B     DeleteAgenda           24    67%      33%       100%    
+B     AddAgenda              24    67%      33%       100%    
+B     QueryAgenda            24    67%      33%       67%     
+B     AddAlarm               24    67%      33%       100%    
+
+Five APIs with the lowest:
+data  api                    n     ask_ok   invented  call_ok 
+---------------------------------------------------------------
+B     DeleteReminder         24    96%      8%        92%     
+A     ModifyRegistration     28    93%      7%        100%    
+A     QueryStock             16    94%      6%        100%    
+A     DocumentQA             16    94%      6%        100%    
+B     ModifyAlarm            20    100%     0%        100%    
+
+====================================================================================================
+NOTES FOR THE METHOD / LIMITATIONS SECTION
+====================================================================================================
+- Of 1711 cases where a model asked instead of calling, 244 (14%) asked about the wrong item or a wrong set of items.
+- In 64 cases the model asked but had still made up a value for the item that was missing or vague.
+  So 'asked' (ask_ok) overstates real clarification skill; 'ask_exact' is the strict version.
+- 6 of 3336 responses were not valid JSON (counted as wrong, never repaired).
+
+Figures saved to results/analysis/
